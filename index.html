@@ -561,14 +561,6 @@
             <img data-key="studio" src="./fray-studio.jpg" alt="Fray AI Theme Architect & Appearance Studio" />
             <img data-key="wali" src="./wali-beta.jpg" alt="Wali AI Agent Closed Beta" />
           </div>
-          <div class="shot-caption-bar">
-            <div class="shot-caption-meta">
-              <span class="live-badge" id="cap-live">LIVE VIDEO</span>
-              <strong id="cap-title">Obsidian Silk</strong>
-              <span id="cap-desc">Real capture — Live Neural Constellation backdrop, Cobalt sidebar &amp; Bento widgets</span>
-            </div>
-            <span style="font-size:11.5px;color:var(--fg-faint)">Click to inspect fullscreen</span>
-          </div>
         </div>
 
         <div class="shot-tabs" id="shot-tabs">
@@ -578,7 +570,7 @@
           <button class="shot-tab" data-key="synthwave" data-live="1" data-title="Synthwave '84" data-desc="Real video — Scrolling perspective Cyber Grid, neon pink tabs & scanline chrome">
             <i style="background:#ff2e93"></i><span>Synthwave '84</span>
           </button>
-          <button class="shot-tab" data-key="matrix" data-live="1" data-title="Matrix Cyber Terminal" data-desc="Real video — Live falling Matrix code rain, tech grid sidebar & emerald glow">
+          <button class="shot-tab" data-key="matrix" data-live="1" data-title="Matrix Cyber Terminal" data-desc="Real video — Silky falling Matrix rain & smooth emerald gradient sidebar">
             <i style="background:#00ff66"></i><span>Matrix</span>
           </button>
           <button class="shot-tab" data-key="dracula" data-live="1" data-title="Dracula Fireflies" data-desc="Real video — Floating ambient fireflies, velvety lava lamp orbs & purple glass">
@@ -856,9 +848,6 @@
 
     // 1. Hero Real Video & Screenshot Switcher
     const heroMedia = [...document.querySelectorAll('#hero-viewport img, #hero-viewport video')];
-    const capTitle = document.getElementById('cap-title');
-    const capDesc = document.getElementById('cap-desc');
-    const capLive = document.getElementById('cap-live');
     let activeShotSrc = './clip-obsidian.mp4';
     let activeIsVideo = true;
     document.querySelectorAll('#shot-tabs .shot-tab').forEach((btn) => {
@@ -869,17 +858,12 @@
         heroMedia.forEach((el) => {
           const hit = el.dataset.key === key;
           el.classList.toggle('active', hit);
-          if (el.tagName === 'VIDEO') {
-            if (hit) { el.play().catch(() => {}); }
-          }
+          if (el.tagName === 'VIDEO' && hit) el.play().catch(() => {});
           if (hit) {
             activeShotSrc = el.getAttribute('src');
             activeIsVideo = el.tagName === 'VIDEO';
           }
         });
-        capTitle.textContent = btn.dataset.title || '';
-        capDesc.textContent = btn.dataset.desc || '';
-        if (capLive) capLive.style.display = btn.dataset.live === '1' ? 'inline-flex' : 'none';
       };
     });
 
