@@ -552,42 +552,8 @@
       <div class="stage-wrap rise d5">
         <div class="mac-frame" id="hero-frame">
           <div class="shot-viewport" id="hero-viewport" title="Click to inspect fullscreen">
-            <video class="active" data-key="obsidian" src="./clip-obsidian.mp4" poster="./hero-obsidian.jpg" autoplay loop muted playsinline preload="auto"></video>
-            <video data-key="synthwave" src="./clip-synthwave.mp4" poster="./theme-synthwave.jpg" autoplay loop muted playsinline preload="metadata"></video>
-            <video data-key="matrix" src="./clip-matrix.mp4" poster="./theme-matrix.jpg" autoplay loop muted playsinline preload="metadata"></video>
-            <video data-key="dracula" src="./clip-dracula.mp4" poster="./theme-dracula.jpg" autoplay loop muted playsinline preload="metadata"></video>
-            <video data-key="nord" src="./clip-nord.mp4" poster="./theme-nord.jpg" autoplay loop muted playsinline preload="metadata"></video>
-            <video data-key="brutal" src="./clip-brutal.mp4" poster="./theme-brutal.jpg" autoplay loop muted playsinline preload="metadata"></video>
-            <img data-key="studio" src="./fray-studio.jpg" alt="Fray AI Theme Architect & Appearance Studio" />
-            <img data-key="wali" src="./wali-beta.jpg" alt="Wali AI Agent Closed Beta" />
+            <video class="active" src="./clip-dracula.mp4" poster="./theme-dracula.jpg" autoplay loop muted playsinline preload="auto"></video>
           </div>
-        </div>
-
-        <div class="shot-tabs" id="shot-tabs">
-          <button class="shot-tab on" data-key="obsidian">
-            <i style="background:#0a84ff"></i><span>Homescreen</span>
-          </button>
-          <button class="shot-tab" data-key="synthwave">
-            <i style="background:#ff2e93"></i><span>Synthwave '84</span>
-          </button>
-          <button class="shot-tab" data-key="matrix">
-            <i style="background:#22c55e"></i><span>Matrix</span>
-          </button>
-          <button class="shot-tab" data-key="dracula">
-            <i style="background:#bd93f9"></i><span>Dracula</span>
-          </button>
-          <button class="shot-tab" data-key="nord">
-            <i style="background:#88c0d0"></i><span>Horizontal Dock</span>
-          </button>
-          <button class="shot-tab" data-key="brutal">
-            <i style="background:#f5f5f5"></i><span>E-Ink Brutal</span>
-          </button>
-          <button class="shot-tab" data-key="studio">
-            <i style="background:#a855f7"></i><span>Theme Studio</span>
-          </button>
-          <button class="shot-tab" data-key="wali">
-            <i style="background:#f59e0b"></i><span>Wali AI</span><span class="beta-tag">BETA</span>
-          </button>
         </div>
       </div>
     </header>
@@ -611,14 +577,6 @@
         </div>
         <span class="compare-label left">Obsidian · Live Silk Waves</span>
         <span class="compare-label right" id="compare-right-label">Synthwave '84 · Live Cyber Grid</span>
-      </div>
-
-      <div class="compare-picks">
-        <button class="shot-tab on" data-cmp="./clip-synthwave.mp4" data-poster="./theme-synthwave.jpg" data-lbl="Synthwave '84 · Live Cyber Grid"><i style="background:#ff2e93"></i><span>Synthwave '84</span></button>
-        <button class="shot-tab" data-cmp="./clip-matrix.mp4" data-poster="./theme-matrix.jpg" data-lbl="Matrix · Smooth Gradient & Falling Rain"><i style="background:#22c55e"></i><span>Matrix Rain</span></button>
-        <button class="shot-tab" data-cmp="./clip-dracula.mp4" data-poster="./theme-dracula.jpg" data-lbl="Dracula · Live Fireflies & Lava Lamp"><i style="background:#bd93f9"></i><span>Dracula Fireflies</span></button>
-        <button class="shot-tab" data-cmp="./clip-nord.mp4" data-poster="./theme-nord.jpg" data-lbl="Nord Aurora · Horizontal Top Bar & Dock"><i style="background:#88c0d0"></i><span>Horizontal Dock</span></button>
-        <button class="shot-tab" data-cmp="./clip-brutal.mp4" data-poster="./theme-brutal.jpg" data-lbl="E-Ink Brutal · Right Sidebar & Warp 3D"><i style="background:#f5f5f5"></i><span>E-Ink Brutal</span></button>
       </div>
     </section>
 
@@ -846,26 +804,9 @@
       });
     };
 
-    // 1. Hero Real Video & Screenshot Switcher
-    const heroMedia = [...document.querySelectorAll('#hero-viewport img, #hero-viewport video')];
-    let activeShotSrc = './clip-obsidian.mp4';
-    let activeIsVideo = true;
-    document.querySelectorAll('#shot-tabs .shot-tab').forEach((btn) => {
-      btn.onclick = () => {
-        document.querySelectorAll('#shot-tabs .shot-tab').forEach((b) => b.classList.remove('on'));
-        btn.classList.add('on');
-        const key = btn.dataset.key;
-        heroMedia.forEach((el) => {
-          const hit = el.dataset.key === key;
-          el.classList.toggle('active', hit);
-          if (el.tagName === 'VIDEO' && hit) el.play().catch(() => {});
-          if (hit) {
-            activeShotSrc = el.getAttribute('src');
-            activeIsVideo = el.tagName === 'VIDEO';
-          }
-        });
-      };
-    });
+    // 1. Hero Real Video Lightbox Source
+    const activeShotSrc = './clip-dracula.mp4';
+    const activeIsVideo = true;
 
     // 2. Scroll-driven gentle 3D perspective flatten on Hero Frame
     const heroFrame = document.getElementById('hero-frame');
