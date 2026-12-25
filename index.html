@@ -187,15 +187,29 @@
       position: relative; width: 100%; aspect-ratio: 1600 / 1012;
       background: #0a0c12; cursor: zoom-in;
     }
-    .shot-viewport img {
+    .shot-viewport img,
+    .shot-viewport video {
       position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover;
       opacity: 0; transform: scale(1.015);
       transition: opacity 0.48s var(--spring), transform 0.6s var(--spring);
       pointer-events: none;
     }
-    .shot-viewport img.active {
+    .shot-viewport img.active,
+    .shot-viewport video.active {
       opacity: 1; transform: scale(1); pointer-events: auto;
     }
+    .live-badge {
+      display: inline-flex; align-items: center; gap: 6px;
+      font-size: 10.5px; font-weight: 660; letter-spacing: 0.06em; text-transform: uppercase;
+      padding: 3px 9px; border-radius: 999px;
+      background: rgba(48, 209, 88, 0.14); color: #6ee794;
+      border: 1px solid rgba(48, 209, 88, 0.34);
+    }
+    .live-badge::before {
+      content: ""; width: 6px; height: 6px; border-radius: 50%; background: var(--green);
+      animation: livePulse 1.6s ease-in-out infinite;
+    }
+    @keyframes livePulse { 0%, 100% { opacity: 1; transform: scale(1); } 50% { opacity: 0.45; transform: scale(0.8); } }
     .shot-caption-bar {
       display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 12px;
       padding: 13px 18px;
@@ -258,7 +272,8 @@
       user-select: none; -webkit-user-select: none; touch-action: none;
       cursor: ew-resize;
     }
-    .compare-shell img {
+    .compare-shell img,
+    .compare-shell video {
       position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover;
       pointer-events: none;
     }
@@ -313,7 +328,8 @@
       box-shadow: 0 18px 40px rgba(0, 0, 0, 0.55);
       z-index: 3;
     }
-    .film-tile img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .film-tile img,
+    .film-tile video { width: 100%; height: 100%; object-fit: cover; display: block; }
     .film-tile span {
       position: absolute; left: 8px; bottom: 8px;
       font-size: 10.5px; font-weight: 600; color: #fff;
@@ -445,13 +461,15 @@
       opacity: 0; pointer-events: none; transition: opacity 0.25s ease;
     }
     .lightbox.open { opacity: 1; pointer-events: auto; }
-    .lightbox img {
+    .lightbox img,
+    .lightbox video {
       max-width: min(1240px, 94vw); max-height: 88vh; border-radius: 14px;
       border: 1px solid rgba(255, 255, 255, 0.16);
       box-shadow: 0 36px 100px rgba(0, 0, 0, 0.85);
       transform: scale(0.96); transition: transform 0.3s var(--spring);
     }
-    .lightbox.open img { transform: scale(1); }
+    .lightbox.open img,
+    .lightbox.open video { transform: scale(1); }
 
     footer {
       padding: 28px 0 46px; border-top: 1px solid var(--line);
@@ -530,84 +548,85 @@
         <button class="sha-btn" id="copy-sha" type="button">Copy SHA-256</button>
       </div>
 
-      <!-- REAL SCREENSHOT HERO SHOWCASE -->
+      <!-- REAL LIVE VIDEO HERO SHOWCASE -->
       <div class="stage-wrap rise d5">
         <div class="mac-frame" id="hero-frame">
-          <div class="shot-viewport" id="hero-viewport" title="Click to zoom">
-            <img class="active" data-key="obsidian" src="./hero-obsidian.jpg" alt="Fray Browser Obsidian Silk Homescreen" />
-            <img data-key="synthwave" src="./theme-synthwave.jpg" alt="Fray Browser Synthwave '84 Transformation" />
-            <img data-key="matrix" src="./theme-matrix.jpg" alt="Fray Browser Matrix Terminal Transformation" />
-            <img data-key="dracula" src="./theme-dracula.jpg" alt="Fray Browser Dracula Fireflies & Lava Lamp" />
-            <img data-key="nord" src="./theme-nord.jpg" alt="Fray Browser Nord Aurora Horizontal Dock" />
-            <img data-key="brutal" src="./theme-brutal.jpg" alt="Fray Browser E-Ink Brutalist Mode" />
+          <div class="shot-viewport" id="hero-viewport" title="Click to inspect fullscreen">
+            <video class="active" data-key="obsidian" src="./clip-obsidian.mp4" poster="./hero-obsidian.jpg" autoplay loop muted playsinline preload="auto"></video>
+            <video data-key="synthwave" src="./clip-synthwave.mp4" poster="./theme-synthwave.jpg" autoplay loop muted playsinline preload="metadata"></video>
+            <video data-key="matrix" src="./clip-matrix.mp4" poster="./theme-matrix.jpg" autoplay loop muted playsinline preload="metadata"></video>
+            <video data-key="dracula" src="./clip-dracula.mp4" poster="./theme-dracula.jpg" autoplay loop muted playsinline preload="metadata"></video>
+            <video data-key="nord" src="./clip-nord.mp4" poster="./theme-nord.jpg" autoplay loop muted playsinline preload="metadata"></video>
+            <video data-key="brutal" src="./clip-brutal.mp4" poster="./theme-brutal.jpg" autoplay loop muted playsinline preload="metadata"></video>
             <img data-key="studio" src="./fray-studio.jpg" alt="Fray AI Theme Architect & Appearance Studio" />
             <img data-key="wali" src="./wali-beta.jpg" alt="Wali AI Agent Closed Beta" />
           </div>
           <div class="shot-caption-bar">
             <div class="shot-caption-meta">
+              <span class="live-badge" id="cap-live">LIVE VIDEO</span>
               <strong id="cap-title">Obsidian Silk</strong>
-              <span id="cap-desc">Real capture — Cobalt vertical sidebar, Aurora backdrop &amp; live Bento widgets</span>
+              <span id="cap-desc">Real capture — Live Neural Constellation backdrop, Cobalt sidebar &amp; Bento widgets</span>
             </div>
-            <span style="font-size:11.5px;color:var(--fg-faint)">Click image to inspect full-size</span>
+            <span style="font-size:11.5px;color:var(--fg-faint)">Click to inspect fullscreen</span>
           </div>
         </div>
 
         <div class="shot-tabs" id="shot-tabs">
-          <button class="shot-tab on" data-key="obsidian" data-title="Obsidian Silk" data-desc="Real capture — Cobalt vertical sidebar, Aurora backdrop & live Bento widgets">
+          <button class="shot-tab on" data-key="obsidian" data-live="1" data-title="Obsidian Silk" data-desc="Real video — Live Neural Constellation backdrop, Cobalt sidebar & Bento widgets">
             <i style="background:#0a84ff"></i><span>Homescreen</span>
           </button>
-          <button class="shot-tab" data-key="synthwave" data-title="Synthwave '84" data-desc="Real capture — Hot pink neon tabs, scanline chrome & perspective cyber grid">
+          <button class="shot-tab" data-key="synthwave" data-live="1" data-title="Synthwave '84" data-desc="Real video — Scrolling perspective Cyber Grid, neon pink tabs & scanline chrome">
             <i style="background:#ff2e93"></i><span>Synthwave '84</span>
           </button>
-          <button class="shot-tab" data-key="matrix" data-title="Matrix Cyber Terminal" data-desc="Real capture — Falling Matrix glyphs, [Bracket] mono tabs, tech grid & >_ terminal bar">
+          <button class="shot-tab" data-key="matrix" data-live="1" data-title="Matrix Cyber Terminal" data-desc="Real video — Live falling Matrix code rain, tech grid sidebar & emerald glow">
             <i style="background:#00ff66"></i><span>Matrix</span>
           </button>
-          <button class="shot-tab" data-key="dracula" data-title="Dracula Fireflies" data-desc="Real capture — Floating ambient fireflies, lava lamp glow & velvet purple chrome">
+          <button class="shot-tab" data-key="dracula" data-live="1" data-title="Dracula Fireflies" data-desc="Real video — Floating ambient fireflies, velvety lava lamp orbs & purple glass">
             <i style="background:#bd93f9"></i><span>Dracula</span>
           </button>
-          <button class="shot-tab" data-key="nord" data-title="Nord Aurora Dock" data-desc="Real capture — Horizontal top tab bar, northern lights & floating macOS dock">
-            <i style="background:#88c0d0"></i><span>Horizontal Dock</span>
+          <button class="shot-tab" data-key="nord" data-live="1" data-title="Nord Aurora" data-desc="Real video — Flowing emerald Northern Lights ribbons & arctic frosted chrome">
+            <i style="background:#88c0d0"></i><span>Nord Aurora</span>
           </button>
-          <button class="shot-tab" data-key="brutal" data-title="E-Ink Brutalist" data-desc="Real capture — 0px razor geometry, right dotted sidebar, FRAY // OSS badge & Warp 3D">
-            <i style="background:#f5f5f5"></i><span>E-Ink Brutal</span>
+          <button class="shot-tab" data-key="brutal" data-live="1" data-title="Warp 3D Brutalist" data-desc="Real video — Hyperspace 3D starfield rushing past dotted matte E-Ink chrome">
+            <i style="background:#f5f5f5"></i><span>Warp 3D</span>
           </button>
-          <button class="shot-tab" data-key="studio" data-title="AI Theme Architect & Studio" data-desc="Real capture — Describe any aesthetic or pick from 21 full browser skins">
+          <button class="shot-tab" data-key="studio" data-live="0" data-title="AI Theme Architect & Studio" data-desc="Real capture — Describe any aesthetic or pick from 21 full browser skins">
             <i style="background:#a855f7"></i><span>Theme Studio</span>
           </button>
-          <button class="shot-tab" data-key="wali" data-title="Wali AI Agent (Closed Beta)" data-desc="Real capture — Full-screen autonomous tab with free Ollama & voice input">
+          <button class="shot-tab" data-key="wali" data-live="0" data-title="Wali AI Agent (Closed Beta)" data-desc="Real capture — Full-screen autonomous tab with free Ollama & voice input">
             <i style="background:#f59e0b"></i><span>Wali AI</span><span class="beta-tag">BETA</span>
           </button>
         </div>
       </div>
     </header>
 
-    <!-- INTERACTIVE BEFORE / AFTER REAL SCREENSHOT COMPARISON -->
+    <!-- INTERACTIVE BEFORE / AFTER LIVE VIDEO COMPARISON -->
     <section id="morph" class="reveal">
       <div class="sec-head">
-        <span class="eyebrow">Radical Customization</span>
-        <h2>Same browser. Completely different worlds.</h2>
-        <p>Drag the handle across two real Fray screenshots to see how deeply you can reshape the sidebar, tab layout, backdrop, and materials.</p>
+        <span class="eyebrow">Live Animated Worlds</span>
+        <h2>Same browser. Living, breathing worlds.</h2>
+        <p>Drag the handle across two live-recorded Fray videos to compare animated Canvas backdrops, particles, and materials in real motion.</p>
       </div>
 
       <div class="compare-shell" id="compare-shell">
-        <img src="./hero-obsidian.jpg" alt="Fray Obsidian Classic" />
+        <video src="./clip-obsidian.mp4" poster="./hero-obsidian.jpg" autoplay loop muted playsinline></video>
         <div class="compare-after" id="compare-after">
-          <img id="compare-right-img" src="./theme-synthwave.jpg" alt="Fray Transformed" />
+          <video id="compare-right-vid" src="./clip-synthwave.mp4" poster="./theme-synthwave.jpg" autoplay loop muted playsinline></video>
         </div>
         <div class="compare-divider" id="compare-divider"></div>
         <div class="compare-handle" id="compare-handle">
           <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6" transform="translate(-4 0)"/><polyline points="9 18 15 12 9 6" transform="translate(4 0)"/></svg>
         </div>
-        <span class="compare-label left">Obsidian · Vertical Sidebar</span>
-        <span class="compare-label right" id="compare-right-label">Synthwave '84 · Cyber Grid</span>
+        <span class="compare-label left">Obsidian · Live Neural Constellation</span>
+        <span class="compare-label right" id="compare-right-label">Synthwave '84 · Live Cyber Grid</span>
       </div>
 
       <div class="compare-picks">
-        <button class="shot-tab on" data-cmp="./theme-synthwave.jpg" data-lbl="Synthwave '84 · Cyber Grid"><i style="background:#ff2e93"></i><span>Synthwave '84</span></button>
-        <button class="shot-tab" data-cmp="./theme-matrix.jpg" data-lbl="Matrix Terminal · [Bracket] Tabs"><i style="background:#00ff66"></i><span>Matrix Terminal</span></button>
-        <button class="shot-tab" data-cmp="./theme-dracula.jpg" data-lbl="Dracula · Fireflies & Lava Lamp"><i style="background:#bd93f9"></i><span>Dracula Fireflies</span></button>
-        <button class="shot-tab" data-cmp="./theme-nord.jpg" data-lbl="Nord Aurora · Horizontal Dock"><i style="background:#88c0d0"></i><span>Nord Horizontal Dock</span></button>
-        <button class="shot-tab" data-cmp="./theme-brutal.jpg" data-lbl="E-Ink Brutal · Right Sidebar & Warp 3D"><i style="background:#f5f5f5"></i><span>E-Ink Brutalist</span></button>
+        <button class="shot-tab on" data-cmp="./clip-synthwave.mp4" data-poster="./theme-synthwave.jpg" data-lbl="Synthwave '84 · Live Cyber Grid"><i style="background:#ff2e93"></i><span>Synthwave '84</span></button>
+        <button class="shot-tab" data-cmp="./clip-matrix.mp4" data-poster="./theme-matrix.jpg" data-lbl="Matrix Terminal · Live Falling Rain"><i style="background:#00ff66"></i><span>Matrix Rain</span></button>
+        <button class="shot-tab" data-cmp="./clip-dracula.mp4" data-poster="./theme-dracula.jpg" data-lbl="Dracula · Live Fireflies & Lava Lamp"><i style="background:#bd93f9"></i><span>Dracula Fireflies</span></button>
+        <button class="shot-tab" data-cmp="./clip-nord.mp4" data-poster="./theme-nord.jpg" data-lbl="Nord · Live Northern Lights Aurora"><i style="background:#88c0d0"></i><span>Nord Aurora</span></button>
+        <button class="shot-tab" data-cmp="./clip-brutal.mp4" data-poster="./theme-brutal.jpg" data-lbl="E-Ink · Live Warp 3D Hyperspace"><i style="background:#f5f5f5"></i><span>Warp 3D</span></button>
       </div>
     </section>
 
@@ -729,20 +748,20 @@
       </div>
     </section>
 
-    <!-- COMPLETE REAL SCREENSHOT GALLERY -->
+    <!-- COMPLETE REAL LIVE VIDEO & SCREENSHOT GALLERY -->
     <section id="gallery" class="reveal" style="padding-top:24px">
       <div class="sec-head" style="margin-bottom:28px">
-        <span class="eyebrow">10 Unedited Captures</span>
-        <h2>Every screenshot is real Fray.</h2>
-        <p>Zero mockups or renders. Click any capture below to inspect Fray at full 1600×1012 resolution.</p>
+        <span class="eyebrow">10 Unedited Live Captures</span>
+        <h2>Every animation is real Fray.</h2>
+        <p>Zero CGI or mockups. Live-recorded directly from running Fray — click any tile to inspect fullscreen.</p>
       </div>
       <div class="filmstrip-wrap">
-        <div class="film-tile"><img class="mini-shot" src="./hero-obsidian.jpg" alt="Obsidian Silk" /><span>Obsidian Silk</span></div>
-        <div class="film-tile"><img class="mini-shot" src="./theme-synthwave.jpg" alt="Synthwave '84" /><span>Synthwave '84</span></div>
-        <div class="film-tile"><img class="mini-shot" src="./theme-matrix.jpg" alt="Matrix Terminal" /><span>Matrix Terminal</span></div>
-        <div class="film-tile"><img class="mini-shot" src="./theme-dracula.jpg" alt="Dracula Fireflies" /><span>Dracula Fireflies</span></div>
-        <div class="film-tile"><img class="mini-shot" src="./theme-nord.jpg" alt="Nord Dock" /><span>Nord Horizontal</span></div>
-        <div class="film-tile"><img class="mini-shot" src="./theme-brutal.jpg" alt="E-Ink Brutal" /><span>E-Ink Brutalist</span></div>
+        <div class="film-tile"><video class="mini-shot" src="./clip-obsidian.mp4" poster="./hero-obsidian.jpg" autoplay loop muted playsinline></video><span>Obsidian · Live</span></div>
+        <div class="film-tile"><video class="mini-shot" src="./clip-synthwave.mp4" poster="./theme-synthwave.jpg" autoplay loop muted playsinline></video><span>Synthwave · Live</span></div>
+        <div class="film-tile"><video class="mini-shot" src="./clip-matrix.mp4" poster="./theme-matrix.jpg" autoplay loop muted playsinline></video><span>Matrix · Live</span></div>
+        <div class="film-tile"><video class="mini-shot" src="./clip-dracula.mp4" poster="./theme-dracula.jpg" autoplay loop muted playsinline></video><span>Dracula · Live</span></div>
+        <div class="film-tile"><video class="mini-shot" src="./clip-nord.mp4" poster="./theme-nord.jpg" autoplay loop muted playsinline></video><span>Nord · Live</span></div>
+        <div class="film-tile"><video class="mini-shot" src="./clip-brutal.mp4" poster="./theme-brutal.jpg" autoplay loop muted playsinline></video><span>Warp 3D · Live</span></div>
         <div class="film-tile"><img class="mini-shot" src="./fray-studio.jpg" alt="Fray Studio" /><span>Theme Studio</span></div>
         <div class="film-tile"><img class="mini-shot" src="./feature-palette.jpg" alt="Command Palette" /><span>Command Palette</span></div>
         <div class="film-tile"><img class="mini-shot" src="./feature-limiter.jpg" alt="Sound & Limiter" /><span>Audio &amp; Limiter</span></div>
@@ -820,9 +839,10 @@
     </footer>
   </div>
 
-  <!-- Full-Screen Lightbox -->
+  <!-- Full-Screen Lightbox (Image & Live Video) -->
   <div class="lightbox" id="lightbox">
-    <img id="lightbox-img" src="" alt="Full size Fray screenshot" />
+    <img id="lightbox-img" src="" alt="Full size Fray screenshot" hidden />
+    <video id="lightbox-vid" src="" autoplay loop muted playsinline hidden></video>
   </div>
 
   <script>
@@ -834,23 +854,32 @@
       });
     };
 
-    // 1. Hero Real Screenshot Switcher
-    const heroImgs = [...document.querySelectorAll('#hero-viewport img')];
+    // 1. Hero Real Video & Screenshot Switcher
+    const heroMedia = [...document.querySelectorAll('#hero-viewport img, #hero-viewport video')];
     const capTitle = document.getElementById('cap-title');
     const capDesc = document.getElementById('cap-desc');
-    let activeShotSrc = './hero-obsidian.jpg';
+    const capLive = document.getElementById('cap-live');
+    let activeShotSrc = './clip-obsidian.mp4';
+    let activeIsVideo = true;
     document.querySelectorAll('#shot-tabs .shot-tab').forEach((btn) => {
       btn.onclick = () => {
         document.querySelectorAll('#shot-tabs .shot-tab').forEach((b) => b.classList.remove('on'));
         btn.classList.add('on');
         const key = btn.dataset.key;
-        heroImgs.forEach((im) => {
-          const hit = im.dataset.key === key;
-          im.classList.toggle('active', hit);
-          if (hit) activeShotSrc = im.getAttribute('src');
+        heroMedia.forEach((el) => {
+          const hit = el.dataset.key === key;
+          el.classList.toggle('active', hit);
+          if (el.tagName === 'VIDEO') {
+            if (hit) { el.play().catch(() => {}); }
+          }
+          if (hit) {
+            activeShotSrc = el.getAttribute('src');
+            activeIsVideo = el.tagName === 'VIDEO';
+          }
         });
         capTitle.textContent = btn.dataset.title || '';
         capDesc.textContent = btn.dataset.desc || '';
+        if (capLive) capLive.style.display = btn.dataset.live === '1' ? 'inline-flex' : 'none';
       };
     });
 
@@ -899,7 +928,10 @@
       btn.onclick = () => {
         document.querySelectorAll('.compare-picks .shot-tab').forEach((b) => b.classList.remove('on'));
         btn.classList.add('on');
-        document.getElementById('compare-right-img').src = btn.dataset.cmp;
+        const rv = document.getElementById('compare-right-vid');
+        rv.poster = btn.dataset.poster || '';
+        rv.src = btn.dataset.cmp;
+        rv.play().catch(() => {});
         document.getElementById('compare-right-label').textContent = btn.dataset.lbl;
       };
     });
@@ -913,14 +945,31 @@
       }, { passive: true });
     });
 
-    // 5. Fullscreen Lightbox for any real screenshot
+    // 5. Fullscreen Lightbox for any real video or screenshot
     const lb = document.getElementById('lightbox');
     const lbImg = document.getElementById('lightbox-img');
-    const openLb = (src) => { lbImg.src = src; lb.classList.add('open'); };
-    document.getElementById('hero-viewport').onclick = () => openLb(activeShotSrc);
-    document.querySelectorAll('.mini-shot').forEach((im) => { im.onclick = () => openLb(im.getAttribute('src')); });
-    lb.onclick = () => lb.classList.remove('open');
-    window.addEventListener('keydown', (e) => { if (e.key === 'Escape') lb.classList.remove('open'); });
+    const lbVid = document.getElementById('lightbox-vid');
+    const openLb = (src, isVid) => {
+      if (isVid) {
+        lbImg.hidden = true;
+        lbVid.hidden = false;
+        lbVid.src = src;
+        lbVid.play().catch(() => {});
+      } else {
+        lbVid.pause();
+        lbVid.hidden = true;
+        lbImg.hidden = false;
+        lbImg.src = src;
+      }
+      lb.classList.add('open');
+    };
+    const closeLb = () => { lb.classList.remove('open'); lbVid.pause(); };
+    document.getElementById('hero-viewport').onclick = () => openLb(activeShotSrc, activeIsVideo);
+    document.querySelectorAll('.mini-shot').forEach((el) => {
+      el.onclick = () => openLb(el.getAttribute('src'), el.tagName === 'VIDEO');
+    });
+    lb.onclick = closeLb;
+    window.addEventListener('keydown', (e) => { if (e.key === 'Escape') closeLb(); });
 
     // 6. Scroll IntersectionObserver Reveals
     const io = new IntersectionObserver((entries) => {
