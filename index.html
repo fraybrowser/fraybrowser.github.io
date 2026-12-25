@@ -69,7 +69,7 @@
       background: rgba(48, 209, 88, 0.12); color: #6ee794;
       border: 1px solid rgba(48, 209, 88, 0.3);
     }
-    .nav-links { display: flex; align-items: center; gap: 24px; }
+    .nav-links { display: flex; align-items: center; gap: 22px; }
     .nav-links a {
       color: var(--fg-dim); text-decoration: none; font-size: 13.4px; font-weight: 500;
       transition: color 0.18s ease;
@@ -293,7 +293,50 @@
     .compare-label.left { left: 16px; }
     .compare-label.right { right: 16px; }
     .compare-picks {
-      display: flex; justify-content: center; gap: 8px; margin-top: 16px;
+      display: flex; justify-content: center; flex-wrap: wrap; gap: 7px; margin-top: 16px;
+    }
+
+    /* Real Screenshot Filmstrip Gallery */
+    .filmstrip-wrap {
+      margin-top: 38px;
+      display: grid; grid-template-columns: repeat(5, 1fr); gap: 10px;
+    }
+    .film-tile {
+      position: relative; border-radius: 12px; overflow: hidden; cursor: zoom-in;
+      border: 1px solid var(--line); background: #0a0c12;
+      aspect-ratio: 1600 / 1012;
+      transition: transform 0.28s var(--spring), border-color 0.2s, box-shadow 0.28s;
+    }
+    .film-tile:hover {
+      transform: translateY(-4px) scale(1.02);
+      border-color: rgba(255, 255, 255, 0.3);
+      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.55);
+      z-index: 3;
+    }
+    .film-tile img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .film-tile span {
+      position: absolute; left: 8px; bottom: 8px;
+      font-size: 10.5px; font-weight: 600; color: #fff;
+      padding: 3px 8px; border-radius: 999px;
+      background: rgba(6, 7, 10, 0.72); backdrop-filter: blur(8px);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+    }
+
+    /* Feature Pill Tags */
+    .feat-pills { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 14px; }
+    .feat-pill {
+      font-size: 11.2px; font-weight: 540; color: var(--fg-dim);
+      padding: 4px 10px; border-radius: 999px;
+      background: rgba(255, 255, 255, 0.045); border: 1px solid rgba(255, 255, 255, 0.09);
+    }
+
+    /* Secondary Feature Grid (Everything Else Built In) */
+    .power-grid {
+      display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; margin-top: 14px;
+    }
+    @media (max-width: 860px) {
+      .filmstrip-wrap { grid-template-columns: repeat(2, 1fr); }
+      .power-grid { grid-template-columns: 1fr; }
     }
 
     /* Open Source Editorial Bento */
@@ -446,7 +489,8 @@
       <div class="nav-links">
         <a href="#morph">Transformations</a>
         <a href="#open-source">Open Source</a>
-        <a href="#craft">Craft &amp; Studio</a>
+        <a href="#craft">Features</a>
+        <a href="#gallery">Gallery</a>
         <a href="#install">Install</a>
       </div>
       <div class="nav-acts">
@@ -492,7 +536,10 @@
           <div class="shot-viewport" id="hero-viewport" title="Click to zoom">
             <img class="active" data-key="obsidian" src="./hero-obsidian.jpg" alt="Fray Browser Obsidian Silk Homescreen" />
             <img data-key="synthwave" src="./theme-synthwave.jpg" alt="Fray Browser Synthwave '84 Transformation" />
+            <img data-key="matrix" src="./theme-matrix.jpg" alt="Fray Browser Matrix Terminal Transformation" />
+            <img data-key="dracula" src="./theme-dracula.jpg" alt="Fray Browser Dracula Fireflies & Lava Lamp" />
             <img data-key="nord" src="./theme-nord.jpg" alt="Fray Browser Nord Aurora Horizontal Dock" />
+            <img data-key="brutal" src="./theme-brutal.jpg" alt="Fray Browser E-Ink Brutalist Mode" />
             <img data-key="studio" src="./fray-studio.jpg" alt="Fray AI Theme Architect & Appearance Studio" />
             <img data-key="wali" src="./wali-beta.jpg" alt="Wali AI Agent Closed Beta" />
           </div>
@@ -512,8 +559,17 @@
           <button class="shot-tab" data-key="synthwave" data-title="Synthwave '84" data-desc="Real capture — Hot pink neon tabs, scanline chrome & perspective cyber grid">
             <i style="background:#ff2e93"></i><span>Synthwave '84</span>
           </button>
-          <button class="shot-tab" data-key="nord" data-title="Nord Aurora Dock" data-desc="Real capture — Horizontal tab bar, northern lights & floating macOS dock">
+          <button class="shot-tab" data-key="matrix" data-title="Matrix Cyber Terminal" data-desc="Real capture — Falling Matrix glyphs, [Bracket] mono tabs, tech grid & >_ terminal bar">
+            <i style="background:#00ff66"></i><span>Matrix</span>
+          </button>
+          <button class="shot-tab" data-key="dracula" data-title="Dracula Fireflies" data-desc="Real capture — Floating ambient fireflies, lava lamp glow & velvet purple chrome">
+            <i style="background:#bd93f9"></i><span>Dracula</span>
+          </button>
+          <button class="shot-tab" data-key="nord" data-title="Nord Aurora Dock" data-desc="Real capture — Horizontal top tab bar, northern lights & floating macOS dock">
             <i style="background:#88c0d0"></i><span>Horizontal Dock</span>
+          </button>
+          <button class="shot-tab" data-key="brutal" data-title="E-Ink Brutalist" data-desc="Real capture — 0px razor geometry, right dotted sidebar, FRAY // OSS badge & Warp 3D">
+            <i style="background:#f5f5f5"></i><span>E-Ink Brutal</span>
           </button>
           <button class="shot-tab" data-key="studio" data-title="AI Theme Architect & Studio" data-desc="Real capture — Describe any aesthetic or pick from 21 full browser skins">
             <i style="background:#a855f7"></i><span>Theme Studio</span>
@@ -547,8 +603,11 @@
       </div>
 
       <div class="compare-picks">
-        <button class="shot-tab on" data-cmp="./theme-synthwave.jpg" data-lbl="Synthwave '84 · Cyber Grid">Compare: Synthwave '84</button>
-        <button class="shot-tab" data-cmp="./theme-nord.jpg" data-lbl="Nord Aurora · Horizontal Dock">Compare: Nord Horizontal Dock</button>
+        <button class="shot-tab on" data-cmp="./theme-synthwave.jpg" data-lbl="Synthwave '84 · Cyber Grid"><i style="background:#ff2e93"></i><span>Synthwave '84</span></button>
+        <button class="shot-tab" data-cmp="./theme-matrix.jpg" data-lbl="Matrix Terminal · [Bracket] Tabs"><i style="background:#00ff66"></i><span>Matrix Terminal</span></button>
+        <button class="shot-tab" data-cmp="./theme-dracula.jpg" data-lbl="Dracula · Fireflies & Lava Lamp"><i style="background:#bd93f9"></i><span>Dracula Fireflies</span></button>
+        <button class="shot-tab" data-cmp="./theme-nord.jpg" data-lbl="Nord Aurora · Horizontal Dock"><i style="background:#88c0d0"></i><span>Nord Horizontal Dock</span></button>
+        <button class="shot-tab" data-cmp="./theme-brutal.jpg" data-lbl="E-Ink Brutal · Right Sidebar & Warp 3D"><i style="background:#f5f5f5"></i><span>E-Ink Brutalist</span></button>
       </div>
     </section>
 
@@ -596,28 +655,66 @@
           <div>
             <div class="spot-ic"><svg viewBox="0 0 24 24"><path d="M12 3l1.9 5.8L20 11l-6.1 2.2L12 19l-1.9-5.8L4 11l6.1-2.2z"/></svg></div>
             <h3>AI Theme Architect &amp; 21 Full Skins</h3>
-            <p style="margin-bottom:14px">Type a vibe like <em>"Apple Liquid Glass"</em>, <em>"Synthwave '84"</em>, or <em>"Horizontal tabs with emerald glow"</em> — or pick from 21 curated skins, hit 1-click <strong>Shuffle</strong>, and save unlimited personal Looks.</p>
-            <p style="font-size:12.5px;color:var(--fg-faint)">Includes 8 Chrome surface textures (Ultra Glass, Tech Grid, Carbon, Scanlines, Hologram), 9 tab styles, 7 URL bar styles, and animated frame borders.</p>
+            <p style="margin-bottom:12px">Type any mood — like <em>"Matrix green hacker"</em>, <em>"Apple Liquid Glass"</em>, or <em>"Horizontal tabs with sakura petals"</em> — or choose from 21 hand-tuned skins, hit 1-click <strong>Shuffle</strong>, and save unlimited personal Looks.</p>
+            <div class="feat-pills">
+              <span class="feat-pill">8 Chrome Materials</span>
+              <span class="feat-pill">9 Tab Styles</span>
+              <span class="feat-pill">7 URL Bar Styles</span>
+              <span class="feat-pill">6 Animated Borders</span>
+              <span class="feat-pill">Custom Brand Badge</span>
+            </div>
           </div>
           <img class="mini-shot" src="./fray-studio.jpg" alt="Fray Theme Studio screenshot" />
         </div>
 
+        <div class="spot-card full">
+          <img class="mini-shot" src="./feature-palette.jpg" alt="Fray Command Palette screenshot" />
+          <div>
+            <div class="spot-ic"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="3"/><path d="M8 10l3 2-3 2M13 14h3"/></svg></div>
+            <h3>Command Palette (⌘K), Split View &amp; Workspaces</h3>
+            <p style="margin-bottom:12px">Press <code>⌘K</code> anywhere to jump between tabs (<code>@</code>), run browser actions (<code>&gt;</code>), launch side-by-side <strong>Split View</strong> (<code>⌘\</code>), organize colored Tab Groups, or switch isolated <strong>Workspaces &amp; Profiles</strong>.</p>
+            <div class="feat-pills">
+              <span class="feat-pill">Split View (⌘\)</span>
+              <span class="feat-pill">Workspaces</span>
+              <span class="feat-pill">Tab Groups</span>
+              <span class="feat-pill">Isolated Profiles</span>
+              <span class="feat-pill">Local Password Vault</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="spot-card full">
+          <div>
+            <div class="spot-ic"><svg viewBox="0 0 24 24"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg></div>
+            <h3>Custom Music, UI Sound Packs &amp; Resource Limiters</h3>
+            <p style="margin-bottom:12px">Upload your own <strong>MP3, WAV, M4A, OGG, or FLAC</strong> tracks or paste live internet radio streams — with automatic music ducking during videos or calls. Pair with 6 built-in ambient soundscapes, mechanical keyboard/UI sound packs, and live <strong>RAM, CPU &amp; Network Limiters</strong>.</p>
+            <div class="feat-pills">
+              <span class="feat-pill">Custom Audio Uploads</span>
+              <span class="feat-pill">Auto-Duck on Calls</span>
+              <span class="feat-pill">6 Ambient Soundscapes</span>
+              <span class="feat-pill">RAM / CPU / Net Limiter</span>
+              <span class="feat-pill">Panic Button (⌘⇧X)</span>
+            </div>
+          </div>
+          <img class="mini-shot" src="./feature-limiter.jpg" alt="Fray Sound, Custom Audio & Limiter Settings screenshot" />
+        </div>
+
         <div class="spot-card">
           <div class="spot-ic"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 3a9 9 0 0 0 0 18z"/></svg></div>
-          <h3>14 Live Canvas Backdrops</h3>
-          <p>Smooth GPU-friendly Aurora, Neural Constellation, Warp 3D, Lava Lamp, Hex Grid, Radar, and Matrix rain — plus custom MP4/WebM video wallpapers.</p>
+          <h3>14 Live Backdrops &amp; Video Wallpapers</h3>
+          <p>Smooth GPU-capped Aurora, Matrix Rain, Warp 3D, Lava Lamp, Neural Constellation, Cyber Grid, Hex, and Radar — plus custom MP4/WebM video wallpapers.</p>
         </div>
 
         <div class="spot-card">
           <div class="spot-ic"><svg viewBox="0 0 24 24"><path d="M12 2v4M12 18v4M4.93 4.93l2.83 2.83M16.24 16.24l2.83 2.83M2 12h4M18 12h4"/></svg></div>
-          <h3>Particles, Trails &amp; 11 Shaders</h3>
-          <p>Layer Snow, Fireflies, Sakura Petals, or Star Webs over your chrome, add Neon or Stardust cursor trails, and apply CRT, VHS, Bloom, or Blueprint shaders to any page.</p>
+          <h3>Particles, Trails &amp; 11 Page Shaders</h3>
+          <p>Layer Snow, Fireflies, Sakura Petals, or Star Webs over your chrome, enable Neon or Stardust cursor trails, and apply CRT, VHS, Bloom, or Blueprint shaders to any website.</p>
         </div>
 
         <div class="spot-card">
           <div class="spot-ic"><svg viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg></div>
-          <h3>Fray Shield &amp; Limiters</h3>
-          <p>Built-in ad &amp; tracker blocker, fingerprint shield, Panic Button (⌘⇧X), Chrome Web Store extensions, isolated profiles, and live RAM/CPU/Network limiters.</p>
+          <h3>Fray Shield, Extensions &amp; Auto-Updates</h3>
+          <p>Native ad &amp; tracker blocker with instant toggle, fingerprint shield, Chrome Web Store extensions, encrypted local password autofill, and built-in GitHub Releases auto-updates.</p>
         </div>
 
         <div class="spot-card full">
@@ -625,10 +722,31 @@
           <div>
             <div class="spot-ic"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09"/></svg></div>
             <h3>Wali AI Agent <span class="beta-tag">CLOSED BETA</span></h3>
-            <p style="margin-bottom:12px">A calm, editorial full-screen agent tab with its own persistent browser that stays invisible until sign-in is needed, free Cloud/Local Ollama support, parallel search sub-agents, autosaved chats, and native macOS microphone input.</p>
+            <p style="margin-bottom:12px">A calm, editorial full-screen agent tab with its own persistent browser that stays invisible until sign-in is needed, free Cloud/Local Ollama support, parallel search sub-agents, autosaved chats with cross-chat memory, and native macOS microphone input.</p>
             <p style="font-size:12.5px;color:var(--fg-faint)">Currently in early Closed Beta — actively evolving in public.</p>
           </div>
         </div>
+      </div>
+    </section>
+
+    <!-- COMPLETE REAL SCREENSHOT GALLERY -->
+    <section id="gallery" class="reveal" style="padding-top:24px">
+      <div class="sec-head" style="margin-bottom:28px">
+        <span class="eyebrow">10 Unedited Captures</span>
+        <h2>Every screenshot is real Fray.</h2>
+        <p>Zero mockups or renders. Click any capture below to inspect Fray at full 1600×1012 resolution.</p>
+      </div>
+      <div class="filmstrip-wrap">
+        <div class="film-tile"><img class="mini-shot" src="./hero-obsidian.jpg" alt="Obsidian Silk" /><span>Obsidian Silk</span></div>
+        <div class="film-tile"><img class="mini-shot" src="./theme-synthwave.jpg" alt="Synthwave '84" /><span>Synthwave '84</span></div>
+        <div class="film-tile"><img class="mini-shot" src="./theme-matrix.jpg" alt="Matrix Terminal" /><span>Matrix Terminal</span></div>
+        <div class="film-tile"><img class="mini-shot" src="./theme-dracula.jpg" alt="Dracula Fireflies" /><span>Dracula Fireflies</span></div>
+        <div class="film-tile"><img class="mini-shot" src="./theme-nord.jpg" alt="Nord Dock" /><span>Nord Horizontal</span></div>
+        <div class="film-tile"><img class="mini-shot" src="./theme-brutal.jpg" alt="E-Ink Brutal" /><span>E-Ink Brutalist</span></div>
+        <div class="film-tile"><img class="mini-shot" src="./fray-studio.jpg" alt="Fray Studio" /><span>Theme Studio</span></div>
+        <div class="film-tile"><img class="mini-shot" src="./feature-palette.jpg" alt="Command Palette" /><span>Command Palette</span></div>
+        <div class="film-tile"><img class="mini-shot" src="./feature-limiter.jpg" alt="Sound & Limiter" /><span>Audio &amp; Limiter</span></div>
+        <div class="film-tile"><img class="mini-shot" src="./wali-beta.jpg" alt="Wali AI Beta" /><span>Wali AI Beta</span></div>
       </div>
     </section>
 
