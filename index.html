@@ -450,7 +450,7 @@
       </div>
       <div class="meta-strip rise d3">
         <span>macOS 12+ · Apple Silicon</span>
-        <span>109 MB · Verified DMG</span>
+        <span>107 MB · Verified DMG</span>
         <button class="sha-btn" id="copy-sha" type="button">Copy SHA-256</button>
       </div>
 
@@ -642,7 +642,7 @@
           <h2 style="margin:0;font-size:clamp(26px,3.6vw,38px)">Up and running in 30 seconds.</h2>
         </div>
         <div class="seg">
-          <button class="on" id="tab-dmg" type="button">macOS DMG (109 MB)</button>
+          <button class="on" id="tab-dmg" type="button">macOS DMG (107 MB)</button>
           <button id="tab-src" type="button">Build From Source</button>
         </div>
       </div>
@@ -715,7 +715,7 @@
   </div>
 
   <script>
-    const DMG_SHA = '68b46a50ede79f5d5a2bebe2f453b29cedff864f003d885e887f27c07e2c4426';
+    const DMG_SHA = '96896321f30a293c03fb41b43f51f7c84dca9ec96f29a213ee33daca6d48a86f';
     document.getElementById('copy-sha').onclick = function () {
       navigator.clipboard.writeText(DMG_SHA).then(() => {
         this.textContent = 'SHA-256 Copied';
