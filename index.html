@@ -463,7 +463,6 @@
         <span>macOS 12+ · Apple Silicon</span>
         <span>107 MB · Verified DMG</span>
         <a class="sha-btn" href="#install" style="text-decoration:none">Zero-Warning Install (Homebrew / CLI) →</a>
-        <button class="sha-btn" id="copy-sha" type="button">Copy SHA-256</button>
       </div>
 
       <!-- FULL LIGHT-MODE ARCTIC HERO VIDEO -->
@@ -662,25 +661,19 @@
 
       <div class="steps" id="box-cli" style="grid-template-columns:1fr;gap:14px">
         <div class="step-box" style="display:flex;flex-direction:column;gap:12px">
-          <div style="display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap">
-            <div>
-              <span class="mono">HOMEBREW TAP · ZERO GATEKEEPER POPUPS</span>
-              <h4 style="margin-bottom:4px">Install &amp; update Fray with Homebrew</h4>
-              <p>Uses our official open-source Homebrew tap (<code>coolcoder2211/homebrew-fray</code>) — installs cleanly to <code>/Applications</code> without browser quarantine.</p>
-            </div>
-            <button class="btn-soft" id="copy-brew" type="button" style="height:36px;padding:0 16px;font-size:13px">Copy Homebrew</button>
+          <div>
+            <span class="mono">HOMEBREW TAP · ZERO GATEKEEPER POPUPS</span>
+            <h4 style="margin-bottom:4px">Install &amp; update Fray with Homebrew</h4>
+            <p>Uses our official open-source Homebrew tap (<code>coolcoder2211/homebrew-fray</code>) — installs cleanly to <code>/Applications</code> without browser quarantine.</p>
           </div>
           <pre class="code-pre"><code id="brew-cmd">brew install --cask --no-quarantine coolcoder2211/fray/fray</code></pre>
         </div>
 
         <div class="step-box" style="display:flex;flex-direction:column;gap:12px">
-          <div style="display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap">
-            <div>
-              <span class="mono">1-LINE MACOS TERMINAL · NO HOMEBREW NEEDED</span>
-              <h4 style="margin-bottom:4px">Download, install to /Applications &amp; open Fray in one command</h4>
-              <p>Downloads the verified Apple Silicon DMG via <code>curl</code> (no browser quarantine flag), copies <strong>Fray.app</strong> to <code>/Applications</code>, and launches Fray cleanly.</p>
-            </div>
-            <button class="btn-soft" id="copy-cli" type="button" style="height:36px;padding:0 16px;font-size:13px">Copy Command</button>
+          <div>
+            <span class="mono">1-LINE MACOS TERMINAL · NO HOMEBREW NEEDED</span>
+            <h4 style="margin-bottom:4px">Download, install to /Applications &amp; open Fray in one command</h4>
+            <p>Downloads the verified Apple Silicon DMG via <code>curl</code> (no browser quarantine flag), copies <strong>Fray.app</strong> to <code>/Applications</code>, and launches Fray cleanly.</p>
           </div>
           <pre class="code-pre"><code id="cli-cmd">curl -fL "https://github.com/coolcoder2211/fray/releases/download/v1.0.0/Fray-1.0.0-arm64.dmg" -o /tmp/Fray.dmg &amp;&amp; hdiutil attach /tmp/Fray.dmg -nobrowse -mountpoint /tmp/fray-mnt &amp;&amp; rm -rf /Applications/Fray.app &amp;&amp; cp -R /tmp/fray-mnt/Fray.app /Applications/ &amp;&amp; hdiutil detach /tmp/fray-mnt -force &amp;&amp; rm -f /tmp/Fray.dmg &amp;&amp; xattr -cr /Applications/Fray.app &amp;&amp; open /Applications/Fray.app</code></pre>
         </div>
@@ -754,14 +747,6 @@
   </div>
 
   <script>
-    const DMG_SHA = 'b7ba0e98a915d1a1d0024f34d89ac602a40df2449f225d84967bca151eb2bafa';
-    document.getElementById('copy-sha').onclick = function () {
-      navigator.clipboard.writeText(DMG_SHA).then(() => {
-        this.textContent = 'SHA-256 Copied';
-        setTimeout(() => { this.textContent = 'Copy SHA-256'; }, 2200);
-      });
-    };
-
     // Drag-to-Compare Live Curtain
     const cmpShell = document.getElementById('compare-shell');
     const cmpAfter = document.getElementById('compare-after');
@@ -820,20 +805,6 @@
     tabDmg.onclick = () => setInstallTab('dmg');
     tabCli.onclick = () => setInstallTab('cli');
     tabSrc.onclick = () => setInstallTab('src');
-    document.getElementById('copy-brew').onclick = function () {
-      const cmd = document.getElementById('brew-cmd').textContent;
-      navigator.clipboard.writeText(cmd).then(() => {
-        this.textContent = 'Copied!';
-        setTimeout(() => { this.textContent = 'Copy Homebrew'; }, 2200);
-      });
-    };
-    document.getElementById('copy-cli').onclick = function () {
-      const cmd = document.getElementById('cli-cmd').textContent;
-      navigator.clipboard.writeText(cmd).then(() => {
-        this.textContent = 'Copied!';
-        setTimeout(() => { this.textContent = 'Copy Command'; }, 2200);
-      });
-    };
 
     // Live GitHub Stars
     fetch('https://api.github.com/repos/coolcoder2211/fray')
