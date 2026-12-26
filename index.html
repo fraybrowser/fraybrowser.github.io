@@ -643,6 +643,7 @@
         </div>
         <div class="seg">
           <button class="on" id="tab-dmg" type="button">macOS DMG (107 MB)</button>
+          <button id="tab-cli" type="button">1-Line Install (No Warning)</button>
           <button id="tab-src" type="button">Build From Source</button>
         </div>
       </div>
@@ -656,12 +657,26 @@
         <div class="step-box">
           <span class="mono">STEP 02</span>
           <h4>Drag to Applications</h4>
-          <p>Drop <strong>Fray.app</strong> onto the Applications shortcut inside the disk image.</p>
+          <p>Drag <strong>Fray.app</strong> into your <strong>Applications</strong> folder first (do not launch directly from inside the mounted disk image).</p>
         </div>
         <div class="step-box">
           <span class="mono">STEP 03</span>
           <h4>First-Time Open</h4>
-          <p>Because Fray is a free unsigned open-source build, <strong>Control-click Fray → Open</strong> once, or run <code>xattr -cr /Applications/Fray.app</code>.</p>
+          <p>Because Fray is a free open-source build without a paid Apple Developer certificate, clear browser quarantine once: <code>xattr -cr /Applications/Fray.app &amp;&amp; open /Applications/Fray.app</code></p>
+        </div>
+      </div>
+
+      <div class="steps" id="box-cli" hidden style="grid-template-columns:1fr">
+        <div class="step-box" style="display:flex;flex-direction:column;gap:12px">
+          <div style="display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap">
+            <div>
+              <span class="mono">ZERO GATEKEEPER POPUPS · MACOS TERMINAL</span>
+              <h4 style="margin-bottom:4px">Download, install to /Applications &amp; open Fray in one command</h4>
+              <p>Downloads the verified Apple Silicon DMG via <code>curl</code> (no browser quarantine flag), copies <strong>Fray.app</strong> to <code>/Applications</code>, and launches Fray cleanly.</p>
+            </div>
+            <button class="btn-soft" id="copy-cli" type="button" style="height:36px;padding:0 16px;font-size:13px">Copy Command</button>
+          </div>
+          <pre style="margin:0;padding:14px 16px;border-radius:12px;background:#0f172a;color:#e2e8f0;font-family:var(--mono);font-size:12px;line-height:1.6;overflow-x:auto;white-space:pre-wrap;word-break:break-all"><code id="cli-cmd">curl -fL "https://github.com/coolcoder2211/fray/releases/download/v1.0.0/Fray-1.0.0-arm64.dmg" -o /tmp/Fray.dmg &amp;&amp; hdiutil attach /tmp/Fray.dmg -nobrowse -mountpoint /tmp/fray-mnt &amp;&amp; rm -rf /Applications/Fray.app &amp;&amp; cp -R /tmp/fray-mnt/Fray.app /Applications/ &amp;&amp; hdiutil detach /tmp/fray-mnt -force &amp;&amp; rm -f /tmp/Fray.dmg &amp;&amp; xattr -cr /Applications/Fray.app &amp;&amp; open /Applications/Fray.app</code></pre>
         </div>
       </div>
 
@@ -715,7 +730,7 @@
   </div>
 
   <script>
-    const DMG_SHA = '96896321f30a293c03fb41b43f51f7c84dca9ec96f29a213ee33daca6d48a86f';
+    const DMG_SHA = 'b7ba0e98a915d1a1d0024f34d89ac602a40df2449f225d84967bca151eb2bafa';
     document.getElementById('copy-sha').onclick = function () {
       navigator.clipboard.writeText(DMG_SHA).then(() => {
         this.textContent = 'SHA-256 Copied';
@@ -765,11 +780,29 @@
 
     // Install Toggle
     const tabDmg = document.getElementById('tab-dmg');
+    const tabCli = document.getElementById('tab-cli');
     const tabSrc = document.getElementById('tab-src');
     const boxDmg = document.getElementById('box-dmg');
+    const boxCli = document.getElementById('box-cli');
     const boxSrc = document.getElementById('box-src');
-    tabDmg.onclick = () => { tabDmg.classList.add('on'); tabSrc.classList.remove('on'); boxDmg.hidden = false; boxSrc.hidden = true; };
-    tabSrc.onclick = () => { tabSrc.classList.add('on'); tabDmg.classList.remove('on'); boxSrc.hidden = false; boxDmg.hidden = true; };
+    const setInstallTab = (which) => {
+      tabDmg.classList.toggle('on', which === 'dmg');
+      tabCli.classList.toggle('on', which === 'cli');
+      tabSrc.classList.toggle('on', which === 'src');
+      boxDmg.hidden = which !== 'dmg';
+      boxCli.hidden = which !== 'cli';
+      boxSrc.hidden = which !== 'src';
+    };
+    tabDmg.onclick = () => setInstallTab('dmg');
+    tabCli.onclick = () => setInstallTab('cli');
+    tabSrc.onclick = () => setInstallTab('src');
+    document.getElementById('copy-cli').onclick = function () {
+      const cmd = document.getElementById('cli-cmd').textContent;
+      navigator.clipboard.writeText(cmd).then(() => {
+        this.textContent = 'Copied!';
+        setTimeout(() => { this.textContent = 'Copy Command'; }, 2200);
+      });
+    };
 
     // Live GitHub Stars
     fetch('https://api.github.com/repos/coolcoder2211/fray')
