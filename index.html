@@ -461,50 +461,39 @@
     </header>
   </div>
 
-  <!-- CHAPTER 1: CUSTOMIZATION (6 REAL LIGHT-MODE HOMESCREEN STUDIO WORLDS) -->
+  <!-- CHAPTER 1: CUSTOMIZATION (NON-INTERACTIVE NORDIC AURORA + LIMITLESS CUSTOMIZATION) -->
   <section id="studio" class="band-soft">
     <div class="wrap reveal">
       <div class="center-head">
         <span class="kicker">01 · Customization</span>
-        <h2>Six daylight worlds. One click.</h2>
-        <p class="lead">Homescreen Studio reshapes Fray’s entire layout, tab bar position, typography, widgets, and 60fps backdrop — plus full dark themes whenever you want them.</p>
+        <h2>Infinite layouts. Every pixel yours.</h2>
+        <p class="lead">Homescreen Studio lets you reshape every layer of Fray — vertical or horizontal tabs, left or right sidebars, frosted bookmarks bar, floating docks, 14 live 60fps shaders, custom typography, widgets, light or dark palettes, and custom CSS.</p>
       </div>
 
-      <div class="world-tabs" id="world-tabs">
-        <button class="w-tab on" type="button" data-key="arctic" data-note="Arctic Silk — Glacial icy-blue Arctic sidebar, glass Bento cards &amp; live flowing Silk ribbons.">
-          <span class="mono">01</span>Arctic Silk
-        </button>
-        <button class="w-tab" type="button" data-key="sakura" data-note="Sakura Waves — Blush rose-quartz sidebar, gradient clock, rounded pill search &amp; live flowing Waves.">
-          <span class="mono">02</span>Sakura Waves
-        </button>
-        <button class="w-tab" type="button" data-key="zen" data-note="Nordic Aurora — Glacial horizontal top tab bar, floating glass dock &amp; live daylight Northern Lights.">
-          <span class="mono">03</span>Nordic Aurora
-        </button>
-        <button class="w-tab" type="button" data-key="eink" data-note="Matcha Neural — Soft sage-green sidebar &amp; live emerald Neural Constellation network.">
-          <span class="mono">04</span>Matcha Neural
-        </button>
-        <button class="w-tab" type="button" data-key="brutal" data-note="Lavender Lava — Soft violet horizontal top bar, circular shortcuts &amp; drifting pastel Lava orbs.">
-          <span class="mono">05</span>Lavender Lava
-        </button>
-        <button class="w-tab" type="button" data-key="editorial" data-note="Warm Editorial — Right-hand warm sand sidebar, serif clock &amp; drifting sunlit Atmosphere orbs.">
-          <span class="mono">06</span>Warm Editorial
-        </button>
+      <div class="mac-stage" style="margin-top:0; cursor:default">
+        <video src="./light-zen.mp4?v=3" poster="./light-zen.jpg?v=3" autoplay loop muted playsinline preload="auto"></video>
       </div>
+      <p class="gallery-note">Shown above: Nordic Aurora with horizontal top tabs, frosted pill bookmarks bar, live daylight Aurora shader, and Floating Glass Dock.</p>
 
-      <div class="gallery-stage" id="gallery-stage" title="Click to inspect fullscreen">
-        <video class="active" data-key="arctic" src="./light-arctic.mp4?v=2" poster="./light-arctic.jpg?v=2" autoplay loop muted playsinline></video>
-        <video data-key="sakura" src="./light-sakura.mp4?v=2" poster="./light-sakura.jpg?v=2" autoplay loop muted playsinline preload="metadata"></video>
-        <video data-key="zen" src="./light-zen.mp4?v=2" poster="./light-zen.jpg?v=2" autoplay loop muted playsinline preload="metadata"></video>
-        <video data-key="eink" src="./light-eink.mp4?v=2" poster="./light-eink.jpg?v=2" autoplay loop muted playsinline preload="metadata"></video>
-        <video data-key="brutal" src="./light-brutal.mp4?v=2" poster="./light-brutal.jpg?v=2" autoplay loop muted playsinline preload="metadata"></video>
-        <video data-key="editorial" src="./light-editorial.mp4?v=2" poster="./light-editorial.jpg?v=2" autoplay loop muted playsinline preload="metadata"></video>
+      <div class="three-cols">
+        <div>
+          <h4>Every Bar &amp; Layout</h4>
+          <p>Move tabs to the left sidebar, right sidebar, or horizontal top bar. Toggle the frosted pill bookmarks bar, floating dock, Bento cards, compact chrome, and tab shapes.</p>
+        </div>
+        <div>
+          <h4>14 Live 60fps Backdrops</h4>
+          <p>Choose from real-time animated canvases — Aurora, Silk, Waves, Neural Constellation, Matrix, Lava, Warp, and more — or import any image or video wallpaper.</p>
+        </div>
+        <div>
+          <h4>No Preset Limits</h4>
+          <p>Start from dozens of Light and Dark studio looks, dial in custom gradients, fonts, glass opacity, and UI sounds, or describe any aesthetic in plain English with AI Theme Architect.</p>
+        </div>
       </div>
-      <p class="gallery-note" id="gallery-note">Arctic Silk — Glacial icy-blue Arctic sidebar, glass Bento cards &amp; live flowing Silk ribbons.</p>
 
       <!-- LIGHT-MODE DRAG-TO-COMPARE CURTAIN -->
       <div class="curtain-wrap">
         <div class="curtain-label">
-          <strong>Drag to compare two live daylight worlds</strong>
+          <strong>Drag to compare two completely different setups</strong>
           <span>Same browser — left icy Arctic Silk vs. right-sidebar Warm Editorial</span>
         </div>
         <div class="compare-shell" id="compare-shell">
@@ -734,24 +723,6 @@
       });
     };
 
-    // Horizontal Light-World Gallery Tabs
-    const galVids = [...document.querySelectorAll('#gallery-stage video')];
-    const galNote = document.getElementById('gallery-note');
-    let activeGalSrc = './light-arctic.mp4?v=2';
-    document.querySelectorAll('#world-tabs .w-tab').forEach((btn) => {
-      btn.onclick = () => {
-        document.querySelectorAll('#world-tabs .w-tab').forEach((b) => b.classList.remove('on'));
-        btn.classList.add('on');
-        const key = btn.dataset.key;
-        galNote.textContent = btn.dataset.note || '';
-        galVids.forEach((v) => {
-          const hit = v.dataset.key === key;
-          v.classList.toggle('active', hit);
-          if (hit) { activeGalSrc = v.getAttribute('src'); v.play().catch(() => {}); }
-        });
-      };
-    });
-
     // Drag-to-Compare Live Curtain
     const cmpShell = document.getElementById('compare-shell');
     const cmpAfter = document.getElementById('compare-after');
@@ -782,7 +753,6 @@
     };
     const closeLb = () => { lb.classList.remove('open'); lbVid.pause(); };
     document.getElementById('hero-stage').onclick = () => openLb('./light-arctic.mp4?v=2', true);
-    document.getElementById('gallery-stage').onclick = () => openLb(activeGalSrc, true);
     document.querySelectorAll('.lb-media').forEach((el) => { el.onclick = () => openLb(el.getAttribute('src'), el.tagName === 'VIDEO'); });
     lb.onclick = closeLb;
     window.addEventListener('keydown', (e) => { if (e.key === 'Escape') closeLb(); });
