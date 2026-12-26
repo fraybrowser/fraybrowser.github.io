@@ -401,6 +401,17 @@
       .split-row.rev .split-img { order: 2; }
       .oss-grid { grid-template-columns: repeat(2, 1fr); }
     }
+    .code-pre {
+      margin: 0; padding: 14px 16px; border-radius: 12px;
+      background: #0f172a; color: #e2e8f0;
+      font-family: var(--mono); font-size: 12.5px; line-height: 1.6;
+      overflow-x: auto; white-space: pre-wrap; word-break: break-all;
+      border: 1px solid rgba(15, 23, 42, .12);
+    }
+    .code-pre code {
+      background: transparent !important; color: inherit !important;
+      padding: 0 !important; border: none !important; font-size: inherit;
+    }
   </style>
 </head>
 <body>
@@ -451,6 +462,7 @@
       <div class="meta-strip rise d3">
         <span>macOS 12+ · Apple Silicon</span>
         <span>107 MB · Verified DMG</span>
+        <a class="sha-btn" href="#install" style="text-decoration:none">Zero-Warning Install (Homebrew / CLI) →</a>
         <button class="sha-btn" id="copy-sha" type="button">Copy SHA-256</button>
       </div>
 
@@ -642,13 +654,39 @@
           <h2 style="margin:0;font-size:clamp(26px,3.6vw,38px)">Up and running in 30 seconds.</h2>
         </div>
         <div class="seg">
-          <button class="on" id="tab-dmg" type="button">macOS DMG (107 MB)</button>
-          <button id="tab-cli" type="button">1-Line Install (No Warning)</button>
+          <button class="on" id="tab-cli" type="button">Zero-Warning Install</button>
+          <button id="tab-dmg" type="button">macOS DMG (107 MB)</button>
           <button id="tab-src" type="button">Build From Source</button>
         </div>
       </div>
 
-      <div class="steps" id="box-dmg">
+      <div class="steps" id="box-cli" style="grid-template-columns:1fr;gap:14px">
+        <div class="step-box" style="display:flex;flex-direction:column;gap:12px">
+          <div style="display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap">
+            <div>
+              <span class="mono">HOMEBREW TAP · ZERO GATEKEEPER POPUPS</span>
+              <h4 style="margin-bottom:4px">Install &amp; update Fray with Homebrew</h4>
+              <p>Uses our official open-source Homebrew tap (<code>coolcoder2211/homebrew-fray</code>) — installs cleanly to <code>/Applications</code> without browser quarantine.</p>
+            </div>
+            <button class="btn-soft" id="copy-brew" type="button" style="height:36px;padding:0 16px;font-size:13px">Copy Homebrew</button>
+          </div>
+          <pre class="code-pre"><code id="brew-cmd">brew install --cask --no-quarantine coolcoder2211/fray/fray</code></pre>
+        </div>
+
+        <div class="step-box" style="display:flex;flex-direction:column;gap:12px">
+          <div style="display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap">
+            <div>
+              <span class="mono">1-LINE MACOS TERMINAL · NO HOMEBREW NEEDED</span>
+              <h4 style="margin-bottom:4px">Download, install to /Applications &amp; open Fray in one command</h4>
+              <p>Downloads the verified Apple Silicon DMG via <code>curl</code> (no browser quarantine flag), copies <strong>Fray.app</strong> to <code>/Applications</code>, and launches Fray cleanly.</p>
+            </div>
+            <button class="btn-soft" id="copy-cli" type="button" style="height:36px;padding:0 16px;font-size:13px">Copy Command</button>
+          </div>
+          <pre class="code-pre"><code id="cli-cmd">curl -fL "https://github.com/coolcoder2211/fray/releases/download/v1.0.0/Fray-1.0.0-arm64.dmg" -o /tmp/Fray.dmg &amp;&amp; hdiutil attach /tmp/Fray.dmg -nobrowse -mountpoint /tmp/fray-mnt &amp;&amp; rm -rf /Applications/Fray.app &amp;&amp; cp -R /tmp/fray-mnt/Fray.app /Applications/ &amp;&amp; hdiutil detach /tmp/fray-mnt -force &amp;&amp; rm -f /tmp/Fray.dmg &amp;&amp; xattr -cr /Applications/Fray.app &amp;&amp; open /Applications/Fray.app</code></pre>
+        </div>
+      </div>
+
+      <div class="steps" id="box-dmg" hidden>
         <div class="step-box">
           <span class="mono">STEP 01</span>
           <h4>Download &amp; Mount</h4>
@@ -661,22 +699,8 @@
         </div>
         <div class="step-box">
           <span class="mono">STEP 03</span>
-          <h4>First-Time Open</h4>
-          <p>Because Fray is a free open-source build without a paid Apple Developer certificate, clear browser quarantine once: <code>xattr -cr /Applications/Fray.app &amp;&amp; open /Applications/Fray.app</code></p>
-        </div>
-      </div>
-
-      <div class="steps" id="box-cli" hidden style="grid-template-columns:1fr">
-        <div class="step-box" style="display:flex;flex-direction:column;gap:12px">
-          <div style="display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap">
-            <div>
-              <span class="mono">ZERO GATEKEEPER POPUPS · MACOS TERMINAL</span>
-              <h4 style="margin-bottom:4px">Download, install to /Applications &amp; open Fray in one command</h4>
-              <p>Downloads the verified Apple Silicon DMG via <code>curl</code> (no browser quarantine flag), copies <strong>Fray.app</strong> to <code>/Applications</code>, and launches Fray cleanly.</p>
-            </div>
-            <button class="btn-soft" id="copy-cli" type="button" style="height:36px;padding:0 16px;font-size:13px">Copy Command</button>
-          </div>
-          <pre style="margin:0;padding:14px 16px;border-radius:12px;background:#0f172a;color:#e2e8f0;font-family:var(--mono);font-size:12px;line-height:1.6;overflow-x:auto;white-space:pre-wrap;word-break:break-all"><code id="cli-cmd">curl -fL "https://github.com/coolcoder2211/fray/releases/download/v1.0.0/Fray-1.0.0-arm64.dmg" -o /tmp/Fray.dmg &amp;&amp; hdiutil attach /tmp/Fray.dmg -nobrowse -mountpoint /tmp/fray-mnt &amp;&amp; rm -rf /Applications/Fray.app &amp;&amp; cp -R /tmp/fray-mnt/Fray.app /Applications/ &amp;&amp; hdiutil detach /tmp/fray-mnt -force &amp;&amp; rm -f /tmp/Fray.dmg &amp;&amp; xattr -cr /Applications/Fray.app &amp;&amp; open /Applications/Fray.app</code></pre>
+          <h4>First-Time Open (2 Clicks)</h4>
+          <p>Because Fray is a free open-source build without a paid Apple Developer certificate, if macOS shows a prompt click <strong>Done</strong>, then open <strong>System Settings → Privacy &amp; Security → Open Anyway</strong> once.</p>
         </div>
       </div>
 
@@ -796,6 +820,13 @@
     tabDmg.onclick = () => setInstallTab('dmg');
     tabCli.onclick = () => setInstallTab('cli');
     tabSrc.onclick = () => setInstallTab('src');
+    document.getElementById('copy-brew').onclick = function () {
+      const cmd = document.getElementById('brew-cmd').textContent;
+      navigator.clipboard.writeText(cmd).then(() => {
+        this.textContent = 'Copied!';
+        setTimeout(() => { this.textContent = 'Copy Homebrew'; }, 2200);
+      });
+    };
     document.getElementById('copy-cli').onclick = function () {
       const cmd = document.getElementById('cli-cmd').textContent;
       navigator.clipboard.writeText(cmd).then(() => {
