@@ -412,6 +412,143 @@
       background: transparent !important; color: inherit !important;
       padding: 0 !important; border: none !important; font-size: inherit;
     }
+
+    /* ── Compare Matrix (SigmaOS-inspired Light Mode) ── */
+    .cmp-pillars {
+      display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px;
+      margin-bottom: 28px;
+    }
+    .cmp-pillar {
+      padding: 20px 22px; border-radius: 18px;
+      background: #ffffff; border: 1px solid var(--line);
+      box-shadow: 0 10px 30px -24px rgba(15, 23, 42, .16);
+    }
+    .cmp-pillar-ic {
+      width: 34px; height: 34px; border-radius: 10px; margin-bottom: 12px;
+      display: grid; place-items: center;
+      background: rgba(37, 99, 235, .08); color: var(--blue);
+      border: 1px solid rgba(37, 99, 235, .14);
+    }
+    .cmp-pillar h4 { margin: 0 0 6px; font-size: 15.5px; font-weight: 660; letter-spacing: -.018em; color: var(--ink); }
+    .cmp-pillar p { margin: 0; font-size: 13.5px; line-height: 1.55; color: var(--ink-soft); }
+
+    .cmp-card {
+      border-radius: 22px; overflow: hidden;
+      background: #ffffff; border: 1px solid var(--line);
+      box-shadow: 0 24px 64px -32px rgba(15, 23, 42, .14);
+    }
+    .cmp-scroll { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+    .cmp-tbl {
+      width: 100%; min-width: 720px; border-collapse: collapse; text-align: left;
+      font-size: 13.5px;
+    }
+    .cmp-tbl thead th {
+      padding: 18px 16px; font-weight: 640; font-size: 13.5px; color: var(--ink-soft);
+      border-bottom: 1px solid var(--line); text-align: center; vertical-align: middle;
+    }
+    .cmp-tbl thead th:first-child { text-align: left; padding-left: 24px; color: var(--ink-faint); font-size: 12px; text-transform: uppercase; letter-spacing: .08em; }
+    .cmp-tbl tbody td {
+      padding: 14px 16px; border-bottom: 1px solid rgba(15, 23, 42, .055);
+      text-align: center; vertical-align: middle; color: var(--ink-soft);
+    }
+    .cmp-tbl tbody tr:last-child td { border-bottom: 0; }
+    .cmp-tbl tbody tr:hover td:not(.col-fray) { background: rgba(248, 250, 252, .7); }
+    .cmp-tbl tbody td:first-child {
+      text-align: left; padding-left: 24px; font-weight: 570; color: var(--ink);
+    }
+    .cmp-tbl tbody td:first-child small {
+      display: block; font-weight: 430; font-size: 12px; color: var(--ink-faint); margin-top: 2px;
+    }
+    .col-fray {
+      background: linear-gradient(180deg, rgba(37, 99, 235, .055), rgba(37, 99, 235, .025));
+      border-left: 1px solid rgba(37, 99, 235, .14);
+      border-right: 1px solid rgba(37, 99, 235, .14);
+      color: var(--ink) !important; font-weight: 610;
+    }
+    thead .col-fray {
+      background: linear-gradient(180deg, rgba(37, 99, 235, .10), rgba(37, 99, 235, .05));
+      color: var(--ink) !important;
+    }
+    .fray-th {
+      display: inline-flex; align-items: center; gap: 7px; justify-content: center;
+      font-size: 14.5px; font-weight: 700; color: var(--ink);
+    }
+    .fray-th svg { width: 22px; height: 22px; border-radius: 6px; }
+    .c-yes {
+      display: inline-flex; align-items: center; gap: 6px; justify-content: center;
+      font-size: 12.6px; font-weight: 600; color: #1d4ed8;
+    }
+    .c-yes i {
+      width: 19px; height: 19px; border-radius: 50%; flex: none;
+      display: inline-grid; place-items: center;
+      background: #2563eb; color: #ffffff;
+    }
+    .c-ok {
+      display: inline-grid; place-items: center;
+      width: 20px; height: 20px; border-radius: 50%;
+      background: rgba(15, 23, 42, .07); color: #334155;
+    }
+    .c-no {
+      display: inline-block; width: 12px; height: 2px; border-radius: 2px;
+      background: rgba(15, 23, 42, .18); vertical-align: middle;
+    }
+    .c-part {
+      display: inline-block; padding: 3px 9px; border-radius: 999px;
+      font-size: 11.5px; font-weight: 540; color: #475569;
+      background: rgba(15, 23, 42, .055);
+    }
+    .cmp-foot {
+      padding: 13px 24px; border-top: 1px solid var(--line);
+      background: #f8fafc; font-size: 12px; color: var(--ink-faint);
+      display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap;
+    }
+
+    /* ── 12-Card Built-In Capabilities Grid ── */
+    .feat-bento-head {
+      margin: 76px 0 26px; display: flex; align-items: flex-end; justify-content: space-between; gap: 16px; flex-wrap: wrap;
+    }
+    .feat-bento-head h3 { margin: 0; font-size: clamp(22px, 3vw, 30px); font-weight: 680; letter-spacing: -.028em; color: var(--ink); }
+    .feat-bento-head p { margin: 0; font-size: 14.5px; color: var(--ink-soft); max-width: 480px; line-height: 1.55; }
+    .feat-bento {
+      display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px;
+    }
+    .fb-card {
+      padding: 20px 21px; border-radius: 18px;
+      background: #ffffff; border: 1px solid var(--line);
+      box-shadow: 0 10px 28px -24px rgba(15, 23, 42, .16);
+      display: flex; flex-direction: column; gap: 9px;
+      transition: transform .18s var(--ease), border-color .18s var(--ease), box-shadow .18s var(--ease);
+    }
+    .fb-card:hover {
+      transform: translateY(-2px);
+      border-color: rgba(37, 99, 235, .24);
+      box-shadow: 0 18px 38px -26px rgba(37, 99, 235, .24);
+    }
+    .fb-top {
+      display: flex; align-items: center; justify-content: space-between; gap: 10px;
+    }
+    .fb-ic {
+      width: 34px; height: 34px; border-radius: 10px; flex: none;
+      display: grid; place-items: center;
+      background: rgba(37, 99, 235, .08); color: var(--blue);
+      border: 1px solid rgba(37, 99, 235, .14);
+    }
+    .fb-kbd {
+      font-family: var(--mono); font-size: 11px; font-weight: 560; color: var(--ink-faint);
+      padding: 3px 8px; border-radius: 999px; background: #f8fafc; border: 1px solid var(--line);
+    }
+    .fb-card h4 { margin: 2px 0 0; font-size: 15px; font-weight: 660; letter-spacing: -.016em; color: var(--ink); }
+    .fb-card p { margin: 0; font-size: 13.4px; line-height: 1.56; color: var(--ink-soft); }
+
+    @media (max-width: 900px) {
+      .feat-bento { grid-template-columns: repeat(2, 1fr); }
+    }
+    @media (max-width: 820px) {
+      .cmp-pillars { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 580px) {
+      .feat-bento { grid-template-columns: 1fr; }
+    }
   </style>
 </head>
 <body>
@@ -432,6 +569,7 @@
         <a href="#adblock">Ad Blocker</a>
         <a href="#ai">AI</a>
         <a href="#features">Features</a>
+        <a href="#compare">Compare</a>
         <a href="#open-source">Open Source</a>
       </div>
       <div class="nav-acts">
@@ -488,16 +626,16 @@
 
       <div class="three-cols">
         <div>
-          <h4>Every Bar &amp; Layout</h4>
-          <p>Move tabs to the left sidebar, right sidebar, or horizontal top bar. Switch between floating glass docks, Bento cards, compact chrome, and custom tab shapes.</p>
+          <h4>Every Bar, Side &amp; Shape</h4>
+          <p>Switch effortlessly between a left sidebar, right editorial rail, or classic horizontal top bar. Customize tab pills, compact auto-hide chrome, frosted bookmarks bar, Floating Glass Dock, and Bento widgets — and websites like Google automatically match your Light or Dark mode.</p>
         </div>
         <div>
-          <h4>14 Live 60fps Backdrops</h4>
-          <p>Choose from real-time animated canvases — Aurora, Silk, Waves, Neural Constellation, Matrix, Lava, Warp, and more — or import any image or video wallpaper.</p>
+          <h4>14 Live 60fps Shaders &amp; Video</h4>
+          <p>Bring your new tab to life with hardware-accelerated 60fps canvases — Aurora, Silk, Waves, Neural Constellation, Matrix, Lava, Warp, Stars, and more — or import any local photo or looping MP4 video wallpaper with custom blur, dim, and vignette.</p>
         </div>
         <div>
-          <h4>No Preset Limits</h4>
-          <p>Start from dozens of Light and Dark studio looks, dial in custom gradients, fonts, glass opacity, and UI sounds, or describe any aesthetic in plain English with AI Theme Architect.</p>
+          <h4>Shareable .fraymod Packs &amp; AI Themes</h4>
+          <p>Dial in custom typography, glass opacity, cursor FX, and sound packs — then export your entire setup as a 1-click <code>.fraymod</code> bundle to share with friends, or tell AI Theme Architect the vibe you want in plain English.</p>
         </div>
       </div>
 
@@ -532,11 +670,11 @@
           <h2>Built-in ad &amp; tracker blocker.</h2>
           <p class="lead">No third-party extensions needed. Fray Shield intercepts ads, trackers, and cookie banners right at the network layer — with a 1-click toggle per site.</p>
           <ul class="check-list">
-            <li><strong>Network Ad Blocking</strong><span>Auto-synced community blocklists</span></li>
-            <li><strong>Cosmetic &amp; Cookie Filter</strong><span>Hides consent popups &amp; ad gaps</span></li>
-            <li><strong>Fingerprint Shield &amp; GPC</strong><span>Protects hardware identity</span></li>
-            <li><strong>Tracker-Free Link Copy</strong><span>Strips utm / fbclid / gclid params</span></li>
-            <li><strong>Panic Button (⌘⇧X / F12)</strong><span>Mutes &amp; hides all tabs instantly</span></li>
+            <li><strong>Network &amp; YouTube Ad Blocking</strong><span>Auto-synced community lists block ad servers before they load</span></li>
+            <li><strong>Cosmetic &amp; Cookie Banner Filter</strong><span>Collapses empty ad frames and auto-dismisses GDPR popups</span></li>
+            <li><strong>Fingerprint Shield, HTTPS &amp; GPC</strong><span>Randomizes canvas readback, enforces HTTPS, and sends Sec-GPC</span></li>
+            <li><strong>Tracker-Free Link Cleaning</strong><span>Automatically strips utm_*, fbclid, gclid &amp; si tracking parameters</span></li>
+            <li><strong>Cookie Auto-Destruct &amp; Panic Button</strong><span>Wipe site cookies on tab close or press ⌘⇧X / F12 to mute &amp; hide all tabs</span></li>
           </ul>
         </div>
         <div>
@@ -560,15 +698,15 @@
       <div class="three-cols">
         <div>
           <h4>Wali Autonomous Tab</h4>
-          <p>Lives as a real tab (<code>fray://wali</code>) with an invisible persistent browser that only appears when sign-in is needed, parallel search sub-agents, autosaved chats, and native macOS microphone input.</p>
+          <p>Runs inside a real tab (<code>fray://wali</code>) powered by free Cloud or Local Ollama models. Includes parallel multi-source web search, autosaved chat history, native macOS voice input, and a persistent background browser that only pops up when sign-in is required.</p>
         </div>
         <div>
           <h4>AI Theme Architect</h4>
-          <p>Type any vibe — <em>"Apple Liquid Glass"</em>, <em>"Warm Japanese Paper"</em>, or <em>"Horizontal tabs with emerald glow"</em> — and Fray transforms its colors, layout, backdrop, and tab bar instantly.</p>
+          <p>Describe any aesthetic in plain English — <em>“Apple Liquid Glass”</em>, <em>“Warm Japanese Paper”</em>, or <em>“Horizontal tabs with emerald aurora”</em> — and Fray compiles over 65 layout, color, backdrop, font, and tab-bar settings in one click.</p>
         </div>
         <div>
-          <h4>Multi-AI Broadcast Sidebar</h4>
-          <p>Switch between ChatGPT, Claude, Gemini, Perplexity, Grok, and DeepSeek in the right drawer with 1-click active page context.</p>
+          <h4>Multi-AI Sidebar &amp; Smart Tab Tools</h4>
+          <p>Hit <code>⌘E</code> to keep ChatGPT, Claude, Gemini, Perplexity, Grok, or DeepSeek beside any webpage with 1-click page summaries, plus AI Smart Grouping that automatically organizes messy tabs into workspaces.</p>
         </div>
       </div>
     </div>
@@ -587,11 +725,11 @@
         <div class="split-row reveal">
           <div class="split-txt">
             <h3>Command Palette (⌘K), Split View &amp; Workspaces.</h3>
-            <p>Hit <code>⌘K</code> to jump across open tabs, run commands, launch side-by-side Split View (<code>⌘\</code>), organize colored Tab Groups, or isolate cookies across Workspaces and Profiles.</p>
+            <p>Press <code>⌘K</code> to jump across open tabs, run 70+ browser actions, or snap two pages side-by-side in Split View (<code>⌘\</code>) with saved split presets. Separate work, study, and personal sessions with color-coded Workspaces, Tab Groups, and isolated Profiles.</p>
             <div class="mini-specs">
-              <span>Split View (⌘\)</span>
+              <span>Split View &amp; Presets (⌘\)</span>
               <span>Workspaces &amp; Tab Groups</span>
-              <span>Local Keychain Password Vault</span>
+              <span>70+ Instant Commands (⌘K)</span>
               <span>Chrome Web Store (Add to Fray)</span>
             </div>
           </div>
@@ -602,13 +740,13 @@
 
         <div class="split-row rev reveal">
           <div class="split-txt">
-            <h3>Custom Music, UI Sound Packs &amp; Hardware Limiters.</h3>
-            <p>Upload your own MP3, WAV, or FLAC songs and live radio streams with automatic music ducking during calls or videos. Pair with 6 built-in ambient soundscapes and live RAM, CPU, and Network limiters.</p>
+            <h3>Custom Music Studio, UI Sounds &amp; Hardware Limiters.</h3>
+            <p>Upload your own MP3, WAV, M4A, OGG, or FLAC tracks and internet radio streams — Fray automatically ducks your background music whenever a call or tab video plays. Pair with 6 live-synthesized ambient soundscapes, mechanical UI sound packs, and real-time RAM, CPU, and Network bandwidth limiters.</p>
             <div class="mini-specs">
-              <span>MP3 / WAV / FLAC Uploads</span>
+              <span>MP3 / WAV / FLAC + Streams</span>
               <span>Auto-Duck on Tab Audio</span>
-              <span>RAM / CPU / Net Cap</span>
-              <span>GitHub Auto-Update Framework</span>
+              <span>6 Procedural Soundscapes</span>
+              <span>Live RAM / CPU / Net Caps</span>
             </div>
           </div>
           <div class="split-img">
@@ -616,14 +754,312 @@
           </div>
         </div>
       </div>
+
+      <!-- 12-CARD BUILT-IN CAPABILITIES GRID -->
+      <div class="feat-bento-head reveal">
+        <div>
+          <span class="kicker" style="margin-bottom:6px">AND SO MUCH MORE</span>
+          <h3>12 power features built right into Fray.</h3>
+        </div>
+        <p>Every tool you usually install five separate extensions for — engineered natively into Fray with zero extra memory bloat.</p>
+      </div>
+
+      <div class="feat-bento reveal">
+        <div class="fb-card">
+          <div class="fb-top">
+            <span class="fb-ic"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg></span>
+            <span class="fb-kbd">⌥ + Click</span>
+          </div>
+          <h4>Glance Link Previews</h4>
+          <p>Option-click any link to peek at the page in a sleek floating overlay — read, check a reference, and dismiss with Esc without cluttering your tab bar.</p>
+        </div>
+
+        <div class="fb-card">
+          <div class="fb-top">
+            <span class="fb-ic"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 7V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v2"/></svg></span>
+            <span class="fb-kbd">Containers</span>
+          </div>
+          <h4>Isolated Container Tabs</h4>
+          <p>Open Work, Shopping, or Sandbox tabs with completely separate cookies and logins inside the same window — stay signed into multiple accounts at once.</p>
+        </div>
+
+        <div class="fb-card">
+          <div class="fb-top">
+            <span class="fb-ic"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg></span>
+            <span class="fb-kbd">Per-Site</span>
+          </div>
+          <h4>Site Boosts &amp; Force Dark</h4>
+          <p>Inject custom CSS, tweak fonts, or toggle Force Dark Mode on any stubborn bright site with 1-click per-site exclusions — plus automatic Google Light/Dark sync.</p>
+        </div>
+
+        <div class="fb-card">
+          <div class="fb-top">
+            <span class="fb-ic"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg></span>
+            <span class="fb-kbd">⌘⇧S</span>
+          </div>
+          <h4>Screenshot &amp; Annotator</h4>
+          <p>Capture any webpage and immediately draw arrows, highlight boxes, or privacy-blur sensitive details right inside Fray before copying or saving.</p>
+        </div>
+
+        <div class="fb-card">
+          <div class="fb-top">
+            <span class="fb-ic"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="14" rx="2"/><rect x="12" y="9" width="8" height="6" rx="1"/></svg></span>
+            <span class="fb-kbd">⌘⇧P</span>
+          </div>
+          <h4>Floating Mini-Browser &amp; Auto PiP</h4>
+          <p>Pin any tab as a floating mini-window above your workspace, pop playing videos into Picture-in-Picture automatically, and cycle playback speeds on the fly.</p>
+        </div>
+
+        <div class="fb-card">
+          <div class="fb-top">
+            <span class="fb-ic"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg></span>
+            <span class="fb-kbd">⌘⇧F</span>
+          </div>
+          <h4>Zen Focus Mode &amp; Pomodoro</h4>
+          <p>Collapse every sidebar and toolbar into a distraction-free Theater View, paired with a built-in 25-minute Focus Timer and ambient soundscapes.</p>
+        </div>
+
+        <div class="fb-card">
+          <div class="fb-top">
+            <span class="fb-ic"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg></span>
+            <span class="fb-kbd">⌥⌘R</span>
+          </div>
+          <h4>Reader Mode, Translate &amp; TTS</h4>
+          <p>Strip ads and sidebars into crisp distraction-free reading, translate foreign pages to English in one click, or listen hands-free with built-in Read Aloud.</p>
+        </div>
+
+        <div class="fb-card">
+          <div class="fb-top">
+            <span class="fb-ic"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2.69l5.66 5.66a8 8 0 1 1-11.31 0z"/></svg></span>
+            <span class="fb-kbd">Design</span>
+          </div>
+          <h4>Designer X-Ray &amp; Eyedropper</h4>
+          <p>Sample any color anywhere on screen with the native Color Eyedropper, or activate Designer X-Ray to inspect live typography, spacing, and CSS styles.</p>
+        </div>
+
+        <div class="fb-card">
+          <div class="fb-top">
+            <span class="fb-ic"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 17 12 22 22 17"/><polyline points="2 12 12 17 22 12"/></svg></span>
+            <span class="fb-kbd">Ctrl+Tab</span>
+          </div>
+          <h4>Spatial Switcher &amp; Tab Hygiene</h4>
+          <p>Glide between recent tabs with a visual MRU switcher, sleep inactive tabs to free RAM, auto-group tabs by domain, and close duplicates in one click.</p>
+        </div>
+
+        <div class="fb-card">
+          <div class="fb-top">
+            <span class="fb-ic"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg></span>
+            <span class="fb-kbd">AES-256</span>
+          </div>
+          <h4>Keychain Vault &amp; Encrypted Sync</h4>
+          <p>Store logins locally with macOS Keychain encryption, generate 20-character strong passwords instantly, and export AES-256-GCM <code>.fraysync</code> backups to iCloud Drive.</p>
+        </div>
+
+        <div class="fb-card">
+          <div class="fb-top">
+            <span class="fb-ic"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg></span>
+            <span class="fb-kbd">⌘⇧E</span>
+          </div>
+          <h4>Side Notes, Reading List &amp; QR Share</h4>
+          <p>Jot persistent scratchpad notes right beside your research, save articles for later, and generate instant QR codes to beam any webpage to your phone.</p>
+        </div>
+
+        <div class="fb-card">
+          <div class="fb-top">
+            <span class="fb-ic"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="M6 8h.01M10 8h.01M14 8h.01M18 8h.01M8 12h.01M12 12h.01M16 12h.01M7 16h10"/></svg></span>
+            <span class="fb-kbd">Gestures</span>
+          </div>
+          <h4>Custom Hotkeys &amp; Mouse Gestures</h4>
+          <p>Rebind any browser shortcut to match your muscle memory, navigate with right-click drag mouse gestures, and replay the live Setup Assistant anytime with <code>⇧⌥K</code>.</p>
+        </div>
+      </div>
     </div>
   </section>
 
-  <!-- CHAPTER 5: 100% OPEN SOURCE & INSTALL -->
-  <section id="open-source" class="band-soft">
+  <!-- CHAPTER 5: COMPARE FRAY'S STRENGTHS AGAINST OTHER BROWSERS -->
+  <section id="compare" class="band-soft">
+    <div class="wrap reveal">
+      <div class="center-head">
+        <span class="kicker">05 · Compare</span>
+        <h2>Where Fray pulls ahead.</h2>
+        <p class="lead">Built-in ad blocking, limitless layout freedom, 60fps backdrops, multi-AI tools, and 100% open-source ownership — with zero subscriptions or forced sign-in.</p>
+      </div>
+
+      <div class="cmp-pillars">
+        <div class="cmp-pillar">
+          <div class="cmp-pillar-ic">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>
+          </div>
+          <h4>Free &amp; Open Source Forever</h4>
+          <p>No $10/mo Pro tiers like SigmaOS and no mandatory account wall like Arc. Inspect or fork every line under MPL-2.0.</p>
+        </div>
+        <div class="cmp-pillar">
+          <div class="cmp-pillar-ic">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><line x1="9" y1="3" x2="9" y2="21"/></svg>
+          </div>
+          <h4>Every Layout, Not Just One</h4>
+          <p>Left sidebar, right sidebar, or classic horizontal top tabs — plus 14 live 60fps shaders and an AI Theme Architect.</p>
+        </div>
+        <div class="cmp-pillar">
+          <div class="cmp-pillar-ic">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+          </div>
+          <h4>Built-In Power Tools</h4>
+          <p>Native ad &amp; cookie blocking, custom MP3/ambient music, RAM/CPU/Net limiters, and 6+ AIs side-by-side without extra extensions.</p>
+        </div>
+      </div>
+
+      <div class="cmp-card">
+        <div class="cmp-scroll">
+          <table class="cmp-tbl">
+            <thead>
+              <tr>
+                <th>Strength / Capability</th>
+                <th class="col-fray">
+                  <span class="fray-th">
+                    <svg viewBox="0 0 64 64" aria-hidden="true">
+                      <rect width="64" height="64" rx="16" fill="#0f1117"/>
+                      <path d="M22 46V24.5C22 19.5 25.5 17 30.5 17H43" fill="none" stroke="#ffffff" stroke-width="5.2" stroke-linecap="round"/>
+                      <path d="M22 33.5c4.5-3.2 9-3.2 13.5 0s8.2 3.2 11.5 0" fill="none" stroke="#64d2ff" stroke-width="4.4" stroke-linecap="round"/>
+                    </svg>
+                    Fray
+                  </span>
+                </th>
+                <th>SigmaOS</th>
+                <th>Arc</th>
+                <th>Chrome</th>
+                <th>Safari</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>100% Open Source (MPL-2.0)<small>Full auditable source &amp; community forks</small></td>
+                <td class="col-fray"><span class="c-yes"><i><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></i>MPL-2.0</span></td>
+                <td><span class="c-no" aria-label="No"></span></td>
+                <td><span class="c-no" aria-label="No"></span></td>
+                <td><span class="c-no" aria-label="No"></span></td>
+                <td><span class="c-no" aria-label="No"></span></td>
+              </tr>
+              <tr>
+                <td>Free Forever · No Paid Tier<small>Every feature unlocked from day one</small></td>
+                <td class="col-fray"><span class="c-yes"><i><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></i>100% Free</span></td>
+                <td><span class="c-part">Pro subscription</span></td>
+                <td><span class="c-ok" aria-label="Yes"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></span></td>
+                <td><span class="c-ok" aria-label="Yes"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></span></td>
+                <td><span class="c-ok" aria-label="Yes"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></span></td>
+              </tr>
+              <tr>
+                <td>No Account Required<small>Open and browse locally immediately</small></td>
+                <td class="col-fray"><span class="c-yes"><i><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></i>No sign-up</span></td>
+                <td><span class="c-part">Account req.</span></td>
+                <td><span class="c-part">Account req.</span></td>
+                <td><span class="c-ok" aria-label="Yes"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></span></td>
+                <td><span class="c-ok" aria-label="Yes"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></span></td>
+              </tr>
+              <tr>
+                <td>Native Network Ad &amp; Cookie Blocker<small>Blocks ads, trackers &amp; consent popups out of the box</small></td>
+                <td class="col-fray"><span class="c-yes"><i><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></i>Fray Shield</span></td>
+                <td><span class="c-part">Basic</span></td>
+                <td><span class="c-no" aria-label="No"></span></td>
+                <td><span class="c-no" aria-label="No"></span></td>
+                <td><span class="c-no" aria-label="No"></span></td>
+              </tr>
+              <tr>
+                <td>Left, Right &amp; Top Tab Layouts<small>Switch sidebar side or horizontal bar in 1 click</small></td>
+                <td class="col-fray"><span class="c-yes"><i><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></i>All 3 layouts</span></td>
+                <td><span class="c-part">Left only</span></td>
+                <td><span class="c-part">Left only</span></td>
+                <td><span class="c-part">Top only</span></td>
+                <td><span class="c-part">Top / basic</span></td>
+              </tr>
+              <tr>
+                <td>Live 60fps Animated Backdrops &amp; Video<small>14 hardware-accelerated shaders + custom MP4s</small></td>
+                <td class="col-fray"><span class="c-yes"><i><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></i>14 shaders + video</span></td>
+                <td><span class="c-no" aria-label="No"></span></td>
+                <td><span class="c-no" aria-label="No"></span></td>
+                <td><span class="c-no" aria-label="No"></span></td>
+                <td><span class="c-no" aria-label="No"></span></td>
+              </tr>
+              <tr>
+                <td>AI Theme Architect<small>Redesign layout, tab bar &amp; colors in plain English</small></td>
+                <td class="col-fray"><span class="c-yes"><i><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></i>Built-in</span></td>
+                <td><span class="c-no" aria-label="No"></span></td>
+                <td><span class="c-no" aria-label="No"></span></td>
+                <td><span class="c-no" aria-label="No"></span></td>
+                <td><span class="c-no" aria-label="No"></span></td>
+              </tr>
+              <tr>
+                <td>Multi-AI Sidebar (No Vendor Lock-In)<small>ChatGPT, Claude, Gemini, Perplexity, Grok &amp; local Ollama</small></td>
+                <td class="col-fray"><span class="c-yes"><i><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></i>6+ AIs + Local</span></td>
+                <td><span class="c-part">Airis only</span></td>
+                <td><span class="c-no" aria-label="No"></span></td>
+                <td><span class="c-part">Gemini only</span></td>
+                <td><span class="c-no" aria-label="No"></span></td>
+              </tr>
+              <tr>
+                <td>Custom Background Music &amp; Focus Audio<small>Upload MP3/WAV/FLAC + 6 ambient soundscapes with auto-duck</small></td>
+                <td class="col-fray"><span class="c-yes"><i><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></i>Built-in studio</span></td>
+                <td><span class="c-no" aria-label="No"></span></td>
+                <td><span class="c-no" aria-label="No"></span></td>
+                <td><span class="c-no" aria-label="No"></span></td>
+                <td><span class="c-no" aria-label="No"></span></td>
+              </tr>
+              <tr>
+                <td>RAM, CPU &amp; Network Limiters<small>Cap browser memory, CPU load &amp; bandwidth live</small></td>
+                <td class="col-fray"><span class="c-yes"><i><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></i>Built-in</span></td>
+                <td><span class="c-no" aria-label="No"></span></td>
+                <td><span class="c-no" aria-label="No"></span></td>
+                <td><span class="c-no" aria-label="No"></span></td>
+                <td><span class="c-no" aria-label="No"></span></td>
+              </tr>
+              <tr>
+                <td>Built-In Screenshot Annotator &amp; X-Ray<small>Arrows, blur, Color Eyedropper &amp; live font/CSS inspector</small></td>
+                <td class="col-fray"><span class="c-yes"><i><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></i>Native tools</span></td>
+                <td><span class="c-no" aria-label="No"></span></td>
+                <td><span class="c-part">Capture only</span></td>
+                <td><span class="c-no" aria-label="No"></span></td>
+                <td><span class="c-no" aria-label="No"></span></td>
+              </tr>
+              <tr>
+                <td>Shareable .fraymod Setup Packs<small>Export &amp; import full browser themes, shaders &amp; audio in 1 file</small></td>
+                <td class="col-fray"><span class="c-yes"><i><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></i>1-file export</span></td>
+                <td><span class="c-no" aria-label="No"></span></td>
+                <td><span class="c-no" aria-label="No"></span></td>
+                <td><span class="c-no" aria-label="No"></span></td>
+                <td><span class="c-no" aria-label="No"></span></td>
+              </tr>
+              <tr>
+                <td>Chrome Web Store Extensions<small>One-click “Add to Fray” support</small></td>
+                <td class="col-fray"><span class="c-yes"><i><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></i>Supported</span></td>
+                <td><span class="c-part">Limited</span></td>
+                <td><span class="c-ok" aria-label="Yes"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></span></td>
+                <td><span class="c-ok" aria-label="Yes"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></span></td>
+                <td><span class="c-no" aria-label="No"></span></td>
+              </tr>
+              <tr>
+                <td>Zero Telemetry &amp; Local-First Storage<small>No tracking beacons, ad IDs, or cloud lock-in</small></td>
+                <td class="col-fray"><span class="c-yes"><i><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></i>0 bytes sent</span></td>
+                <td><span class="c-no" aria-label="No"></span></td>
+                <td><span class="c-no" aria-label="No"></span></td>
+                <td><span class="c-no" aria-label="No"></span></td>
+                <td><span class="c-part">Partial</span></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="cmp-foot">
+          <span>Comparison reflects default built-in capabilities on macOS without third-party plugins.</span>
+          <span>Fray v1.0.0 · MPL-2.0 Open Source</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CHAPTER 6: 100% OPEN SOURCE & INSTALL -->
+  <section id="open-source">
     <div class="wrap reveal">
       <div class="center-head" style="margin-bottom:12px">
-        <span class="kicker green">05 · 100% Open Source</span>
+        <span class="kicker green">06 · 100% Open Source</span>
         <h2>Built in the open. Free forever.</h2>
         <p class="lead">Licensed under <strong>MPL-2.0</strong>. Inspect every line on GitHub, export shareable <code>.fraymod</code> packs, or fork Fray into your own browser.</p>
       </div>
@@ -649,7 +1085,7 @@
 
       <div id="install" class="install-bar">
         <div>
-          <span class="kicker" style="margin-bottom:6px">06 · Get Fray</span>
+          <span class="kicker" style="margin-bottom:6px">07 · Get Fray</span>
           <h2 style="margin:0;font-size:clamp(26px,3.6vw,38px)">Up and running in 30 seconds.</h2>
         </div>
         <div class="seg">
