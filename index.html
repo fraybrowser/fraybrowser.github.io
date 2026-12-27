@@ -4,470 +4,431 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>Fray — Light, Fast, 100% Open-Source macOS Browser</title>
-  <meta name="description" content="Fray is a 100% open-source (MPL-2.0) macOS browser with Homescreen Studio customization, native ad & tracker blocking (Fray Shield), Wali AI (Closed Beta), custom audio, resource limiters, and Chrome extensions." />
+  <meta name="description" content="Fray is a 100% open-source (MPL-2.0) macOS browser with Homescreen Studio customization, native ad & tracker blocking (Fray Shield), Multi-AI Sidebar (ChatGPT, Claude, Gemini, Perplexity, Grok, DeepSeek), Wali AI, custom audio, resource limiters, and Chrome extensions." />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%230f1117'/%3E%3Cpath d='M22 46V24.5C22 19.5 25.5 17 30.5 17H43' fill='none' stroke='%23ffffff' stroke-width='5.2' stroke-linecap='round'/%3E%3Cpath d='M22 33.5c4.5-3.2 9-3.2 13.5 0s8.2 3.2 11.5 0' fill='none' stroke='%2364d2ff' stroke-width='4.4' stroke-linecap='round'/%3E%3C/svg%3E" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
   <style>
     :root {
       --bg: #ffffff;
-      --bg-soft: #f7f8fa;
-      --bg-tint: #f1f4f9;
-      --ink: #0f1117;
-      --ink-2: #525866;
-      --ink-3: #868c98;
-      --line: rgba(15, 17, 23, 0.09);
-      --line-2: rgba(15, 17, 23, 0.16);
-      --blue: #0071e3;
-      --green: #15803d;
-      --green-bg: #ecfdf3;
-      --amber: #b45309;
-      --amber-bg: #fffbeb;
-      --ease: cubic-bezier(0.16, 1, 0.3, 1);
+      --bg-soft: #f6f8fb;
+      --surface: #ffffff;
+      --ink: #0c1220;
+      --ink-soft: #475569;
+      --ink-faint: #64748b;
+      --line: rgba(15, 23, 42, .085);
+      --line-strong: rgba(15, 23, 42, .15);
+      --blue: #2563eb;
+      --blue-deep: #1d4ed8;
+      --blue-soft: rgba(37, 99, 235, .08);
+      --emerald: #059669;
+      --violet: #6d28d9;
+      --amber: #d97706;
+      --sans: 'Inter', -apple-system, BlinkMacSystemFont, 'SF Pro Display', sans-serif;
+      --serif: 'Instrument Serif', Georgia, serif;
+      --mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
+      --ease: cubic-bezier(.16, 1, .3, 1);
     }
-
-    * { box-sizing: border-box; }
-    html { scroll-behavior: smooth; }
-    html, body {
-      margin: 0; padding: 0;
-      background: var(--bg); color: var(--ink);
-      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "Inter", system-ui, sans-serif;
-      -webkit-font-smoothing: antialiased;
-      -moz-osx-font-smoothing: grayscale;
-      overflow-x: hidden;
+    *, *::before, *::after { box-sizing: border-box; }
+    html { scroll-behavior: smooth; background: var(--bg); color: var(--ink); }
+    body {
+      margin: 0; font-family: var(--sans); color: var(--ink); background: var(--bg);
+      -webkit-font-smoothing: antialiased; text-rendering: optimizeLegibility; overflow-x: hidden;
     }
+    a { color: inherit; text-decoration: none; }
+    button { font: inherit; color: inherit; background: none; border: 0; cursor: pointer; }
+    img, video { display: block; max-width: 100%; }
 
-    .mono { font-family: "SF Mono", ui-monospace, Menlo, monospace; }
-    .serif { font-family: "New York", Georgia, "Times New Roman", serif; font-style: italic; font-weight: 400; }
-    .wrap { max-width: 1120px; margin: 0 auto; padding: 0 28px; }
-
-    /* Delicate Sunlit Aura */
+    /* Delicate multi-tone sunlit top mesh */
     .sky-aura {
-      position: absolute; top: 0; left: 0; right: 0; height: 640px; pointer-events: none; z-index: 0;
+      position: fixed; inset: 0 0 auto 0; height: 740px; pointer-events: none; z-index: -1;
       background:
-        radial-gradient(50% 42% at 50% 0%, rgba(0, 113, 227, 0.085), transparent 74%),
-        radial-gradient(35% 30% at 82% 14%, rgba(236, 72, 153, 0.055), transparent 72%),
-        radial-gradient(35% 30% at 18% 18%, rgba(22, 163, 74, 0.05), transparent 72%);
+        radial-gradient(54% 48% at 50% -4%, rgba(56, 189, 248, .15), transparent 72%),
+        radial-gradient(36% 40% at 16% 12%, rgba(99, 102, 241, .09), transparent 70%),
+        radial-gradient(34% 38% at 86% 10%, rgba(16, 185, 129, .08), transparent 70%);
     }
 
-    /* Centered Minimal Sticky Header */
+    .wrap { max-width: 1120px; margin: 0 auto; padding: 0 24px; }
+
+    /* ── Nav ── */
     nav {
-      position: sticky; top: 0; z-index: 90;
-      background: rgba(255, 255, 255, 0.86);
-      backdrop-filter: blur(22px) saturate(170%);
-      -webkit-backdrop-filter: blur(22px) saturate(170%);
+      position: sticky; top: 0; z-index: 60;
+      background: rgba(255, 255, 255, .82);
+      backdrop-filter: blur(20px) saturate(1.5); -webkit-backdrop-filter: blur(20px) saturate(1.5);
       border-bottom: 1px solid var(--line);
     }
     .nav-in {
-      max-width: 1120px; margin: 0 auto; padding: 13px 28px;
-      display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: 16px;
+      max-width: 1120px; margin: 0 auto; padding: 0 24px; height: 64px;
+      display: flex; align-items: center; justify-content: space-between; gap: 16px;
     }
-    .brand { display: inline-flex; align-items: center; gap: 9px; text-decoration: none; color: var(--ink); justify-self: start; }
-    .brand svg { width: 28px; height: 28px; transition: transform 0.3s var(--ease); }
-    .brand:hover svg { transform: rotate(-4deg) scale(1.06); }
-    .brand span { font-size: 16px; font-weight: 700; letter-spacing: -0.03em; }
-    .nav-links { display: flex; align-items: center; gap: 26px; justify-self: center; }
-    .nav-links a {
-      color: var(--ink-2); text-decoration: none; font-size: 13.4px; font-weight: 510;
-      transition: color 0.16s;
-    }
+    .brand { display: inline-flex; align-items: center; gap: 10px; font-weight: 700; font-size: 16px; letter-spacing: -.025em; }
+    .brand svg { width: 28px; height: 28px; border-radius: 8px; box-shadow: 0 4px 12px -4px rgba(15, 23, 42, .35); }
+    .nav-links { display: flex; align-items: center; gap: 22px; font-size: 13.5px; font-weight: 500; color: var(--ink-soft); }
+    .nav-links a { transition: color .15s; }
     .nav-links a:hover { color: var(--ink); }
-    .nav-acts { display: flex; align-items: center; gap: 10px; justify-self: end; }
+    .nav-acts { display: flex; align-items: center; gap: 10px; }
     .nav-gh {
-      color: var(--ink-2); text-decoration: none; font-size: 13px; font-weight: 540;
-      display: inline-flex; align-items: center; gap: 5px; padding: 6px 10px; border-radius: 999px;
-      transition: background 0.16s, color 0.16s;
+      display: inline-flex; align-items: center; gap: 6px; padding: 7px 12px; border-radius: 999px;
+      font-size: 13px; font-weight: 520; color: var(--ink-soft);
+      border: 1px solid transparent; transition: all .15s;
     }
-    .nav-gh:hover { background: var(--bg-soft); color: var(--ink); }
+    .nav-gh:hover { color: var(--ink); background: rgba(15, 23, 42, .045); border-color: var(--line); }
     .nav-dl {
-      height: 34px; padding: 0 16px; border-radius: 999px; text-decoration: none;
-      background: var(--blue); color: #fff; font-size: 12.8px; font-weight: 600;
-      display: inline-flex; align-items: center;
-      transition: filter 0.16s, transform 0.2s var(--ease);
+      display: inline-flex; align-items: center; gap: 7px; padding: 8px 16px; border-radius: 999px;
+      font-size: 13px; font-weight: 600; color: #fff;
+      background: linear-gradient(180deg, #2563eb, #1d4ed8);
+      box-shadow: 0 1px 2px rgba(29, 78, 216, .25), inset 0 1px 0 rgba(255, 255, 255, .25);
+      transition: transform .16s var(--ease), box-shadow .16s var(--ease);
     }
-    .nav-dl:hover { filter: brightness(1.06); transform: translateY(-1px); }
+    .nav-dl:hover { transform: translateY(-1px); box-shadow: 0 10px 24px -10px rgba(37, 99, 235, .6); }
 
-    /* Entrance */
-    @keyframes rise {
-      0% { opacity: 0; transform: translateY(16px); }
-      100% { opacity: 1; transform: translateY(0); }
-    }
-    .rise { opacity: 0; animation: rise 0.8s var(--ease) forwards; }
-    .d1 { animation-delay: 0.04s; }
-    .d2 { animation-delay: 0.12s; }
-    .d3 { animation-delay: 0.22s; }
-    .d4 { animation-delay: 0.32s; }
-
-    /* CENTERED APPLE-STYLE EDITORIAL HERO */
-    .hero { position: relative; z-index: 2; text-align: center; padding: 80px 0 92px; }
+    /* ── Hero ── */
+    .hero { padding: 76px 0 88px; text-align: center; }
     .hero-badge {
-      display: inline-flex; align-items: center; gap: 8px;
-      padding: 5px 14px; border-radius: 999px;
-      background: #fff; border: 1px solid var(--line-2);
-      box-shadow: 0 2px 10px rgba(15, 17, 23, 0.04);
-      font-size: 12.2px; font-weight: 560; color: var(--ink-2);
-      margin-bottom: 24px;
+      display: inline-flex; align-items: center; gap: 8px; padding: 6px 14px; border-radius: 999px;
+      font-size: 12.5px; font-weight: 560; color: #1e3a8a;
+      background: rgba(255, 255, 255, .92);
+      border: 1px solid rgba(37, 99, 235, .18);
+      box-shadow: 0 6px 20px -12px rgba(37, 99, 235, .3);
     }
-    .hero-badge i { width: 7px; height: 7px; border-radius: 50%; background: #16a34a; }
-    h1 {
-      margin: 0 auto 18px; max-width: 820px;
-      font-size: clamp(46px, 6.8vw, 82px); line-height: 1.0;
-      font-weight: 700; letter-spacing: -0.045em; color: var(--ink);
+    .hero-badge i {
+      width: 7px; height: 7px; border-radius: 50%; background: var(--emerald);
+      box-shadow: 0 0 0 3px rgba(5, 150, 105, .18);
+    }
+    .hero h1 {
+      margin: 22px auto 0; max-width: 860px;
+      font-size: clamp(44px, 6.8vw, 76px); line-height: 1.02; letter-spacing: -.042em; font-weight: 700;
+      color: var(--ink);
+    }
+    .hero h1 .serif {
+      font-family: var(--serif); font-weight: 400; font-style: italic; font-size: 1.08em;
+      background: linear-gradient(135deg, #0f172a 15%, #2563eb 95%);
+      -webkit-background-clip: text; background-clip: text; color: transparent;
     }
     .hero-sub {
-      margin: 0 auto 32px; max-width: 580px;
-      font-size: 18.5px; line-height: 1.54; color: var(--ink-2); font-weight: 420;
+      margin: 22px auto 0; max-width: 660px;
+      font-size: clamp(16.5px, 2vw, 19.5px); line-height: 1.58; color: var(--ink-soft); font-weight: 420;
     }
-    .cta-row { display: flex; justify-content: center; flex-wrap: wrap; gap: 11px; margin-bottom: 16px; }
+    .cta-row {
+      margin: 32px auto 16px; display: flex; justify-content: center; gap: 12px; flex-wrap: wrap;
+    }
     .btn-ink {
-      height: 50px; padding: 0 26px; border-radius: 999px; text-decoration: none;
-      background: var(--ink); color: #fff; font-size: 15px; font-weight: 600;
-      display: inline-flex; align-items: center; gap: 9px;
-      box-shadow: 0 12px 30px rgba(15, 17, 23, 0.16);
-      transition: transform 0.2s var(--ease), background 0.16s, box-shadow 0.2s;
+      display: inline-flex; align-items: center; gap: 9px; height: 50px; padding: 0 26px; border-radius: 999px;
+      font-size: 15px; font-weight: 600; color: #fff;
+      background: linear-gradient(180deg, #161d2f, #090d16);
+      box-shadow: 0 14px 32px -14px rgba(12, 18, 32, .55), inset 0 1px 0 rgba(255, 255, 255, .16);
+      transition: transform .18s var(--ease), box-shadow .18s var(--ease);
     }
-    .btn-ink:hover { transform: translateY(-2px); background: #222631; box-shadow: 0 16px 36px rgba(15, 17, 23, 0.22); }
+    .btn-ink:hover { transform: translateY(-2px); box-shadow: 0 22px 44px -16px rgba(12, 18, 32, .65); }
     .btn-soft {
-      height: 50px; padding: 0 22px; border-radius: 999px; text-decoration: none;
-      background: #fff; color: var(--ink); border: 1px solid var(--line-2);
-      font-size: 14.8px; font-weight: 560; display: inline-flex; align-items: center; gap: 8px;
-      transition: background 0.16s, transform 0.2s var(--ease);
+      display: inline-flex; align-items: center; gap: 8px; height: 50px; padding: 0 22px; border-radius: 999px;
+      font-size: 15px; font-weight: 560; color: var(--ink);
+      background: #ffffff; border: 1px solid var(--line-strong);
+      box-shadow: 0 4px 14px -10px rgba(15, 23, 42, .2);
+      transition: transform .18s var(--ease), background .18s, border-color .18s;
     }
-    .btn-soft:hover { background: var(--bg-soft); transform: translateY(-2px); }
+    .btn-soft:hover { background: var(--bg-soft); border-color: rgba(15, 23, 42, .25); transform: translateY(-1px); }
+
     .meta-strip {
-      display: flex; justify-content: center; flex-wrap: wrap; gap: 6px 18px;
-      font-size: 12.2px; color: var(--ink-3); font-variant-numeric: tabular-nums;
+      display: flex; justify-content: center; align-items: center; gap: 18px; flex-wrap: wrap;
+      font-size: 12.8px; color: var(--ink-faint);
     }
-    .sha-btn {
-      background: none; border: 0; padding: 0; color: var(--ink-2); font: inherit;
-      cursor: pointer; text-decoration: underline; text-underline-offset: 3px;
+    .meta-strip .link-pill {
+      color: var(--blue-deep); font-weight: 560; padding: 3px 10px; border-radius: 999px;
+      background: var(--blue-soft); transition: background .15s;
     }
-    .sha-btn:hover { color: var(--ink); }
+    .meta-strip .link-pill:hover { background: rgba(37, 99, 235, .14); }
 
-    /* Floating Light Browser Window Frame */
+    /* Elevated macOS Showcase Frame */
+    .bezel {
+      margin: 44px auto 0; max-width: 1080px; padding: 10px; border-radius: 26px;
+      background: linear-gradient(180deg, rgba(255, 255, 255, .96), rgba(241, 245, 249, .86));
+      border: 1px solid rgba(15, 23, 42, .09);
+      box-shadow:
+        0 40px 100px -36px rgba(15, 23, 42, .24),
+        0 12px 28px -16px rgba(15, 23, 42, .12),
+        inset 0 1px 0 #ffffff;
+    }
+    .bezel.tight { margin-top: 0; }
     .mac-stage {
-      margin: 54px auto 0; max-width: 1060px;
-      border-radius: 20px; overflow: hidden;
-      background: #fff;
-      border: 1px solid rgba(15, 17, 23, 0.12);
-      box-shadow: 0 36px 90px rgba(15, 17, 23, 0.12), 0 6px 20px rgba(15, 17, 23, 0.05);
-      aspect-ratio: 1200 / 760;
-      position: relative; cursor: zoom-in;
+      border-radius: 17px; overflow: hidden;
+      border: 1px solid rgba(15, 23, 42, .09);
+      background: #eef2f7; aspect-ratio: 1200 / 760; cursor: pointer; position: relative;
+      transition: transform .35s var(--ease);
     }
-    .mac-stage video, .mac-stage img {
-      position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block;
-    }
+    .mac-stage.static { cursor: default; }
+    .mac-stage video, .mac-stage img { width: 100%; height: 100%; object-fit: cover; display: block; }
 
-    /* Section Architecture */
-    section { padding: 96px 0; }
-    .band-soft { background: var(--bg-soft); border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
-    .center-head { text-align: center; max-width: 680px; margin: 0 auto 44px; }
+    /* Proof Metrics Strip */
+    .proof-bar {
+      margin: 40px auto 0; max-width: 1080px;
+      display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px;
+    }
+    .proof-item {
+      padding: 18px 20px; border-radius: 16px; text-align: left;
+      background: #ffffff; border: 1px solid var(--line);
+      box-shadow: 0 8px 24px -20px rgba(15, 23, 42, .16);
+    }
+    .proof-item strong {
+      display: block; font-size: 24px; font-weight: 700; letter-spacing: -.03em; color: var(--ink);
+    }
+    .proof-item strong.blue { color: var(--blue); }
+    .proof-item strong.green { color: var(--emerald); }
+    .proof-item span { display: block; margin-top: 4px; font-size: 13px; line-height: 1.45; color: var(--ink-soft); }
+
+    /* ── Sections ── */
+    section { padding: 108px 0; position: relative; }
+    section.band-soft {
+      background: var(--bg-soft);
+      border-top: 1px solid var(--line); border-bottom: 1px solid var(--line);
+    }
+    section.band-tint {
+      background:
+        radial-gradient(60% 55% at 50% 0%, rgba(37, 99, 235, .07), transparent 72%),
+        linear-gradient(180deg, #f8faff 0%, #ffffff 100%);
+      border-top: 1px solid var(--line); border-bottom: 1px solid var(--line);
+    }
+    .center-head { text-align: center; max-width: 720px; margin: 0 auto 48px; }
     .kicker {
-      display: inline-block; font-size: 11.5px; font-weight: 680; letter-spacing: 0.11em;
-      text-transform: uppercase; color: var(--blue); margin-bottom: 12px;
+      display: inline-flex; align-items: center; gap: 7px; margin-bottom: 12px;
+      font-family: var(--mono); font-size: 11.5px; font-weight: 600;
+      letter-spacing: .12em; text-transform: uppercase; color: var(--blue);
     }
-    .kicker.green { color: var(--green); }
+    .kicker.green { color: var(--emerald); }
+    .kicker.violet { color: var(--violet); }
     .kicker.amber { color: var(--amber); }
+    .kbd-pill {
+      display: inline-flex; align-items: center; padding: 2px 8px; border-radius: 6px;
+      font-family: var(--mono); font-size: 11px; font-weight: 600; letter-spacing: 0;
+      background: rgba(37, 99, 235, .1); color: var(--blue-deep);
+      border: 1px solid rgba(37, 99, 235, .18); text-transform: none;
+    }
     h2 {
-      margin: 0 0 14px; font-size: clamp(32px, 4.6vw, 52px); line-height: 1.04;
-      font-weight: 700; letter-spacing: -0.04em; color: var(--ink);
+      margin: 0 0 14px; font-size: clamp(32px, 4.6vw, 50px);
+      line-height: 1.06; letter-spacing: -.036em; font-weight: 700; color: var(--ink);
     }
-    .lead { margin: 0; font-size: 17px; line-height: 1.56; color: var(--ink-2); }
+    .lead { margin: 0; font-size: 17.5px; line-height: 1.6; color: var(--ink-soft); }
 
-    /* HORIZONTAL UNDERLINE TAB GALLERY FOR 6 LIGHT WORLDS */
-    .world-tabs {
-      display: flex; justify-content: center; flex-wrap: wrap; gap: 4px 24px;
-      border-bottom: 1px solid var(--line); margin-bottom: 30px;
-    }
-    .w-tab {
-      background: none; border: 0; padding: 12px 4px; cursor: pointer;
-      font-size: 14px; font-weight: 560; color: var(--ink-3);
-      position: relative; transition: color 0.18s;
-      display: inline-flex; align-items: center; gap: 7px;
-    }
-    .w-tab:hover { color: var(--ink); }
-    .w-tab.on { color: var(--ink); font-weight: 650; }
-    .w-tab.on::after {
-      content: ""; position: absolute; left: 0; right: 0; bottom: -1px; height: 2px;
-      background: var(--ink); border-radius: 2px;
-    }
-    .w-tab .mono { font-size: 11px; opacity: 0.65; }
-
-    .gallery-stage {
-      position: relative; width: 100%; aspect-ratio: 1200 / 760;
-      border-radius: 18px; overflow: hidden; background: #fff;
-      border: 1px solid rgba(15, 17, 23, 0.12);
-      box-shadow: 0 28px 72px rgba(15, 17, 23, 0.10);
-      cursor: zoom-in;
-    }
-    .gallery-stage video {
-      position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover;
-      opacity: 0; transition: opacity 0.42s var(--ease); pointer-events: none;
-    }
-    .gallery-stage video.active { opacity: 1; pointer-events: auto; }
     .gallery-note {
-      margin-top: 18px; text-align: center; font-size: 14.5px; color: var(--ink-2);
+      margin: 16px auto 0; text-align: center; font-size: 13.5px; color: var(--ink-faint); max-width: 680px;
     }
 
-    /* Light-Mode Live Drag Curtain */
-    .curtain-wrap { margin-top: 56px; }
+    /* ── Drag-to-Compare Live Curtain ── */
+    .curtain-wrap { margin-top: 72px; }
     .curtain-label {
-      display: flex; justify-content: space-between; align-items: baseline; flex-wrap: wrap; gap: 10px;
+      display: flex; align-items: baseline; justify-content: space-between; gap: 12px; flex-wrap: wrap;
       margin-bottom: 14px;
     }
-    .curtain-label strong { font-size: 15.5px; font-weight: 650; }
-    .curtain-label span { font-size: 13px; color: var(--ink-3); }
+    .curtain-label strong { font-size: 16.5px; font-weight: 650; letter-spacing: -.018em; }
+    .curtain-label span { font-size: 13.5px; color: var(--ink-faint); }
     .compare-shell {
-      position: relative; width: 100%; aspect-ratio: 1200 / 760;
-      border-radius: 18px; overflow: hidden; background: #fff;
-      border: 1px solid rgba(15, 17, 23, 0.12);
-      box-shadow: 0 24px 64px rgba(15, 17, 23, 0.09);
-      user-select: none; -webkit-user-select: none; touch-action: none; cursor: ew-resize;
+      position: relative; aspect-ratio: 1200 / 760; border-radius: 17px; overflow: hidden;
+      border: 1px solid rgba(15, 23, 42, .09); background: #eef2f7;
+      user-select: none; touch-action: none; cursor: ew-resize;
     }
-    .compare-shell video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; pointer-events: none; }
-    .compare-after { position: absolute; inset: 0; clip-path: inset(0 0 0 50%); will-change: clip-path; }
+    .compare-shell video {
+      position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; pointer-events: none;
+    }
+    .compare-after { position: absolute; inset: 0; clip-path: inset(0 0 0 50%); pointer-events: none; }
     .compare-divider {
       position: absolute; top: 0; bottom: 0; left: 50%; width: 2px;
-      background: var(--ink); transform: translateX(-50%); z-index: 5; pointer-events: none;
+      background: #ffffff; box-shadow: 0 0 18px rgba(15, 23, 42, .35); pointer-events: none; z-index: 4;
     }
     .compare-handle {
       position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%);
-      width: 44px; height: 44px; border-radius: 50%; z-index: 6;
-      background: var(--ink); color: #fff;
-      box-shadow: 0 10px 28px rgba(15, 17, 23, 0.28);
-      display: grid; place-items: center; pointer-events: none;
-      transition: transform 0.18s var(--ease);
+      width: 44px; height: 44px; border-radius: 50%; z-index: 5; pointer-events: none;
+      background: #ffffff; color: var(--ink); border: 1px solid rgba(15, 23, 42, .12);
+      box-shadow: 0 10px 26px rgba(15, 23, 42, .22);
+      display: grid; place-items: center; transition: transform .15s var(--ease);
     }
-    .compare-shell.dragging .compare-handle { transform: translate(-50%, -50%) scale(1.1); }
+    .compare-shell.dragging .compare-handle { transform: translate(-50%, -50%) scale(1.08); }
     .compare-tag {
-      position: absolute; bottom: 16px; z-index: 4;
-      padding: 6px 13px; border-radius: 999px;
-      background: rgba(255, 255, 255, 0.94); color: var(--ink);
-      border: 1px solid var(--line-2);
-      font-size: 12px; font-weight: 620; pointer-events: none;
-      box-shadow: 0 4px 14px rgba(15, 17, 23, 0.12);
+      position: absolute; top: 14px; z-index: 6; pointer-events: none;
+      padding: 6px 12px; border-radius: 999px; font-size: 12px; font-weight: 600;
+      background: rgba(255, 255, 255, .92); backdrop-filter: blur(10px);
+      color: var(--ink); border: 1px solid rgba(15, 23, 42, .1);
+      box-shadow: 0 4px 12px rgba(15, 23, 42, .08);
     }
-    .compare-tag.left { left: 16px; }
-    .compare-tag.right { right: 16px; }
+    .compare-tag.left { left: 14px; }
+    .compare-tag.right { right: 14px; }
 
-    /* CHAPTER 2: AD BLOCKER (FRAY SHIELD) — CLEAN HORIZONTAL SWISS ROW */
+    /* ── Ad Blocker Feature Row ── */
     .shield-banner {
-      display: grid; grid-template-columns: 1.05fr 1.25fr; gap: 48px; align-items: center;
+      display: grid; grid-template-columns: .96fr 1.14fr; gap: 48px; align-items: center;
     }
     .shield-pill {
-      display: inline-flex; align-items: center; gap: 7px;
-      padding: 5px 12px; border-radius: 999px;
-      background: var(--green-bg); color: var(--green);
-      font-size: 12px; font-weight: 660; margin-bottom: 16px;
+      display: inline-flex; align-items: center; gap: 8px; padding: 6px 13px; border-radius: 999px;
+      font-size: 12.5px; font-weight: 600; color: #047857;
+      background: rgba(5, 150, 105, .09); border: 1px solid rgba(5, 150, 105, .2);
+      margin-bottom: 16px;
     }
-    .shield-pill i { width: 7px; height: 7px; border-radius: 50%; background: #16a34a; }
+    .shield-pill i { width: 7px; height: 7px; border-radius: 50%; background: var(--emerald); }
     .check-list {
-      list-style: none; margin: 26px 0 0; padding: 0;
-      border-top: 1px solid var(--line);
+      list-style: none; margin: 26px 0 0; padding: 0; border-top: 1px solid var(--line);
     }
     .check-list li {
-      padding: 13px 0; border-bottom: 1px solid var(--line);
       display: flex; align-items: baseline; justify-content: space-between; gap: 14px;
-      font-size: 14.4px;
+      padding: 13px 0; border-bottom: 1px solid var(--line); font-size: 14px;
     }
-    .check-list strong { font-weight: 630; color: var(--ink); }
-    .check-list span { font-size: 13px; color: var(--ink-2); text-align: right; }
+    .check-list strong { font-weight: 620; color: var(--ink); }
+    .check-list span { color: var(--ink-faint); font-size: 13px; text-align: right; }
 
     .light-shot {
-      width: 100%; aspect-ratio: 1200 / 760; object-fit: cover; display: block;
-      border-radius: 18px; border: 1px solid rgba(15, 17, 23, 0.12);
-      box-shadow: 0 26px 68px rgba(15, 17, 23, 0.10);
-      cursor: zoom-in; transition: transform 0.35s var(--ease);
+      width: 100%; border-radius: 17px; border: 1px solid rgba(15, 23, 42, .09);
+      box-shadow: 0 28px 72px -30px rgba(15, 23, 42, .22), 0 8px 20px -12px rgba(15, 23, 42, .1);
+      cursor: pointer; transition: transform .3s var(--ease), box-shadow .3s var(--ease);
     }
-    .light-shot:hover { transform: translateY(-3px); }
+    .light-shot:hover { transform: translateY(-2px); box-shadow: 0 36px 86px -32px rgba(15, 23, 42, .28); }
 
-    /* CHAPTER 3: BUILT-IN AI — GIANT CENTERED LIGHT WALI + 3 COLUMNS BELOW */
-    .beta-pill {
-      display: inline-block; font-size: 10px; font-weight: 740; letter-spacing: 0.08em;
-      text-transform: uppercase; padding: 3px 9px; border-radius: 999px;
-      background: var(--amber-bg); color: var(--amber); border: 1px solid rgba(180, 83, 9, 0.25);
-      vertical-align: middle; margin-left: 8px;
+    /* ── Multi-AI Dedicated Showcase ── */
+    .ai-provider-row {
+      display: flex; justify-content: center; flex-wrap: wrap; gap: 8px;
+      margin: -18px auto 34px; max-width: 820px;
     }
+    .ai-chip {
+      display: inline-flex; align-items: center; gap: 7px;
+      padding: 7px 14px; border-radius: 999px; font-size: 13px; font-weight: 580; color: var(--ink);
+      background: #ffffff; border: 1px solid var(--line);
+      box-shadow: 0 4px 12px -8px rgba(15, 23, 42, .16);
+    }
+    .ai-chip i { width: 7px; height: 7px; border-radius: 50%; flex: none; }
+    .ai-chip.accent {
+      background: var(--blue-soft); border-color: rgba(37, 99, 235, .22); color: var(--blue-deep);
+    }
+
+    .four-cards {
+      margin-top: 32px; display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px;
+    }
+    .ai-card {
+      padding: 22px 24px; border-radius: 18px; background: #ffffff;
+      border: 1px solid var(--line); box-shadow: 0 10px 28px -22px rgba(15, 23, 42, .15);
+      display: flex; align-items: flex-start; gap: 15px;
+    }
+    .ai-card-ic {
+      width: 38px; height: 38px; border-radius: 11px; flex: none;
+      display: grid; place-items: center;
+      background: var(--blue-soft); color: var(--blue); border: 1px solid rgba(37, 99, 235, .15);
+    }
+    .ai-card h4 { margin: 0 0 6px; font-size: 15.5px; font-weight: 660; letter-spacing: -.018em; color: var(--ink); }
+    .ai-card p { margin: 0; font-size: 13.8px; line-height: 1.58; color: var(--ink-soft); }
+
+    /* ── Feature Columns ── */
     .three-cols {
-      margin-top: 38px;
-      display: grid; grid-template-columns: repeat(3, 1fr); gap: 28px;
-      border-top: 1px solid var(--line-2); padding-top: 28px;
+      margin-top: 40px; display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px;
     }
-    .three-cols h4 { margin: 0 0 8px; font-size: 16.5px; font-weight: 660; letter-spacing: -0.02em; }
-    .three-cols p { margin: 0; font-size: 14.2px; line-height: 1.58; color: var(--ink-2); }
+    .col-card {
+      padding: 22px 22px; border-radius: 18px; background: #ffffff;
+      border: 1px solid var(--line); box-shadow: 0 10px 26px -22px rgba(15, 23, 42, .14);
+    }
+    .col-card h4 { margin: 0 0 8px; font-size: 15.5px; font-weight: 660; letter-spacing: -.018em; color: var(--ink); }
+    .col-card p { margin: 0; font-size: 14px; line-height: 1.6; color: var(--ink-soft); }
 
-    /* CHAPTER 4: POWER TOOLS — ALTERNATING FULL-WIDTH EDITORIAL SPLITS */
-    .splits { display: flex; flex-direction: column; gap: 84px; margin-top: 52px; }
-    .split-row {
-      display: grid; grid-template-columns: 0.92fr 1.28fr; gap: 48px; align-items: center;
+    .two-cols {
+      margin-top: 36px; display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px;
     }
-    .split-row.rev { grid-template-columns: 1.28fr 0.92fr; }
+
+    /* ── Alternating Feature Splits ── */
+    .splits { display: flex; flex-direction: column; gap: 76px; }
+    .split-row {
+      display: grid; grid-template-columns: .94fr 1.16fr; gap: 48px; align-items: center;
+    }
     .split-row.rev .split-txt { order: 2; }
     .split-row.rev .split-img { order: 1; }
-    .split-txt h3 { margin: 0 0 12px; font-size: clamp(24px, 3vw, 34px); line-height: 1.1; font-weight: 680; letter-spacing: -0.032em; }
-    .split-txt p { margin: 0 0 18px; font-size: 15.5px; line-height: 1.6; color: var(--ink-2); }
-    .mini-specs {
-      display: flex; flex-wrap: wrap; gap: 8px;
+    .split-txt h3 {
+      margin: 0 0 12px; font-size: clamp(24px, 3vw, 33px);
+      line-height: 1.12; letter-spacing: -.028em; font-weight: 700;
     }
+    .split-txt p { margin: 0 0 20px; font-size: 15.5px; line-height: 1.64; color: var(--ink-soft); }
+    .mini-specs { display: flex; flex-wrap: wrap; gap: 8px; }
     .mini-specs span {
-      font-size: 12.2px; font-weight: 560; color: var(--ink);
+      font-size: 12.2px; font-weight: 560; color: var(--ink-soft);
       padding: 5px 11px; border-radius: 999px;
       background: var(--bg-soft); border: 1px solid var(--line);
     }
 
-    /* CHAPTER 5: OPEN SOURCE + INSTALL */
-    .oss-grid {
-      display: grid; grid-template-columns: repeat(4, 1fr); gap: 24px;
-      border-top: 1px solid var(--line-2); border-bottom: 1px solid var(--line);
-      padding: 40px 0; margin-top: 36px;
+    /* ── 12-Card Built-In Capabilities Grid ── */
+    .feat-bento-head {
+      margin: 84px 0 28px; display: flex; align-items: flex-end; justify-content: space-between; gap: 16px; flex-wrap: wrap;
     }
-    .oss-col strong {
-      display: block; font-size: clamp(28px, 3.6vw, 42px); font-weight: 720;
-      letter-spacing: -0.04em; color: var(--ink); margin-bottom: 8px;
-    }
-    .oss-col span { display: block; font-size: 13.8px; line-height: 1.54; color: var(--ink-2); }
-
-    .install-bar {
-      margin-top: 64px;
-      display: flex; justify-content: space-between; align-items: flex-end; flex-wrap: wrap; gap: 16px;
-      margin-bottom: 24px;
-    }
-    .seg {
-      display: inline-flex; padding: 4px; border-radius: 999px;
-      background: var(--bg-tint); border: 1px solid var(--line);
-    }
-    .seg button {
-      height: 34px; padding: 0 16px; border-radius: 999px; border: 0; cursor: pointer;
-      background: transparent; color: var(--ink-2); font-size: 12.8px; font-weight: 580;
-      transition: all 0.2s var(--ease);
-    }
-    .seg button.on { background: #fff; color: var(--ink); box-shadow: 0 2px 8px rgba(15, 17, 23, 0.08); }
-    .steps { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
-    .steps[hidden] { display: none; }
-    .step-box {
-      padding: 24px; border-radius: 18px; background: #fff; border: 1px solid var(--line);
-    }
-    .step-box .mono { font-size: 11px; color: var(--ink-3); display: block; margin-bottom: 8px; }
-    .step-box h4 { margin: 0 0 6px; font-size: 15.5px; font-weight: 650; }
-    .step-box p { margin: 0; font-size: 13.6px; line-height: 1.56; color: var(--ink-2); }
-    code {
-      font-family: "SF Mono", ui-monospace, Menlo, monospace; font-size: 11.8px;
-      padding: 2px 6px; border-radius: 5px; background: var(--bg-tint); color: var(--ink);
-      word-break: break-all;
-    }
-
-    /* Airy Light Closing */
-    .closing {
-      text-align: center; padding: 84px 24px;
-      background: linear-gradient(180deg, #ffffff 0%, var(--bg-tint) 100%);
-      border-top: 1px solid var(--line);
-    }
-    .closing h2 { margin-bottom: 12px; }
-    .closing p { margin: 0 auto 28px; max-width: 460px; font-size: 16.5px; color: var(--ink-2); }
-
-    footer {
-      background: var(--bg-tint);
-      border-top: 1px solid var(--line);
-      padding: 24px 0 44px;
-    }
-    .foot-in {
-      max-width: 1120px; margin: 0 auto; padding: 0 28px;
-      display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 14px;
-      font-size: 12.8px; color: var(--ink-3);
-    }
-    footer a { color: var(--ink-2); text-decoration: none; }
-    footer a:hover { color: var(--ink); }
-    .foot-links { display: flex; gap: 22px; }
-
-    /* Reveal */
-    .reveal { opacity: 0; transform: translateY(20px); transition: opacity 0.7s var(--ease), transform 0.75s var(--ease); }
-    .reveal.in { opacity: 1; transform: translateY(0); }
-
-    /* Lightbox */
-    .lightbox {
-      position: fixed; inset: 0; z-index: 200;
-      background: rgba(15, 17, 23, 0.82); backdrop-filter: blur(18px);
-      display: flex; align-items: center; justify-content: center; padding: 24px;
-      opacity: 0; pointer-events: none; transition: opacity 0.22s ease;
-    }
-    .lightbox.open { opacity: 1; pointer-events: auto; }
-    .lightbox img, .lightbox video {
-      max-width: min(1320px, 94vw); max-height: 88vh; border-radius: 14px;
-      box-shadow: 0 36px 100px rgba(0, 0, 0, 0.55);
-    }
-
-    @media (max-width: 900px) {
-      .nav-in { grid-template-columns: auto auto; }
-      .nav-links { display: none; }
-      .shield-banner, .split-row, .split-row.rev, .three-cols, .steps { grid-template-columns: 1fr; gap: 24px; }
-      .split-row.rev .split-txt { order: 1; }
-      .split-row.rev .split-img { order: 2; }
-      .oss-grid { grid-template-columns: repeat(2, 1fr); }
-    }
-    .code-pre {
-      margin: 0; padding: 14px 16px; border-radius: 12px;
-      background: #0f172a; color: #e2e8f0;
-      font-family: var(--mono); font-size: 12.5px; line-height: 1.6;
-      overflow-x: auto; white-space: pre-wrap; word-break: break-all;
-      border: 1px solid rgba(15, 23, 42, .12);
-    }
-    .code-pre code {
-      background: transparent !important; color: inherit !important;
-      padding: 0 !important; border: none !important; font-size: inherit;
-    }
-
-    /* ── Compare Matrix (SigmaOS-inspired Light Mode) ── */
-    .cmp-pillars {
+    .feat-bento-head h3 { margin: 0; font-size: clamp(24px, 3.2vw, 34px); font-weight: 700; letter-spacing: -.03em; color: var(--ink); }
+    .feat-bento-head p { margin: 0; font-size: 14.8px; color: var(--ink-soft); max-width: 480px; line-height: 1.56; }
+    .feat-bento {
       display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px;
-      margin-bottom: 28px;
+    }
+    .fb-card {
+      padding: 21px 22px; border-radius: 18px;
+      background: #ffffff; border: 1px solid var(--line);
+      box-shadow: 0 10px 28px -24px rgba(15, 23, 42, .16);
+      display: flex; flex-direction: column; gap: 9px;
+      transition: transform .18s var(--ease), border-color .18s var(--ease), box-shadow .18s var(--ease);
+    }
+    .fb-card:hover {
+      transform: translateY(-2px);
+      border-color: rgba(37, 99, 235, .26);
+      box-shadow: 0 18px 38px -24px rgba(37, 99, 235, .24);
+    }
+    .fb-top { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+    .fb-ic {
+      width: 35px; height: 35px; border-radius: 10px; flex: none;
+      display: grid; place-items: center;
+      background: var(--blue-soft); color: var(--blue); border: 1px solid rgba(37, 99, 235, .14);
+    }
+    .fb-kbd {
+      font-family: var(--mono); font-size: 11px; font-weight: 560; color: var(--ink-faint);
+      padding: 3px 8px; border-radius: 999px; background: #f8fafc; border: 1px solid var(--line);
+    }
+    .fb-card h4 { margin: 2px 0 0; font-size: 15.2px; font-weight: 660; letter-spacing: -.016em; color: var(--ink); }
+    .fb-card p { margin: 0; font-size: 13.5px; line-height: 1.56; color: var(--ink-soft); }
+
+    /* ── Compare Matrix ── */
+    .cmp-pillars {
+      display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; margin-bottom: 28px;
     }
     .cmp-pillar {
-      padding: 20px 22px; border-radius: 18px;
+      padding: 22px 23px; border-radius: 18px;
       background: #ffffff; border: 1px solid var(--line);
       box-shadow: 0 10px 30px -24px rgba(15, 23, 42, .16);
     }
     .cmp-pillar-ic {
-      width: 34px; height: 34px; border-radius: 10px; margin-bottom: 12px;
+      width: 36px; height: 36px; border-radius: 10px; margin-bottom: 12px;
       display: grid; place-items: center;
-      background: rgba(37, 99, 235, .08); color: var(--blue);
-      border: 1px solid rgba(37, 99, 235, .14);
+      background: var(--blue-soft); color: var(--blue); border: 1px solid rgba(37, 99, 235, .14);
     }
-    .cmp-pillar h4 { margin: 0 0 6px; font-size: 15.5px; font-weight: 660; letter-spacing: -.018em; color: var(--ink); }
-    .cmp-pillar p { margin: 0; font-size: 13.5px; line-height: 1.55; color: var(--ink-soft); }
+    .cmp-pillar h4 { margin: 0 0 6px; font-size: 15.8px; font-weight: 670; letter-spacing: -.018em; color: var(--ink); }
+    .cmp-pillar p { margin: 0; font-size: 13.8px; line-height: 1.56; color: var(--ink-soft); }
 
     .cmp-card {
       border-radius: 22px; overflow: hidden;
       background: #ffffff; border: 1px solid var(--line);
-      box-shadow: 0 24px 64px -32px rgba(15, 23, 42, .14);
+      box-shadow: 0 26px 68px -32px rgba(15, 23, 42, .15);
     }
     .cmp-scroll { overflow-x: auto; -webkit-overflow-scrolling: touch; }
-    .cmp-tbl {
-      width: 100%; min-width: 720px; border-collapse: collapse; text-align: left;
-      font-size: 13.5px;
-    }
+    .cmp-tbl { width: 100%; min-width: 720px; border-collapse: collapse; text-align: left; font-size: 13.5px; }
     .cmp-tbl thead th {
       padding: 18px 16px; font-weight: 640; font-size: 13.5px; color: var(--ink-soft);
       border-bottom: 1px solid var(--line); text-align: center; vertical-align: middle;
     }
-    .cmp-tbl thead th:first-child { text-align: left; padding-left: 24px; color: var(--ink-faint); font-size: 12px; text-transform: uppercase; letter-spacing: .08em; }
+    .cmp-tbl thead th:first-child {
+      text-align: left; padding-left: 24px; color: var(--ink-faint);
+      font-size: 11.5px; text-transform: uppercase; letter-spacing: .09em;
+    }
     .cmp-tbl tbody td {
       padding: 14px 16px; border-bottom: 1px solid rgba(15, 23, 42, .055);
       text-align: center; vertical-align: middle; color: var(--ink-soft);
     }
     .cmp-tbl tbody tr:last-child td { border-bottom: 0; }
-    .cmp-tbl tbody tr:hover td:not(.col-fray) { background: rgba(248, 250, 252, .7); }
-    .cmp-tbl tbody td:first-child {
-      text-align: left; padding-left: 24px; font-weight: 570; color: var(--ink);
-    }
-    .cmp-tbl tbody td:first-child small {
-      display: block; font-weight: 430; font-size: 12px; color: var(--ink-faint); margin-top: 2px;
-    }
+    .cmp-tbl tbody tr:hover td:not(.col-fray) { background: rgba(248, 250, 252, .75); }
+    .cmp-tbl tbody td:first-child { text-align: left; padding-left: 24px; font-weight: 580; color: var(--ink); }
+    .cmp-tbl tbody td:first-child small { display: block; font-weight: 430; font-size: 12px; color: var(--ink-faint); margin-top: 2px; }
     .col-fray {
-      background: linear-gradient(180deg, rgba(37, 99, 235, .055), rgba(37, 99, 235, .025));
-      border-left: 1px solid rgba(37, 99, 235, .14);
-      border-right: 1px solid rgba(37, 99, 235, .14);
+      background: linear-gradient(180deg, rgba(37, 99, 235, .06), rgba(37, 99, 235, .025));
+      border-left: 1px solid rgba(37, 99, 235, .15);
+      border-right: 1px solid rgba(37, 99, 235, .15);
       color: var(--ink) !important; font-weight: 610;
     }
     thead .col-fray {
-      background: linear-gradient(180deg, rgba(37, 99, 235, .10), rgba(37, 99, 235, .05));
-      color: var(--ink) !important;
+      background: linear-gradient(180deg, rgba(37, 99, 235, .11), rgba(37, 99, 235, .05));
     }
     .fray-th {
       display: inline-flex; align-items: center; gap: 7px; justify-content: center;
@@ -476,16 +437,14 @@
     .fray-th svg { width: 22px; height: 22px; border-radius: 6px; }
     .c-yes {
       display: inline-flex; align-items: center; gap: 6px; justify-content: center;
-      font-size: 12.6px; font-weight: 600; color: #1d4ed8;
+      font-size: 12.6px; font-weight: 610; color: var(--blue-deep);
     }
     .c-yes i {
       width: 19px; height: 19px; border-radius: 50%; flex: none;
-      display: inline-grid; place-items: center;
-      background: #2563eb; color: #ffffff;
+      display: inline-grid; place-items: center; background: var(--blue); color: #ffffff;
     }
     .c-ok {
-      display: inline-grid; place-items: center;
-      width: 20px; height: 20px; border-radius: 50%;
+      display: inline-grid; place-items: center; width: 20px; height: 20px; border-radius: 50%;
       background: rgba(15, 23, 42, .07); color: #334155;
     }
     .c-no {
@@ -494,8 +453,7 @@
     }
     .c-part {
       display: inline-block; padding: 3px 9px; border-radius: 999px;
-      font-size: 11.5px; font-weight: 540; color: #475569;
-      background: rgba(15, 23, 42, .055);
+      font-size: 11.5px; font-weight: 540; color: #475569; background: rgba(15, 23, 42, .055);
     }
     .cmp-foot {
       padding: 13px 24px; border-top: 1px solid var(--line);
@@ -503,51 +461,110 @@
       display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap;
     }
 
-    /* ── 12-Card Built-In Capabilities Grid ── */
-    .feat-bento-head {
-      margin: 76px 0 26px; display: flex; align-items: flex-end; justify-content: space-between; gap: 16px; flex-wrap: wrap;
+    /* ── Open Source & Install ── */
+    .oss-grid {
+      margin-top: 38px; display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px;
     }
-    .feat-bento-head h3 { margin: 0; font-size: clamp(22px, 3vw, 30px); font-weight: 680; letter-spacing: -.028em; color: var(--ink); }
-    .feat-bento-head p { margin: 0; font-size: 14.5px; color: var(--ink-soft); max-width: 480px; line-height: 1.55; }
-    .feat-bento {
-      display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px;
+    .oss-col {
+      padding: 20px 20px; border-radius: 16px; background: #ffffff;
+      border: 1px solid var(--line); box-shadow: 0 8px 24px -20px rgba(15, 23, 42, .14);
     }
-    .fb-card {
-      padding: 20px 21px; border-radius: 18px;
-      background: #ffffff; border: 1px solid var(--line);
-      box-shadow: 0 10px 28px -24px rgba(15, 23, 42, .16);
-      display: flex; flex-direction: column; gap: 9px;
-      transition: transform .18s var(--ease), border-color .18s var(--ease), box-shadow .18s var(--ease);
-    }
-    .fb-card:hover {
-      transform: translateY(-2px);
-      border-color: rgba(37, 99, 235, .24);
-      box-shadow: 0 18px 38px -26px rgba(37, 99, 235, .24);
-    }
-    .fb-top {
-      display: flex; align-items: center; justify-content: space-between; gap: 10px;
-    }
-    .fb-ic {
-      width: 34px; height: 34px; border-radius: 10px; flex: none;
-      display: grid; place-items: center;
-      background: rgba(37, 99, 235, .08); color: var(--blue);
-      border: 1px solid rgba(37, 99, 235, .14);
-    }
-    .fb-kbd {
-      font-family: var(--mono); font-size: 11px; font-weight: 560; color: var(--ink-faint);
-      padding: 3px 8px; border-radius: 999px; background: #f8fafc; border: 1px solid var(--line);
-    }
-    .fb-card h4 { margin: 2px 0 0; font-size: 15px; font-weight: 660; letter-spacing: -.016em; color: var(--ink); }
-    .fb-card p { margin: 0; font-size: 13.4px; line-height: 1.56; color: var(--ink-soft); }
+    .oss-col strong { display: block; font-size: 26px; font-weight: 700; letter-spacing: -.03em; margin-bottom: 5px; color: var(--ink); }
+    .oss-col span { font-size: 13.2px; color: var(--ink-soft); line-height: 1.5; display: block; }
 
-    @media (max-width: 900px) {
-      .feat-bento { grid-template-columns: repeat(2, 1fr); }
+    .install-bar {
+      margin-top: 56px; display: flex; align-items: flex-end; justify-content: space-between; gap: 16px; flex-wrap: wrap;
     }
-    @media (max-width: 820px) {
-      .cmp-pillars { grid-template-columns: 1fr; }
+    .seg {
+      display: inline-flex; padding: 4px; border-radius: 999px;
+      background: #ffffff; border: 1px solid var(--line);
+      box-shadow: 0 4px 12px -8px rgba(15, 23, 42, .12);
+    }
+    .seg button {
+      padding: 8px 16px; border-radius: 999px; font-size: 13px; font-weight: 560; color: var(--ink-soft);
+      transition: all .18s var(--ease);
+    }
+    .seg button.on { background: var(--ink); color: #fff; }
+    .steps { margin-top: 18px; display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
+    .steps[hidden] { display: none; }
+    .step-box {
+      padding: 22px 24px; border-radius: 18px; background: #ffffff;
+      border: 1px solid var(--line); box-shadow: 0 10px 28px -22px rgba(15, 23, 42, .14);
+    }
+    .step-box .mono { font-family: var(--mono); font-size: 11px; color: var(--blue); font-weight: 600; letter-spacing: .06em; }
+    .step-box h4 { margin: 8px 0 8px; font-size: 16px; font-weight: 660; }
+    .step-box p { margin: 0; font-size: 13.8px; line-height: 1.6; color: var(--ink-soft); }
+    code {
+      font-family: var(--mono); font-size: 12px; padding: 2px 6px; border-radius: 6px;
+      background: #f1f5f9; border: 1px solid rgba(15, 23, 42, .07); color: #0f172a; word-break: break-word;
+    }
+    .code-pre {
+      margin: 0; padding: 15px 18px; border-radius: 13px;
+      background: #0f172a; color: #e2e8f0;
+      font-family: var(--mono); font-size: 12.6px; line-height: 1.62;
+      overflow-x: auto; white-space: pre-wrap; word-break: break-all;
+      border: 1px solid rgba(15, 23, 42, .14);
+    }
+    .code-pre code {
+      background: transparent !important; color: inherit !important;
+      padding: 0 !important; border: none !important; font-size: inherit;
+    }
+
+    /* ── Closing CTA Card ── */
+    .closing-wrap { padding: 88px 0 76px; }
+    .closing-card {
+      padding: 68px 36px; border-radius: 28px; text-align: center;
+      background:
+        radial-gradient(65% 80% at 50% 0%, rgba(56, 189, 248, .18), transparent 72%),
+        radial-gradient(50% 60% at 85% 100%, rgba(99, 102, 241, .11), transparent 70%),
+        #ffffff;
+      border: 1px solid rgba(37, 99, 235, .15);
+      box-shadow: 0 32px 84px -38px rgba(37, 99, 235, .24);
+    }
+    .closing-card h2 { font-size: clamp(34px, 5vw, 54px); margin-bottom: 14px; }
+    .closing-card .serif { font-family: var(--serif); font-style: italic; font-weight: 400; color: var(--blue); }
+    .closing-card p { margin: 0 auto 30px; max-width: 520px; font-size: 17px; color: var(--ink-soft); line-height: 1.58; }
+
+    footer { border-top: 1px solid var(--line); padding: 28px 0 42px; font-size: 13px; color: var(--ink-faint); }
+    .foot-in {
+      max-width: 1120px; margin: 0 auto; padding: 0 24px;
+      display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap;
+    }
+    .foot-links { display: flex; gap: 20px; }
+    .foot-links a:hover { color: var(--ink); }
+
+    /* ── Lightbox ── */
+    .lightbox {
+      position: fixed; inset: 0; z-index: 200; padding: 24px;
+      display: grid; place-items: center;
+      background: rgba(248, 250, 252, .88); backdrop-filter: blur(18px);
+      opacity: 0; pointer-events: none; transition: opacity .22s var(--ease); cursor: zoom-out;
+    }
+    .lightbox.open { opacity: 1; pointer-events: auto; }
+    .lightbox img, .lightbox video {
+      max-width: min(94vw, 1340px); max-height: 90vh; border-radius: 16px;
+      border: 1px solid rgba(15, 23, 42, .12); box-shadow: 0 36px 90px -24px rgba(15, 23, 42, .28);
+    }
+
+    /* Reveal Animations */
+    .rise { opacity: 0; transform: translateY(16px); animation: rise .72s var(--ease) forwards; }
+    .d1 { animation-delay: .04s; } .d2 { animation-delay: .1s; } .d3 { animation-delay: .17s; } .d4 { animation-delay: .25s; }
+    @keyframes rise { to { opacity: 1; transform: none; } }
+    .reveal { opacity: 0; transform: translateY(20px); transition: opacity .65s var(--ease), transform .65s var(--ease); }
+    .reveal.in { opacity: 1; transform: none; }
+
+    @media (max-width: 920px) {
+      .nav-links { display: none; }
+      .proof-bar, .oss-grid { grid-template-columns: repeat(2, 1fr); }
+      .shield-banner, .split-row, .three-cols, .two-cols, .four-cards, .steps, .cmp-pillars { grid-template-columns: 1fr; }
+      .split-row.rev .split-txt, .split-row.rev .split-img { order: initial; }
+      .feat-bento { grid-template-columns: repeat(2, 1fr); }
+      section { padding: 76px 0; }
+      .hero { padding: 52px 0 64px; }
     }
     @media (max-width: 580px) {
-      .feat-bento { grid-template-columns: 1fr; }
+      .proof-bar, .oss-grid, .feat-bento { grid-template-columns: 1fr; }
+      .closing-card { padding: 48px 22px; }
     }
   </style>
 </head>
@@ -566,8 +583,9 @@
       </a>
       <div class="nav-links">
         <a href="#studio">Customization</a>
-        <a href="#adblock">Ad Blocker</a>
-        <a href="#ai">AI</a>
+        <a href="#adblock">Fray Shield</a>
+        <a href="#multi-ai">Multi-AI</a>
+        <a href="#ai">Wali AI</a>
         <a href="#features">Features</a>
         <a href="#compare">Compare</a>
         <a href="#open-source">Open Source</a>
@@ -575,37 +593,59 @@
       <div class="nav-acts">
         <a class="nav-gh" href="https://github.com/coolcoder2211/fray" target="_blank" rel="noopener">
           <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M12 .5C5.65.5.5 5.65.5 12a11.5 11.5 0 0 0 7.86 10.92c.58.1.79-.25.79-.56v-2.16c-3.2.7-3.87-1.36-3.87-1.36-.52-1.33-1.28-1.69-1.28-1.69-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.76 2.7 1.25 3.36.96.1-.75.4-1.25.73-1.54-2.55-.29-5.24-1.28-5.24-5.68 0-1.26.45-2.29 1.19-3.1-.12-.29-.52-1.47.11-3.06 0 0 .97-.31 3.17 1.18a11.02 11.02 0 0 1 5.78 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.77.11 3.06.74.81 1.19 1.84 1.19 3.1 0 4.41-2.7 5.38-5.27 5.67.42.36.79 1.07.79 2.15v3.19c0 .31.21.67.8.56A11.5 11.5 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5z"/></svg>
-          <span id="gh-star-label">GitHub</span>
+          <span>GitHub</span>
         </a>
         <a class="nav-dl" href="https://github.com/coolcoder2211/fray/releases/download/v1.0.0/Fray-1.0.0-arm64.dmg">Download</a>
       </div>
     </div>
   </nav>
 
-  <!-- CENTERED SUNLIT HERO -->
+  <!-- SUNLIT HERO -->
   <div class="wrap">
     <header class="hero">
-      <div class="hero-badge rise d1"><i></i><span>100% Open Source (MPL-2.0) · v1.0.0 for Apple Silicon</span></div>
-      <h1 class="rise d2">Browse lighter. Make it <span class="serif">yours.</span></h1>
+      <div class="hero-badge rise d1"><i></i><span>100% Open Source (MPL-2.0) · Free Forever · Apple Silicon</span></div>
+      <h1 class="rise d2">The Mac browser built for how you <span class="serif">actually work.</span></h1>
       <p class="hero-sub rise d3">
-        An open-source macOS browser with native ad blocking, 1-click Homescreen Studio customization, built-in AI, custom music, and zero telemetry.
+        Fray replaces paid productivity browsers, five privacy extensions, and single-vendor AI sidebars with one fast, deeply customizable, 100% open-source macOS browser.
       </p>
       <div class="cta-row rise d3">
         <a class="btn-ink" href="https://github.com/coolcoder2211/fray/releases/download/v1.0.0/Fray-1.0.0-arm64.dmg">
           <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
           Download Fray for macOS (.dmg)
         </a>
-        <a class="btn-soft" href="https://github.com/coolcoder2211/fray" target="_blank" rel="noopener">Explore Open Source →</a>
+        <a class="btn-soft" href="#install">Zero-Warning Install (Homebrew / CLI)</a>
       </div>
       <div class="meta-strip rise d3">
         <span>macOS 12+ · Apple Silicon</span>
-        <span>107 MB · Verified DMG</span>
-        <a class="sha-btn" href="#install" style="text-decoration:none">Zero-Warning Install (Homebrew / CLI) →</a>
+        <span>107 MB · Signed &amp; Verified DMG</span>
+        <a class="link-pill" href="https://github.com/coolcoder2211/fray" target="_blank" rel="noopener">Inspect Source on GitHub →</a>
       </div>
 
       <!-- FULL LIGHT-MODE ARCTIC HERO VIDEO -->
-      <div class="mac-stage rise d4" id="hero-stage" title="Click to inspect fullscreen">
-        <video src="./light-arctic.mp4?v=2" poster="./light-arctic.jpg?v=2" autoplay loop muted playsinline preload="auto"></video>
+      <div class="bezel rise d4">
+        <div class="mac-stage" id="hero-stage" title="Click to inspect fullscreen">
+          <video src="./light-arctic.mp4?v=2" poster="./light-arctic.jpg?v=2" autoplay loop muted playsinline preload="auto"></video>
+        </div>
+      </div>
+
+      <!-- CONVICTION METRICS BAR -->
+      <div class="proof-bar rise d4">
+        <div class="proof-item">
+          <strong class="green">$0 Forever</strong>
+          <span>Zero Pro paywalls, zero subscriptions, and MPL-2.0 open-source code.</span>
+        </div>
+        <div class="proof-item">
+          <strong class="blue">6+ AIs Built In</strong>
+          <span>ChatGPT, Claude, Gemini, Perplexity, Grok &amp; local Ollama in one sidebar.</span>
+        </div>
+        <div class="proof-item">
+          <strong>14 Live Shaders</strong>
+          <span>Real-time 60fps animated canvases, left/right/top tabs &amp; custom videos.</span>
+        </div>
+        <div class="proof-item">
+          <strong>0 Bytes Tracked</strong>
+          <span>Native ad &amp; cookie blocking with zero telemetry and no account required.</span>
+        </div>
       </div>
     </header>
   </div>
@@ -616,46 +656,50 @@
       <div class="center-head">
         <span class="kicker">01 · Customization</span>
         <h2>Infinite layouts. Every pixel yours.</h2>
-        <p class="lead">Homescreen Studio lets you reshape every layer of Fray — vertical or horizontal tabs, left or right sidebars, floating glass docks, 14 live 60fps shaders, custom typography, widgets, light or dark palettes, and custom CSS.</p>
+        <p class="lead">Why settle for a browser that looks identical to everyone else’s? Homescreen Studio reshapes every bar, shader, font, dock, and palette — and websites like Google automatically follow your Light or Dark mode.</p>
       </div>
 
-      <div class="mac-stage" style="margin-top:0; cursor:default">
-        <video src="./light-zen.mp4?v=4" poster="./light-zen.jpg?v=4" autoplay loop muted playsinline preload="auto"></video>
+      <div class="bezel tight">
+        <div class="mac-stage static">
+          <video src="./light-zen.mp4?v=4" poster="./light-zen.jpg?v=4" autoplay loop muted playsinline preload="auto"></video>
+        </div>
       </div>
       <p class="gallery-note">Shown above: Nordic Aurora with horizontal top tabs, live daylight Aurora shader, glass Bento cards, and Floating Glass Dock.</p>
 
       <div class="three-cols">
-        <div>
+        <div class="col-card">
           <h4>Every Bar, Side &amp; Shape</h4>
-          <p>Switch effortlessly between a left sidebar, right editorial rail, or classic horizontal top bar. Customize tab pills, compact auto-hide chrome, frosted bookmarks bar, Floating Glass Dock, and Bento widgets — and websites like Google automatically match your Light or Dark mode.</p>
+          <p>Switch effortlessly between a left sidebar, right editorial rail, or classic horizontal top bar. Customize tab pills, compact auto-hide chrome, Floating Glass Dock, and Bento widgets — with automatic Google Light/Dark sync.</p>
         </div>
-        <div>
+        <div class="col-card">
           <h4>14 Live 60fps Shaders &amp; Video</h4>
-          <p>Bring your new tab to life with hardware-accelerated 60fps canvases — Aurora, Silk, Waves, Neural Constellation, Matrix, Lava, Warp, Stars, and more — or import any local photo or looping MP4 video wallpaper with custom blur, dim, and vignette.</p>
+          <p>Bring your new tab to life with hardware-accelerated 60fps canvases — Aurora, Silk, Waves, Neural Constellation, Matrix, Lava, Warp, Stars, and more — or import any local photo or looping MP4 video wallpaper.</p>
         </div>
-        <div>
+        <div class="col-card">
           <h4>Shareable .fraymod Packs &amp; AI Themes</h4>
-          <p>Dial in custom typography, glass opacity, cursor FX, and sound packs — then export your entire setup as a 1-click <code>.fraymod</code> bundle to share with friends, or tell AI Theme Architect the vibe you want in plain English.</p>
+          <p>Dial in custom typography, glass opacity, cursor FX, and UI sounds — export your entire browser aesthetic as a 1-click <code>.fraymod</code> bundle to share, or describe any theme in plain English with AI Theme Architect.</p>
         </div>
       </div>
 
       <!-- LIGHT-MODE DRAG-TO-COMPARE CURTAIN -->
       <div class="curtain-wrap">
         <div class="curtain-label">
-          <strong>Drag to compare two completely different setups</strong>
+          <strong>Drag to see how radically Fray transforms</strong>
           <span>Same browser — left icy Arctic Silk vs. right-sidebar Warm Editorial</span>
         </div>
-        <div class="compare-shell" id="compare-shell">
-          <video src="./light-arctic.mp4?v=2" poster="./light-arctic.jpg?v=2" autoplay loop muted playsinline></video>
-          <div class="compare-after" id="compare-after">
-            <video src="./light-editorial.mp4?v=2" poster="./light-editorial.jpg?v=2" autoplay loop muted playsinline></video>
+        <div class="bezel tight">
+          <div class="compare-shell" id="compare-shell">
+            <video src="./light-arctic.mp4?v=2" poster="./light-arctic.jpg?v=2" autoplay loop muted playsinline></video>
+            <div class="compare-after" id="compare-after">
+              <video src="./light-editorial.mp4?v=2" poster="./light-editorial.jpg?v=2" autoplay loop muted playsinline></video>
+            </div>
+            <div class="compare-divider" id="compare-divider"></div>
+            <div class="compare-handle" id="compare-handle">
+              <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6" transform="translate(-4 0)"/><polyline points="9 18 15 12 9 6" transform="translate(4 0)"/></svg>
+            </div>
+            <span class="compare-tag left">Arctic Silk</span>
+            <span class="compare-tag right">Warm Editorial</span>
           </div>
-          <div class="compare-divider" id="compare-divider"></div>
-          <div class="compare-handle" id="compare-handle">
-            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6" transform="translate(-4 0)"/><polyline points="9 18 15 12 9 6" transform="translate(4 0)"/></svg>
-          </div>
-          <span class="compare-tag left">Arctic Silk</span>
-          <span class="compare-tag right">Warm Editorial</span>
         </div>
       </div>
     </div>
@@ -667,14 +711,14 @@
       <div class="shield-banner">
         <div>
           <div class="shield-pill"><i></i><span>Fray Shield · Active by Default</span></div>
-          <h2>Built-in ad &amp; tracker blocker.</h2>
-          <p class="lead">No third-party extensions needed. Fray Shield intercepts ads, trackers, and cookie banners right at the network layer — with a 1-click toggle per site.</p>
+          <h2>Silence ads, trackers, and cookie popups natively.</h2>
+          <p class="lead">No third-party ad-block extensions slowing down your tabs. Fray Shield stops ad servers, YouTube interruptions, and tracking beacons at the network layer — with a 1-click toggle per site.</p>
           <ul class="check-list">
-            <li><strong>Network &amp; YouTube Ad Blocking</strong><span>Auto-synced community lists block ad servers before they load</span></li>
-            <li><strong>Cosmetic &amp; Cookie Banner Filter</strong><span>Collapses empty ad frames and auto-dismisses GDPR popups</span></li>
-            <li><strong>Fingerprint Shield, HTTPS &amp; GPC</strong><span>Randomizes canvas readback, enforces HTTPS, and sends Sec-GPC</span></li>
-            <li><strong>Tracker-Free Link Cleaning</strong><span>Automatically strips utm_*, fbclid, gclid &amp; si tracking parameters</span></li>
-            <li><strong>Cookie Auto-Destruct &amp; Panic Button</strong><span>Wipe site cookies on tab close or press ⌘⇧X / F12 to mute &amp; hide all tabs</span></li>
+            <li><strong>Network &amp; YouTube Ad Blocking</strong><span>Auto-synced community lists block ads before load</span></li>
+            <li><strong>Cosmetic &amp; Cookie Banner Filter</strong><span>Collapses empty ad frames &amp; hides GDPR popups</span></li>
+            <li><strong>Fingerprint Shield, HTTPS &amp; GPC</strong><span>Protects canvas identity &amp; enforces encryption</span></li>
+            <li><strong>Tracker-Free Link Cleaning</strong><span>Strips utm_*, fbclid, gclid &amp; si params automatically</span></li>
+            <li><strong>Cookie Auto-Destruct &amp; Panic Key</strong><span>Wipe on tab close or hit ⌘⇧X / F12 to hide all tabs</span></li>
           </ul>
         </div>
         <div>
@@ -684,41 +728,105 @@
     </div>
   </section>
 
-  <!-- CHAPTER 3: BUILT-IN AI (WALI AI CLOSED BETA + AI THEME ARCHITECT + MULTI-AI) -->
-  <section id="ai" class="band-soft">
+  <!-- CHAPTER 3: DEDICATED MULTI-AI SIDEBAR & SMART TAB TOOLS -->
+  <section id="multi-ai" class="band-tint">
     <div class="wrap reveal">
       <div class="center-head">
-        <span class="kicker amber">03 · Built-In AI</span>
-        <h2>Wali AI &amp; Theme Architect.</h2>
-        <p class="lead">Run free Cloud or Local Ollama models inside a calm editorial tab, redesign Fray in plain English, or open every web AI side-by-side.</p>
+        <span class="kicker">03 · Multi-AI Sidebar <span class="kbd-pill">⌘E</span></span>
+        <h2>Every AI, one keystroke away.</h2>
+        <p class="lead">Other browsers lock you into a single proprietary bot or charge a monthly subscription. Press <code>⌘E</code> in Fray to keep ChatGPT, Claude, Gemini, Perplexity, Grok, DeepSeek, or local Ollama open right beside any webpage — with 1-click page context and AI Smart Tab Grouping.</p>
       </div>
 
-      <img class="light-shot lb-media" src="./light-wali.jpg?v=3" alt="Wali AI Agent Light Mode Closed Beta" />
+      <div class="ai-provider-row">
+        <span class="ai-chip"><i style="background:#10a37f"></i>ChatGPT</span>
+        <span class="ai-chip"><i style="background:#d97706"></i>Claude</span>
+        <span class="ai-chip"><i style="background:#2563eb"></i>Gemini</span>
+        <span class="ai-chip"><i style="background:#0891b2"></i>Perplexity</span>
+        <span class="ai-chip"><i style="background:#0f172a"></i>Grok</span>
+        <span class="ai-chip"><i style="background:#4f46e5"></i>DeepSeek</span>
+        <span class="ai-chip"><i style="background:#059669"></i>Local Ollama</span>
+        <span class="ai-chip accent">+ Any Custom AI URL</span>
+      </div>
 
-      <div class="three-cols">
-        <div>
-          <h4>Wali Autonomous Tab</h4>
-          <p>Runs inside a real tab (<code>fray://wali</code>) powered by free Cloud or Local Ollama models. Includes parallel multi-source web search, autosaved chat history, native macOS voice input, and a persistent background browser that only pops up when sign-in is required.</p>
+      <div class="bezel tight">
+        <img class="light-shot lb-media" style="border-radius:17px;box-shadow:none" src="./light-ai-sidebar.jpg?v=1" alt="Fray Multi-AI Sidebar with ChatGPT, Claude, Gemini, Perplexity, Grok, and Broadcast open beside Fray" />
+      </div>
+      <p class="gallery-note">Live capture: Fray’s Multi-AI Sidebar open beside Arctic Silk — switch models instantly, inject page text (+ Text), or broadcast prompts across AIs.</p>
+
+      <div class="four-cards">
+        <div class="ai-card">
+          <div class="ai-card-ic">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
+          </div>
+          <div>
+            <h4>Multi-AI Switcher &amp; Prompt Broadcast</h4>
+            <p>Jump between ChatGPT, Claude, Gemini, Perplexity, Grok, DeepSeek, and local Ollama without opening new tabs — or hit <strong>Broadcast</strong> to compare answers across models.</p>
+          </div>
         </div>
-        <div>
-          <h4>AI Theme Architect</h4>
-          <p>Describe any aesthetic in plain English — <em>“Apple Liquid Glass”</em>, <em>“Warm Japanese Paper”</em>, or <em>“Horizontal tabs with emerald aurora”</em> — and Fray compiles over 65 layout, color, backdrop, font, and tab-bar settings in one click.</p>
+        <div class="ai-card">
+          <div class="ai-card-ic">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
+          </div>
+          <div>
+            <h4>1-Click Page Summaries &amp; Active Context</h4>
+            <p>Tap <strong>+ Text</strong> or run <em>Summarize Current Page</em> from <code>⌘K</code> to feed articles, research papers, or docs straight into your active AI for instant bullet takeaways.</p>
+          </div>
         </div>
-        <div>
-          <h4>Multi-AI Sidebar &amp; Smart Tab Tools</h4>
-          <p>Hit <code>⌘E</code> to keep ChatGPT, Claude, Gemini, Perplexity, Grok, or DeepSeek beside any webpage with 1-click page summaries, plus AI Smart Grouping that automatically organizes messy tabs into workspaces.</p>
+        <div class="ai-card">
+          <div class="ai-card-ic">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 17 12 22 22 17"/><polyline points="2 12 12 17 22 12"/></svg>
+          </div>
+          <div>
+            <h4>AI Smart Tab Grouping &amp; Auto-Tidy</h4>
+            <p>Drowning in 30 open tabs? Trigger <strong>AI Smart Group Tabs</strong> to automatically cluster research, shopping, and work tabs into labeled workspaces — or group by domain in one click.</p>
+          </div>
+        </div>
+        <div class="ai-card">
+          <div class="ai-card-ic">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+          </div>
+          <div>
+            <h4>Private Local Brain &amp; Custom Endpoints</h4>
+            <p>Connect your own local Ollama instance or add any custom web AI URL directly to the sidebar strip — keep sensitive work 100% on your Mac with zero cloud lock-in.</p>
+          </div>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- CHAPTER 4: FLOW, SOUND, LIMITERS & EXTENSIONS -->
-  <section id="features">
+  <!-- CHAPTER 4: WALI AI & AI THEME ARCHITECT -->
+  <section id="ai">
+    <div class="wrap reveal">
+      <div class="center-head">
+        <span class="kicker amber">04 · Autonomous AI &amp; Theme Designer</span>
+        <h2>Wali AI &amp; Theme Architect.</h2>
+        <p class="lead">Go beyond chat sidebars. Preview Wali — Fray’s calm autonomous tab powered by free Cloud or Local Ollama — and reshape Fray’s entire interface in plain English.</p>
+      </div>
+
+      <div class="bezel tight">
+        <img class="light-shot lb-media" style="border-radius:17px;box-shadow:none" src="./light-wali.jpg?v=3" alt="Wali AI Agent Light Mode Closed Beta" />
+      </div>
+
+      <div class="two-cols">
+        <div class="col-card">
+          <h4>Wali Autonomous Tab (<code>fray://wali</code>)</h4>
+          <p>Lives as a real browser tab backed by free Cloud or Local Ollama models. Includes parallel multi-source search, autosaved chat history, native macOS voice dictation, and an invisible persistent browser that only pops up when sign-in is required.</p>
+        </div>
+        <div class="col-card">
+          <h4>AI Theme Architect (65+ Settings Compiled Live)</h4>
+          <p>Type any aesthetic — <em>“Apple Liquid Glass”</em>, <em>“Warm Japanese Paper”</em>, or <em>“Horizontal top tabs with emerald aurora”</em> — and Fray compiles colors, shaders, layout, typography, glass opacity, and tab chrome in one click.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CHAPTER 5: POWER TOOLS + 12-CARD BUILT-IN CAPABILITIES GRID -->
+  <section id="features" class="band-soft">
     <div class="wrap">
       <div class="center-head reveal">
-        <span class="kicker">04 · Power Tools Built In</span>
-        <h2>Fast, quiet, and endlessly capable.</h2>
-        <p class="lead">Every daily power feature engineered natively on <code>fray://</code>.</p>
+        <span class="kicker violet">05 · Power Tools</span>
+        <h2>Everything you wish your browser shipped with.</h2>
+        <p class="lead">Stop installing a dozen heavy extensions just to stay organized, focused, and fast. Fray builds the entire toolkit straight into native macOS chrome.</p>
       </div>
 
       <div class="splits">
@@ -876,13 +984,13 @@
     </div>
   </section>
 
-  <!-- CHAPTER 5: COMPARE FRAY'S STRENGTHS AGAINST OTHER BROWSERS -->
-  <section id="compare" class="band-soft">
+  <!-- CHAPTER 6: COMPARE FRAY'S STRENGTHS AGAINST OTHER BROWSERS -->
+  <section id="compare">
     <div class="wrap reveal">
       <div class="center-head">
-        <span class="kicker">05 · Compare</span>
+        <span class="kicker">06 · Compare</span>
         <h2>Where Fray pulls ahead.</h2>
-        <p class="lead">Built-in ad blocking, limitless layout freedom, 60fps backdrops, multi-AI tools, and 100% open-source ownership — with zero subscriptions or forced sign-in.</p>
+        <p class="lead">Stop paying $10/month for workspace features or installing five extensions just to block ads and customize Chrome. Here is every area where Fray wins out of the box.</p>
       </div>
 
       <div class="cmp-pillars">
@@ -1055,13 +1163,13 @@
     </div>
   </section>
 
-  <!-- CHAPTER 6: 100% OPEN SOURCE & INSTALL -->
-  <section id="open-source">
+  <!-- CHAPTER 7: 100% OPEN SOURCE & INSTALL -->
+  <section id="open-source" class="band-soft">
     <div class="wrap reveal">
       <div class="center-head" style="margin-bottom:12px">
-        <span class="kicker green">06 · 100% Open Source</span>
-        <h2>Built in the open. Free forever.</h2>
-        <p class="lead">Licensed under <strong>MPL-2.0</strong>. Inspect every line on GitHub, export shareable <code>.fraymod</code> packs, or fork Fray into your own browser.</p>
+        <span class="kicker green">07 · 100% Open Source</span>
+        <h2>Built in the open. Yours forever.</h2>
+        <p class="lead">Licensed under <strong>MPL-2.0</strong>. Read every line on GitHub, verify every build hash, share <code>.fraymod</code> packs, or fork Fray into your own browser.</p>
       </div>
 
       <div class="oss-grid">
@@ -1085,7 +1193,7 @@
 
       <div id="install" class="install-bar">
         <div>
-          <span class="kicker" style="margin-bottom:6px">07 · Get Fray</span>
+          <span class="kicker" style="margin-bottom:6px">08 · Get Fray</span>
           <h2 style="margin:0;font-size:clamp(26px,3.6vw,38px)">Up and running in 30 seconds.</h2>
         </div>
         <div class="seg">
@@ -1102,7 +1210,7 @@
             <h4 style="margin-bottom:4px">Install &amp; update Fray with Homebrew</h4>
             <p>Uses our official open-source Homebrew tap (<code>coolcoder2211/homebrew-fray</code>) — installs cleanly to <code>/Applications</code> without browser quarantine.</p>
           </div>
-          <pre class="code-pre"><code id="brew-cmd">brew install --cask --no-quarantine coolcoder2211/fray/fray</code></pre>
+          <pre class="code-pre"><code>brew install --cask --no-quarantine coolcoder2211/fray/fray</code></pre>
         </div>
 
         <div class="step-box" style="display:flex;flex-direction:column;gap:12px">
@@ -1111,7 +1219,7 @@
             <h4 style="margin-bottom:4px">Download, install to /Applications &amp; open Fray in one command</h4>
             <p>Downloads the verified Apple Silicon DMG via <code>curl</code> (no browser quarantine flag), copies <strong>Fray.app</strong> to <code>/Applications</code>, and launches Fray cleanly.</p>
           </div>
-          <pre class="code-pre"><code id="cli-cmd">curl -fL "https://github.com/coolcoder2211/fray/releases/download/v1.0.0/Fray-1.0.0-arm64.dmg" -o /tmp/Fray.dmg &amp;&amp; hdiutil attach /tmp/Fray.dmg -nobrowse -mountpoint /tmp/fray-mnt &amp;&amp; rm -rf /Applications/Fray.app &amp;&amp; cp -R /tmp/fray-mnt/Fray.app /Applications/ &amp;&amp; hdiutil detach /tmp/fray-mnt -force &amp;&amp; rm -f /tmp/Fray.dmg &amp;&amp; xattr -cr /Applications/Fray.app &amp;&amp; open /Applications/Fray.app</code></pre>
+          <pre class="code-pre"><code>curl -fL "https://github.com/coolcoder2211/fray/releases/download/v1.0.0/Fray-1.0.0-arm64.dmg" -o /tmp/Fray.dmg &amp;&amp; hdiutil attach /tmp/Fray.dmg -nobrowse -mountpoint /tmp/fray-mnt &amp;&amp; rm -rf /Applications/Fray.app &amp;&amp; cp -R /tmp/fray-mnt/Fray.app /Applications/ &amp;&amp; hdiutil detach /tmp/fray-mnt -force &amp;&amp; rm -f /tmp/Fray.dmg &amp;&amp; xattr -cr /Applications/Fray.app &amp;&amp; open /Applications/Fray.app</code></pre>
         </div>
       </div>
 
@@ -1153,14 +1261,16 @@
     </div>
   </section>
 
-  <!-- CLOSING & FOOTER -->
-  <div class="closing reveal">
-    <div class="wrap">
-      <h2>Own your browser <span class="serif">again.</span></h2>
-      <p>100% open source, ad-free, deeply customizable, and light by design.</p>
-      <div class="cta-row" style="margin-bottom:0">
-        <a class="btn-ink" href="https://github.com/coolcoder2211/fray/releases/download/v1.0.0/Fray-1.0.0-arm64.dmg">Download Fray v1.0.0 (.dmg)</a>
-        <a class="btn-soft" href="https://github.com/coolcoder2211/fray" target="_blank" rel="noopener">Star on GitHub</a>
+  <!-- CLOSING CTA CARD -->
+  <div class="closing-wrap">
+    <div class="wrap reveal">
+      <div class="closing-card">
+        <h2>Ready to own your browser <span class="serif">again?</span></h2>
+        <p>Switch in 30 seconds — bring your Chrome or Safari bookmarks with you, keep every AI one keystroke away, and never pay for a browser again.</p>
+        <div class="cta-row" style="margin-bottom:0">
+          <a class="btn-ink" href="https://github.com/coolcoder2211/fray/releases/download/v1.0.0/Fray-1.0.0-arm64.dmg">Download Fray v1.0.0 (.dmg)</a>
+          <a class="btn-soft" href="https://github.com/coolcoder2211/fray" target="_blank" rel="noopener">Star on GitHub</a>
+        </div>
       </div>
     </div>
   </div>
@@ -1170,7 +1280,7 @@
       <span>Fray Browser v1.0.0 · 100% Open Source (MPL-2.0)</span>
       <div class="foot-links">
         <a href="https://github.com/coolcoder2211/fray" target="_blank" rel="noopener">Source Code</a>
-        <a href="https://github.com/fraybrowser" target="_blank" rel="noopener">Organization</a>
+        <a href="https://github.com/coolcoder2211/homebrew-fray" target="_blank" rel="noopener">Homebrew Tap</a>
         <a href="https://github.com/coolcoder2211/fray/releases" target="_blank" rel="noopener">Releases</a>
       </div>
     </div>
@@ -1220,7 +1330,7 @@
     // Scroll Reveal
     const io = new IntersectionObserver((entries) => {
       entries.forEach((en) => { if (en.isIntersecting) { en.target.classList.add('in'); io.unobserve(en.target); } });
-    }, { threshold: 0.1 });
+    }, { threshold: 0.08 });
     document.querySelectorAll('.reveal').forEach((el) => io.observe(el));
 
     // Install Toggle
@@ -1241,16 +1351,6 @@
     tabDmg.onclick = () => setInstallTab('dmg');
     tabCli.onclick = () => setInstallTab('cli');
     tabSrc.onclick = () => setInstallTab('src');
-
-    // Live GitHub Stars
-    fetch('https://api.github.com/repos/coolcoder2211/fray')
-      .then((r) => (r.ok ? r.json() : null))
-      .then((j) => {
-        if (j && typeof j.stargazers_count === 'number' && j.stargazers_count > 0) {
-          document.getElementById('gh-star-label').textContent = `GitHub · ${j.stargazers_count}★`;
-        }
-      })
-      .catch(() => {});
   </script>
 </body>
 </html>
