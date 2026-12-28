@@ -790,9 +790,51 @@
       0%   { background-position: 0% 0%, 100% 100%; }
       100% { background-position: 100% 30%, 20% 80%; }
     }
+    /* ── Kinetic Text Animations ── */
+    .word-mask { display: inline-block; overflow: hidden; vertical-align: bottom; padding-bottom: .08em; margin-bottom: -.08em; }
+    .word-inner {
+      display: inline-block; opacity: 0; transform: translateY(108%);
+      animation: wordRise .78s cubic-bezier(.16, 1, .3, 1) forwards;
+      animation-delay: var(--wd, 0ms);
+    }
+    @keyframes wordRise {
+      0%   { opacity: 0; transform: translateY(108%); }
+      100% { opacity: 1; transform: translateY(0); }
+    }
+    .reveal .kicker {
+      opacity: 0; transform: translateY(12px); letter-spacing: .18em;
+      transition: opacity .55s var(--ease), transform .58s var(--ease), letter-spacing .65s var(--ease);
+    }
+    .reveal.in .kicker { opacity: 1; transform: none; letter-spacing: .12em; }
+    .reveal h2, .reveal .split-txt h3, .reveal .feat-bento-head h3 {
+      opacity: 0; transform: translateY(20px); filter: blur(4px);
+      transition: opacity .72s var(--ease) 70ms, transform .76s var(--ease) 70ms, filter .68s var(--ease) 70ms;
+    }
+    .reveal.in h2, .reveal.in .split-txt h3, .reveal.in .feat-bento-head h3 {
+      opacity: 1; transform: none; filter: blur(0);
+    }
+    .reveal .lead, .reveal .split-txt p {
+      opacity: 0; transform: translateY(16px);
+      transition: opacity .7s var(--ease) 150ms, transform .72s var(--ease) 150ms;
+    }
+    .reveal.in .lead, .reveal.in .split-txt p { opacity: 1; transform: none; }
+    .closing-card .serif {
+      background: linear-gradient(120deg, #0f172a 10%, #2563eb 50%, #0ea5e9 75%, #0f172a 100%);
+      background-size: 220% auto;
+      -webkit-background-clip: text; background-clip: text; color: transparent;
+      animation: textShimmer 7s ease-in-out infinite alternate;
+    }
+    .col-card h4, .fb-card h4, .ai-card h4, .cmp-pillar h4 {
+      transition: color .2s var(--ease);
+    }
+    .col-card:hover h4, .fb-card:hover h4, .ai-card:hover h4, .cmp-pillar:hover h4 {
+      color: var(--blue-deep);
+    }
     @media (prefers-reduced-motion: reduce) {
       *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
-      .reveal, .stagger-item { opacity: 1 !important; transform: none !important; }
+      .reveal, .stagger-item, .word-inner, .reveal .kicker, .reveal h2, .reveal .lead, .reveal .split-txt h3, .reveal .split-txt p, .reveal .feat-bento-head h3 {
+        opacity: 1 !important; transform: none !important; filter: none !important;
+      }
     }
 
     @media (max-width: 920px) {
@@ -847,7 +889,7 @@
   <div class="wrap">
     <header class="hero">
       <div class="hero-badge rise d1"><i></i><span>Open Source (MPL-2.0) · macOS · v1.0</span></div>
-      <h1 class="rise d2">A browser that adapts <span class="serif">to you.</span></h1>
+      <h1 class="rise d2" id="hero-h1">A browser that adapts <span class="serif">to you.</span></h1>
       <p class="hero-sub rise d3">
         Fast, quiet, and completely open source. Designed for macOS with native ad blocking, deep customization, and every AI right beside your tabs.
       </p>
@@ -1088,7 +1130,9 @@
       </div>
 
       <div class="bezel tight">
-        <img class="light-shot lb-media" style="border-radius:17px;box-shadow:none" src="./light-wali.jpg?v=3" alt="Wali AI Agent Light Mode Closed Beta" />
+        <div class="mac-stage" id="wali-stage" title="Click to inspect fullscreen">
+          <video id="wali-demo-vid" src="./light-wali-demo.mp4?v=1" poster="./light-wali-poster.jpg?v=1" autoplay loop muted playsinline preload="metadata"></video>
+        </div>
       </div>
 
       <div class="two-cols" style="align-items:stretch">
@@ -1709,9 +1753,100 @@
     };
     const closeLb = () => { lb.classList.remove('open'); lbVid.pause(); };
     document.getElementById('hero-stage').onclick = () => openLb('./light-arctic.mp4?v=2', true);
+    const waliStage = document.getElementById('wali-stage');
+    if (waliStage) waliStage.onclick = () => openLb('./light-wali-demo.mp4?v=1', true);
     document.querySelectorAll('.lb-media').forEach((el) => { el.onclick = () => openLb(el.getAttribute('src'), el.tagName === 'VIDEO'); });
     lb.onclick = closeLb;
     window.addEventListener('keydown', (e) => { if (e.key === 'Escape') closeLb(); });
+
+    // Respect prefers-reduced-motion for looping videos (show static poster frame)
+    const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+    const syncMotionVideos = () => {
+      const waliVid = document.getElementById('wali-demo-vid');
+      if (!waliVid) return;
+      if (reducedMotion.matches) {
+        waliVid.removeAttribute('autoplay');
+        waliVid.pause();
+        waliVid.load(); // displays static poster frame cleanly
+      } else {
+        waliVid.play().catch(() => {});
+      }
+    };
+    syncMotionVideos();
+    if (reducedMotion.addEventListener) reducedMotion.addEventListener('change', syncMotionVideos);
+
+    // Word-by-word masked Hero Headline Reveal
+    const heroH1 = document.getElementById('hero-h1');
+    if (heroH1 && !reducedMotion.matches) {
+      let wordIdx = 0;
+      const wrapWords = (node) => {
+        const frag = document.createDocumentFragment();
+        node.childNodes.forEach((child) => {
+          if (child.nodeType === 3) {
+            child.textContent.split(/(\s+)/).forEach((part) => {
+              if (!part) return;
+              if (/^\s+$/.test(part)) {
+                frag.appendChild(document.createTextNode(part));
+              } else {
+                const mask = document.createElement('span');
+                mask.className = 'word-mask';
+                const inner = document.createElement('span');
+                inner.className = 'word-inner';
+                inner.style.setProperty('--wd', `${80 + wordIdx * 65}ms`);
+                inner.textContent = part;
+                wordIdx++;
+                mask.appendChild(inner);
+                frag.appendChild(mask);
+              }
+            });
+          } else if (child.nodeType === 1) {
+            const clone = child.cloneNode(false);
+            clone.appendChild(wrapWords(child));
+            frag.appendChild(clone);
+          }
+        });
+        return frag;
+      };
+      const built = wrapWords(heroH1);
+      heroH1.innerHTML = '';
+      heroH1.appendChild(built);
+    }
+
+    // Animated Numeric Count-Up for Key Benchmarks & Stats on Scroll
+    const animateMetric = (el) => {
+      if (reducedMotion.matches || el.dataset.counted) return;
+      el.dataset.counted = '1';
+      const raw = el.textContent.trim();
+      const m = raw.match(/^(~|< )?(\d+(?:\.\d+)?)(.*)$/);
+      if (!m) return;
+      const prefix = m[1] || '';
+      const target = parseFloat(m[2]);
+      const decimals = (m[2].split('.')[1] || '').length;
+      const suffix = m[3] || '';
+      if (target <= 0) return;
+      const dur = 760;
+      const t0 = performance.now();
+      const step = (now) => {
+        const p = Math.min(1, (now - t0) / dur);
+        const eased = 1 - Math.pow(1 - p, 3);
+        const val = (target * eased).toFixed(decimals);
+        el.textContent = `${prefix}${val}${suffix}`;
+        if (p < 1) requestAnimationFrame(step);
+        else el.textContent = raw;
+      };
+      requestAnimationFrame(step);
+    };
+    const metricObserver = new IntersectionObserver((entries) => {
+      entries.forEach((en) => {
+        if (en.isIntersecting) {
+          animateMetric(en.target);
+          metricObserver.unobserve(en.target);
+        }
+      });
+    }, { threshold: 0.4 });
+    document.querySelectorAll('#benchmarks .col-fray .bench-val, .oss-col strong').forEach((el) => {
+      if (/\d/.test(el.textContent)) metricObserver.observe(el);
+    });
 
     // Staggered Scroll Reveals & Cascade Motion
     const staggerGroups = [
