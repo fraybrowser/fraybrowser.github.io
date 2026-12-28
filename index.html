@@ -480,9 +480,29 @@
       background: rgba(5, 150, 105, .1); border: 1px solid rgba(5, 150, 105, .2);
     }
     .bench-note {
-      margin: 18px auto 0; max-width: 920px; font-size: 12.4px; line-height: 1.62; color: var(--ink-faint);
+      margin: 16px auto 0; max-width: 920px; font-size: 12.6px; line-height: 1.62; color: var(--ink-faint);
       text-align: center;
     }
+    .bench-note a {
+      color: var(--blue); font-family: var(--mono); font-size: 11.8px; font-weight: 560;
+      border-bottom: 1px solid rgba(37, 99, 235, .28); padding-bottom: 1px;
+    }
+    .bench-note a:hover { color: var(--blue-deep); border-bottom-color: var(--blue-deep); }
+    .trust-note {
+      margin-top: 16px; padding: 14px 18px; border-radius: 14px;
+      background: #f8fafc; border: 1px solid var(--line);
+      display: flex; align-items: flex-start; gap: 12px;
+      font-size: 13px; line-height: 1.6; color: var(--ink-soft);
+    }
+    .trust-ic {
+      width: 28px; height: 28px; border-radius: 8px; flex: none; margin-top: 1px;
+      display: grid; place-items: center;
+      background: var(--green-soft); color: var(--green); border: 1px solid rgba(5, 150, 105, .18);
+    }
+    .trust-note p { margin: 0; }
+    .trust-note strong { color: var(--ink); font-weight: 630; }
+    .trust-note a { color: var(--blue); font-weight: 560; border-bottom: 1px solid rgba(37, 99, 235, .25); }
+    .trust-note a:hover { color: var(--blue-deep); border-bottom-color: var(--blue-deep); }
 
     /* ── Open Source & Install ── */
     .oss-grid {
@@ -926,11 +946,11 @@
         </div>
       </div>
 
-      <!-- 12-CARD BUILT-IN CAPABILITIES GRID -->
+      <!-- 6-CARD BUILT-IN CAPABILITIES GRID -->
       <div class="feat-bento-head reveal">
         <div>
           <span class="kicker" style="margin-bottom:6px">EVERYDAY DETAILS</span>
-          <h3>Twelve details you’ll use every day.</h3>
+          <h3>Six details you’ll use every day.</h3>
         </div>
         <p>Quiet, native utilities built directly into Fray — ready the moment you need them, invisible when you don’t.</p>
       </div>
@@ -968,8 +988,8 @@
             <span class="fb-ic"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg></span>
             <span class="fb-kbd">⌘⇧S</span>
           </div>
-          <h4>Screenshot Annotator</h4>
-          <p>Capture any page and add arrows, boxes, or privacy blur directly in Fray before saving or sharing.</p>
+          <h4>Annotator &amp; Designer X-Ray</h4>
+          <p>Capture any page with arrows or privacy blur, sample screen colors with Eyedropper, and inspect live fonts and CSS.</p>
         </div>
 
         <div class="fb-card">
@@ -986,62 +1006,8 @@
             <span class="fb-ic"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg></span>
             <span class="fb-kbd">⌘⇧F</span>
           </div>
-          <h4>Zen Focus &amp; Timer</h4>
-          <p>Hide every bar for distraction-free reading and writing, paired with a built-in 25-minute focus timer.</p>
-        </div>
-
-        <div class="fb-card">
-          <div class="fb-top">
-            <span class="fb-ic"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg></span>
-            <span class="fb-kbd">⌥⌘R</span>
-          </div>
-          <h4>Reader, Translate &amp; TTS</h4>
-          <p>Turn cluttered articles into clean typography, translate pages to English in one click, or listen with Read Aloud.</p>
-        </div>
-
-        <div class="fb-card">
-          <div class="fb-top">
-            <span class="fb-ic"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2.69l5.66 5.66a8 8 0 1 1-11.31 0z"/></svg></span>
-            <span class="fb-kbd">Design</span>
-          </div>
-          <h4>Designer X-Ray &amp; Eyedropper</h4>
-          <p>Sample any color on screen with the native Eyedropper, or inspect live fonts, spacing, and CSS with Designer X-Ray.</p>
-        </div>
-
-        <div class="fb-card">
-          <div class="fb-top">
-            <span class="fb-ic"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 17 12 22 22 17"/><polyline points="2 12 12 17 22 12"/></svg></span>
-            <span class="fb-kbd">Ctrl+Tab</span>
-          </div>
-          <h4>Spatial Switcher &amp; Hygiene</h4>
-          <p>Cycle recent tabs visually, sleep idle tabs to save memory, group tabs by domain, and close duplicates instantly.</p>
-        </div>
-
-        <div class="fb-card">
-          <div class="fb-top">
-            <span class="fb-ic"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg></span>
-            <span class="fb-kbd">AES-256</span>
-          </div>
-          <h4>Keychain Vault &amp; Sync</h4>
-          <p>Save logins locally with macOS Keychain encryption, generate strong passwords, and export encrypted <code>.fraysync</code> backups.</p>
-        </div>
-
-        <div class="fb-card">
-          <div class="fb-top">
-            <span class="fb-ic"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg></span>
-            <span class="fb-kbd">⌘⇧E</span>
-          </div>
-          <h4>Notes, Reading List &amp; QR</h4>
-          <p>Keep scratchpad notes beside any page, save articles to read later, and generate QR codes to open links on your phone.</p>
-        </div>
-
-        <div class="fb-card">
-          <div class="fb-top">
-            <span class="fb-ic"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="M6 8h.01M10 8h.01M14 8h.01M18 8h.01M8 12h.01M12 12h.01M16 12h.01M7 16h10"/></svg></span>
-            <span class="fb-kbd">Gestures</span>
-          </div>
-          <h4>Custom Shortcuts &amp; Gestures</h4>
-          <p>Remap keyboard shortcuts to fit your workflow, navigate with mouse gestures, and revisit Setup anytime with <code>⇧⌥K</code>.</p>
+          <h4>Zen Focus, Reader &amp; Timer</h4>
+          <p>Hide every bar for distraction-free reading with Reader Mode, one-click Translate, Read Aloud, and a built-in focus timer.</p>
         </div>
       </div>
     </div>
@@ -1112,41 +1078,17 @@
                 <td><span class="c-no" aria-label="No"></span></td>
               </tr>
               <tr>
-                <td>Free Forever · No Paid Tier<small>Every feature unlocked from day one</small></td>
+                <td>Free Forever · No Account Required<small>Every feature unlocked locally from day one</small></td>
                 <td class="col-fray"><span class="c-yes"><i><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></i>100% Free</span></td>
-                <td><span class="c-part">Pro subscription</span></td>
-                <td><span class="c-ok" aria-label="Yes"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></span></td>
-                <td><span class="c-ok" aria-label="Yes"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></span></td>
-                <td><span class="c-ok" aria-label="Yes"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></span></td>
-              </tr>
-              <tr>
-                <td>No Account Required<small>Open and browse locally immediately</small></td>
-                <td class="col-fray"><span class="c-yes"><i><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></i>No sign-up</span></td>
-                <td><span class="c-part">Account req.</span></td>
+                <td><span class="c-part">Pro + Account</span></td>
                 <td><span class="c-part">Account req.</span></td>
                 <td><span class="c-ok" aria-label="Yes"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></span></td>
                 <td><span class="c-ok" aria-label="Yes"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></span></td>
               </tr>
               <tr>
-                <td>Native Network Ad &amp; Cookie Blocker<small>Blocks ads, trackers &amp; consent popups out of the box</small></td>
+                <td>Native Ad, Tracker &amp; LAN Port-Scan Shield<small>Blocks ads, localhost scans, WebRTC IP leaks &amp; URL trackers</small></td>
                 <td class="col-fray"><span class="c-yes"><i><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></i>Fray Shield</span></td>
                 <td><span class="c-part">Basic</span></td>
-                <td><span class="c-no" aria-label="No"></span></td>
-                <td><span class="c-no" aria-label="No"></span></td>
-                <td><span class="c-no" aria-label="No"></span></td>
-              </tr>
-              <tr>
-                <td>Local Network Port-Scan Blocker<small>Blocks public websites from probing localhost &amp; LAN devices</small></td>
-                <td class="col-fray"><span class="c-yes"><i><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></i>Built-in</span></td>
-                <td><span class="c-no" aria-label="No"></span></td>
-                <td><span class="c-no" aria-label="No"></span></td>
-                <td><span class="c-no" aria-label="No"></span></td>
-                <td><span class="c-no" aria-label="No"></span></td>
-              </tr>
-              <tr>
-                <td>WebRTC IP Leak &amp; Live URL Tracker Strip<small>Masks private LAN IPs &amp; strips fbclid / gclid / utm_* before load</small></td>
-                <td class="col-fray"><span class="c-yes"><i><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></i>Automatic</span></td>
-                <td><span class="c-no" aria-label="No"></span></td>
                 <td><span class="c-no" aria-label="No"></span></td>
                 <td><span class="c-no" aria-label="No"></span></td>
                 <td><span class="c-part">Partial</span></td>
@@ -1160,16 +1102,8 @@
                 <td><span class="c-part">Top / basic</span></td>
               </tr>
               <tr>
-                <td>Live 60fps Animated Backdrops &amp; Video<small>14 hardware-accelerated shaders + custom MP4s</small></td>
-                <td class="col-fray"><span class="c-yes"><i><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></i>14 shaders + video</span></td>
-                <td><span class="c-no" aria-label="No"></span></td>
-                <td><span class="c-no" aria-label="No"></span></td>
-                <td><span class="c-no" aria-label="No"></span></td>
-                <td><span class="c-no" aria-label="No"></span></td>
-              </tr>
-              <tr>
-                <td>AI Theme Architect<small>Redesign layout, tab bar &amp; colors in plain English</small></td>
-                <td class="col-fray"><span class="c-yes"><i><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></i>Built-in</span></td>
+                <td>Live 60fps Backdrops &amp; AI Theme Architect<small>14 shaders, custom MP4s &amp; plain-English theme redesign</small></td>
+                <td class="col-fray"><span class="c-yes"><i><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></i>14 shaders + AI</span></td>
                 <td><span class="c-no" aria-label="No"></span></td>
                 <td><span class="c-no" aria-label="No"></span></td>
                 <td><span class="c-no" aria-label="No"></span></td>
@@ -1184,15 +1118,7 @@
                 <td><span class="c-no" aria-label="No"></span></td>
               </tr>
               <tr>
-                <td>Custom Background Music &amp; Focus Audio<small>Upload MP3/WAV/FLAC + 6 ambient soundscapes with auto-duck</small></td>
-                <td class="col-fray"><span class="c-yes"><i><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></i>Built-in studio</span></td>
-                <td><span class="c-no" aria-label="No"></span></td>
-                <td><span class="c-no" aria-label="No"></span></td>
-                <td><span class="c-no" aria-label="No"></span></td>
-                <td><span class="c-no" aria-label="No"></span></td>
-              </tr>
-              <tr>
-                <td>RAM, CPU &amp; Network Limiters<small>Cap browser memory, CPU load &amp; bandwidth live</small></td>
+                <td>Custom Background Audio &amp; Resource Limiters<small>MP3/WAV/FLAC music, 6 soundscapes &amp; live RAM/CPU/net caps</small></td>
                 <td class="col-fray"><span class="c-yes"><i><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></i>Built-in</span></td>
                 <td><span class="c-no" aria-label="No"></span></td>
                 <td><span class="c-no" aria-label="No"></span></td>
@@ -1200,18 +1126,10 @@
                 <td><span class="c-no" aria-label="No"></span></td>
               </tr>
               <tr>
-                <td>Built-In Screenshot Annotator &amp; X-Ray<small>Arrows, blur, Color Eyedropper &amp; live font/CSS inspector</small></td>
+                <td>Annotator, Designer X-Ray &amp; .fraymod Packs<small>Native capture tools + 1-file shareable setup exports</small></td>
                 <td class="col-fray"><span class="c-yes"><i><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></i>Native tools</span></td>
                 <td><span class="c-no" aria-label="No"></span></td>
                 <td><span class="c-part">Capture only</span></td>
-                <td><span class="c-no" aria-label="No"></span></td>
-                <td><span class="c-no" aria-label="No"></span></td>
-              </tr>
-              <tr>
-                <td>Shareable .fraymod Setup Packs<small>Export &amp; import full browser themes, shaders &amp; audio in 1 file</small></td>
-                <td class="col-fray"><span class="c-yes"><i><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></i>1-file export</span></td>
-                <td><span class="c-no" aria-label="No"></span></td>
-                <td><span class="c-no" aria-label="No"></span></td>
                 <td><span class="c-no" aria-label="No"></span></td>
                 <td><span class="c-no" aria-label="No"></span></td>
               </tr>
@@ -1367,6 +1285,10 @@
           <span>Real local M2 telemetry</span>
         </div>
       </div>
+      <p class="bench-note">
+        Skeptical? Reproduce these exact 10-tab M2 measurements on your own Mac with our open-source benchmark script:
+        <a href="https://github.com/coolcoder2211/fray/blob/main/scripts/benchmark-m2.js" target="_blank" rel="noopener">scripts/benchmark-m2.js &rarr;</a>
+      </p>
     </div>
   </section>
 
@@ -1464,6 +1386,13 @@
           <h4>Run or build</h4>
           <p>Launch with <code>npm start</code>, or package a local DMG with <code>npm run dist:dmg</code>.</p>
         </div>
+      </div>
+
+      <div class="trust-note">
+        <span class="trust-ic" aria-hidden="true">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg>
+        </span>
+        <p><strong>Why trust the installer?</strong> Fray is an independent open-source release without a paid Apple Developer notarization certificate yet, which is why the Homebrew and Terminal options use <code>--no-quarantine</code> / <code>xattr -cr</code> — every DMG is built directly from public source in GitHub Actions with verifiable <a href="https://github.com/coolcoder2211/fray/releases" target="_blank" rel="noopener">SHA-256 checksums</a>, or you can audit and build from source yourself.</p>
       </div>
     </div>
   </section>
