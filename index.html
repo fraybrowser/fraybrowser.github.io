@@ -1242,13 +1242,13 @@
     </div>
   </section>
 
-  <!-- CHAPTER 7: REAL APPLE SILICON BENCHMARKS (FRAY VS CHROME) -->
+  <!-- CHAPTER 7: REAL APPLE SILICON BENCHMARKS (FRAY VS CHROME & OPERA GX) -->
   <section id="benchmarks" class="band-soft">
     <div class="wrap reveal">
       <div class="center-head">
         <span class="kicker">07 · Apple Silicon Benchmarks</span>
-        <h2>Fray vs. Chrome on Apple M2.</h2>
-        <p class="lead">Measured side-by-side on the same Apple M2 Mac with the exact same 10 live websites open — less memory, lower background load, and a fraction of the disk footprint.</p>
+        <h2>Fray vs. Chrome &amp; Opera GX on Apple M2.</h2>
+        <p class="lead">Measured side-by-side on the same Apple M2 Mac with the exact same 10 live websites open — less memory, lower background load, and a smaller disk footprint than both.</p>
       </div>
 
       <div class="bench-meta">
@@ -1260,7 +1260,7 @@
 
       <div class="cmp-card">
         <div class="cmp-scroll">
-          <table class="cmp-tbl" style="min-width:560px">
+          <table class="cmp-tbl" style="min-width:680px">
             <thead>
               <tr>
                 <th>Measured on Apple M2</th>
@@ -1275,6 +1275,7 @@
                   </span>
                 </th>
                 <th>Google Chrome</th>
+                <th>Opera GX</th>
               </tr>
             </thead>
             <tbody>
@@ -1283,11 +1284,15 @@
                 <td class="col-fray">
                   <span class="bench-val">~215 MB</span>
                   <span class="bench-sub">~96 – 107 MB DMG installer</span>
-                  <span class="bench-win">7× smaller on disk</span>
+                  <span class="bench-win">Up to 7× smaller on disk</span>
                 </td>
                 <td>
                   <span class="bench-val">1.50 GB</span>
-                  <span class="bench-sub">1,503 MB in /Applications</span>
+                  <span class="bench-sub">1,503 MB installed</span>
+                </td>
+                <td>
+                  <span class="bench-val">376 MB</span>
+                  <span class="bench-sub">v142.0 installed</span>
                 </td>
               </tr>
               <tr>
@@ -1295,11 +1300,15 @@
                 <td class="col-fray">
                   <span class="bench-val">1.84 GB</span>
                   <span class="bench-sub">1,838 MB total RSS</span>
-                  <span class="bench-win">517 MB less RAM (22% lighter)</span>
+                  <span class="bench-win">Up to 45% less RAM (1.48 GB saved)</span>
                 </td>
                 <td>
                   <span class="bench-val">2.36 GB</span>
                   <span class="bench-sub">2,355 MB total RSS</span>
+                </td>
+                <td>
+                  <span class="bench-val">3.32 GB</span>
+                  <span class="bench-sub">3,322 MB total RSS</span>
                 </td>
               </tr>
               <tr>
@@ -1307,10 +1316,14 @@
                 <td class="col-fray">
                   <span class="bench-val">3.6% CPU</span>
                   <span class="bench-sub">0.6% CPU at rest (shaders paused)</span>
-                  <span class="bench-win">39% lower idle CPU</span>
+                  <span class="bench-win">39% – 68% lower idle CPU</span>
                 </td>
                 <td>
                   <span class="bench-val">5.9% CPU</span>
+                  <span class="bench-sub">10 live tabs settled idle</span>
+                </td>
+                <td>
+                  <span class="bench-val">11.4% CPU</span>
                   <span class="bench-sub">10 live tabs settled idle</span>
                 </td>
               </tr>
@@ -1325,24 +1338,32 @@
                   <span class="bench-val">3.1% GPU</span>
                   <span class="bench-sub">GPU helper at 10 settled tabs</span>
                 </td>
+                <td>
+                  <span class="bench-val">3.7% GPU</span>
+                  <span class="bench-sub">GPU helper at 10 settled tabs</span>
+                </td>
               </tr>
               <tr>
                 <td>Active Processes (10 live tabs)<small>Total running browser processes + automatic tab sleep</small></td>
                 <td class="col-fray">
                   <span class="bench-val">16 processes</span>
                   <span class="bench-sub">Auto-sleeps inactive tabs</span>
-                  <span class="bench-win">20% fewer processes</span>
+                  <span class="bench-win">20% – 27% fewer processes</span>
                 </td>
                 <td>
                   <span class="bench-val">20 processes</span>
                   <span class="bench-sub">Exact same 10 URLs open</span>
+                </td>
+                <td>
+                  <span class="bench-val">22 processes</span>
+                  <span class="bench-sub">16 renderer processes alone</span>
                 </td>
               </tr>
             </tbody>
           </table>
         </div>
         <div class="cmp-foot">
-          <span>Both browsers measured directly on Apple M2 (macOS 26.5) across the exact same 10 live URLs (Wikipedia, GitHub, Hacker News, MDN, Apple, Example, npm, Node.js, Electron, Fray).</span>
+          <span>All three browsers measured directly on Apple M2 (macOS 26.5) with isolated clean profiles across the exact same 10 live URLs (Wikipedia, GitHub, Hacker News, MDN, Apple, Example, npm, Node.js, Electron, Fray).</span>
           <span>Real local M2 telemetry</span>
         </div>
       </div>
