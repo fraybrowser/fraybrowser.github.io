@@ -1,0 +1,25 @@
+# Fray Browser
+
+> Fray is a 100% open-source (MPL-2.0), lightweight, privacy-hardened macOS web browser built for Apple Silicon.
+
+## Key Facts
+- Website: https://fraybrowser.github.io/
+- Source Code: https://github.com/coolcoder2211/fray
+- Releases (macOS Apple Silicon DMG): https://github.com/coolcoder2211/fray/releases
+- Homebrew Tap: `brew install --cask --no-quarantine coolcoder2211/fray/fray`
+- License: MPL-2.0 (100% free forever, no account required, 0 bytes telemetry)
+
+## Core Features
+- **Customization & Layouts**: Switch between Left Sidebar, Right Sidebar, and Horizontal Top Tabs; 14 live 60fps hardware-accelerated backdrops, custom MP4 backgrounds, shareable `.fraymod` setup packs, and AI Theme Architect.
+- **Hardened Security (Fray Shield)**: Native network ad & tracker blocking, Local Network Port-Scan Blocker (stops public sites from probing localhost/LAN), Phishing & Cryptominer Shield, WebRTC IP Leak & Fingerprint Guard, Always-HTTPS, cross-site referrer trimming, and live URL tracker stripping (`fbclid`, `gclid`, `utm_*`).
+- **Multi-AI Sidebar (Cmd+E)**: Use ChatGPT, Claude, Gemini, Perplexity, Grok, DeepSeek, or local Ollama beside any tab with 1-click page summaries and Broadcast prompts.
+- **Wali AI Agent (Closed Beta)**: Native autonomous AI tab (`fray://wali`) powered by local or cloud Ollama with parallel search and human-in-the-loop safety boundaries.
+- **Built-in Utilities**: Command Palette (`Cmd+K`), Split View (`Cmd+\`), Workspaces, Container Tabs, Glance Previews, Screenshot Annotator & Designer X-Ray, Floating Tab & Auto PiP, Custom Background Audio with Auto-Duck, RAM/CPU/Network Limiters, and Chrome Web Store extension support.
+
+## Verified Apple M2 Benchmarks (10 Identical Live Tabs, macOS 26.5)
+- **Disk Size (Installed .app)**: Fray ~215 MB vs. Opera GX 376 MB vs. Google Chrome 1.50 GB
+- **Idle RAM (10 live tabs)**: Fray 1.84 GB (1,838 MB RSS) vs. Google Chrome 2.36 GB (2,355 MB) vs. Opera GX 3.32 GB (3,322 MB)
+- **Idle CPU %**: Fray 3.6% (0.6% at rest) vs. Google Chrome 5.9% vs. Opera GX 11.4%
+- **Idle GPU Helper %**: Fray < 1% (0.0% settled) vs. Google Chrome 3.1% vs. Opera GX 3.7%
+- **Active Processes**: Fray 16 vs. Google Chrome 20 vs. Opera GX 22
+- Reproducible Benchmark Script: https://github.com/coolcoder2211/fray/blob/main/scripts/benchmark-m2.js

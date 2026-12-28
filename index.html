@@ -3,8 +3,104 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Fray — Light, Fast, 100% Open-Source macOS Browser</title>
-  <meta name="description" content="Fray is a 100% open-source (MPL-2.0) macOS browser with Homescreen Studio customization, native ad & tracker blocking (Fray Shield), Multi-AI Sidebar (ChatGPT, Claude, Gemini, Perplexity, Grok, DeepSeek), Wali AI, custom audio, resource limiters, and Chrome extensions." />
+  <title>Fray Browser — Open-Source macOS Browser for Apple Silicon</title>
+  <meta name="description" content="Fray is a free, 100% open-source (MPL-2.0) macOS browser for Apple Silicon — lighter than Chrome and Opera GX with native ad & port-scan blocking, 60fps customizable layouts, Multi-AI sidebar, and Chrome extension support." />
+  <meta name="keywords" content="Fray Browser, open source Mac browser, Apple Silicon browser, lightweight Chrome alternative macOS, Arc browser alternative, Opera GX alternative Mac, privacy browser macOS, browser with built-in ad blocker, Multi-AI browser, MPL-2.0 browser" />
+  <meta name="author" content="Fray Browser" />
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" />
+  <meta name="theme-color" content="#ffffff" />
+  <link rel="canonical" href="https://fraybrowser.github.io/" />
+
+  <!-- Open Graph / Social Search Previews -->
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="Fray Browser" />
+  <meta property="og:url" content="https://fraybrowser.github.io/" />
+  <meta property="og:title" content="Fray Browser — The Mac browser you actually own." />
+  <meta property="og:description" content="100% open-source (MPL-2.0) macOS browser for Apple Silicon. Lighter than Chrome & Opera GX, with Fray Shield security, 14 live 60fps backdrops, and every AI right beside your tabs." />
+  <meta property="og:image" content="https://fraybrowser.github.io/light-arctic.jpg" />
+  <meta property="og:image:width" content="2400" />
+  <meta property="og:image:height" content="1520" />
+  <meta property="og:image:alt" content="Fray Browser running in Arctic Silk Light Mode on macOS" />
+
+  <!-- Twitter / X Card -->
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Fray Browser — The Mac browser you actually own." />
+  <meta name="twitter:description" content="Free, open-source macOS browser for Apple Silicon. 45% less RAM than Opera GX, 22% less than Chrome, with native ad & port-scan blocking and Multi-AI Sidebar." />
+  <meta name="twitter:image" content="https://fraybrowser.github.io/light-arctic.jpg" />
+
+  <!-- Structured Data for Google Rich Results (SoftwareApplication + FAQPage) -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "SoftwareApplication",
+        "name": "Fray Browser",
+        "alternateName": ["Fray", "Fray macOS Browser"],
+        "url": "https://fraybrowser.github.io/",
+        "downloadUrl": "https://github.com/coolcoder2211/fray/releases/download/v1.0.0/Fray-1.0.0-arm64.dmg",
+        "applicationCategory": "BrowserApplication",
+        "operatingSystem": "macOS 12+ (Apple Silicon)",
+        "softwareVersion": "1.0.0",
+        "fileSize": "107MB",
+        "license": "https://opensource.org/licenses/MPL-2.0",
+        "isAccessibleForFree": true,
+        "offers": {
+          "@type": "Offer",
+          "price": "0",
+          "priceCurrency": "USD"
+        },
+        "screenshot": [
+          "https://fraybrowser.github.io/light-arctic.jpg",
+          "https://fraybrowser.github.io/light-ai-sidebar.jpg",
+          "https://fraybrowser.github.io/light-shield.jpg"
+        ],
+        "description": "Fray is a 100% open-source (MPL-2.0) macOS web browser for Apple Silicon with native ad & local network port-scan blocking, 14 live 60fps backdrops, Left/Right/Top tab layouts, Multi-AI Sidebar, and Chrome Web Store extension support.",
+        "featureList": [
+          "100% Open Source (MPL-2.0) with zero telemetry",
+          "Fray Shield native ad blocker, Local Network Port-Scan Blocker, and WebRTC IP leak protection",
+          "Left, Right, and Horizontal Top Tab layouts with 14 live 60fps backdrops",
+          "Multi-AI Sidebar supporting ChatGPT, Claude, Gemini, Perplexity, Grok, DeepSeek, and local Ollama",
+          "Chrome Web Store extensions, Split View, Command Palette, and RAM/CPU/Network limiters"
+        ],
+        "sameAs": [
+          "https://github.com/coolcoder2211/fray",
+          "https://github.com/coolcoder2211/homebrew-fray"
+        ]
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "Why does macOS show a warning or use --no-quarantine when installing Fray?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Fray is an independent open-source release without a paid $99/yr Apple Developer notarization certificate yet. Every DMG is built transparently from public source via GitHub Actions with verifiable SHA-256 checksums, or you can inspect the code and build from source yourself."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Can I import my bookmarks, logins, and Chrome extensions into Fray?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes. You can import your Chrome or Safari bookmarks in one click during first-run setup, install Chrome Web Store extensions directly, and save logins locally in your encrypted macOS Keychain."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Does Fray track my browsing or require an account?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Never. Fray sends 0 bytes of telemetry, requires no account or subscription, and lets you run AI completely locally via Ollama alongside six optional web AIs."
+            }
+          }
+        ]
+      }
+    ]
+  }
+  </script>
+  <noscript><style>.reveal,.stagger-item,.rise,.word-inner,.reveal .kicker,.reveal h2,.reveal .lead{opacity:1!important;transform:none!important;filter:none!important}</style></noscript>
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%230f1117'/%3E%3Cpath d='M22 46V24.5C22 19.5 25.5 17 30.5 17H43' fill='none' stroke='%23ffffff' stroke-width='5.2' stroke-linecap='round'/%3E%3Cpath d='M22 33.5c4.5-3.2 9-3.2 13.5 0s8.2 3.2 11.5 0' fill='none' stroke='%2364d2ff' stroke-width='4.4' stroke-linecap='round'/%3E%3C/svg%3E" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
