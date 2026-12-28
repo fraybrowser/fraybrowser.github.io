@@ -139,6 +139,23 @@
       background: var(--blue-soft); transition: background .15s;
     }
     .meta-strip .link-pill:hover { background: rgba(37, 99, 235, .14); }
+    .hero-bench-wrap { margin: 0 auto 14px; display: flex; justify-content: center; }
+    .hero-bench-pill {
+      display: inline-flex; align-items: center; gap: 8px; flex-wrap: wrap; justify-content: center;
+      padding: 6px 14px; border-radius: 999px;
+      font-size: 12.6px; font-weight: 500; color: var(--ink-soft);
+      background: rgba(255, 255, 255, .92); border: 1px solid rgba(5, 150, 105, .24);
+      box-shadow: 0 6px 18px -12px rgba(5, 150, 105, .28);
+      transition: transform .16s var(--ease), border-color .16s, background .16s;
+    }
+    .hero-bench-pill:hover {
+      transform: translateY(-1px); border-color: rgba(5, 150, 105, .42); background: #ffffff;
+    }
+    .hero-bench-pill strong { color: #047857; font-weight: 650; }
+    .hero-bench-pill .hb-dot {
+      width: 7px; height: 7px; border-radius: 50%; background: var(--emerald); flex: none;
+    }
+    .hero-bench-pill .hb-arrow { color: var(--blue); font-weight: 620; }
 
     /* Elevated macOS Showcase Frame */
     .bezel {
@@ -504,6 +521,41 @@
     .trust-note a { color: var(--blue); font-weight: 560; border-bottom: 1px solid rgba(37, 99, 235, .25); }
     .trust-note a:hover { color: var(--blue-deep); border-bottom-color: var(--blue-deep); }
 
+    /* ── Compact 3-Question FAQ ── */
+    .faq-wrap { margin-top: 52px; }
+    .faq-head {
+      display: flex; align-items: baseline; justify-content: space-between; gap: 12px; flex-wrap: wrap;
+      margin-bottom: 16px;
+    }
+    .faq-head h3 { margin: 0; font-size: clamp(22px, 3vw, 28px); font-weight: 700; letter-spacing: -.028em; color: var(--ink); }
+    .faq-head span { font-size: 13px; color: var(--ink-faint); }
+    .faq-list { display: flex; flex-direction: column; gap: 10px; }
+    .faq-item {
+      border-radius: 16px; background: #ffffff; border: 1px solid var(--line);
+      box-shadow: 0 8px 24px -22px rgba(15, 23, 42, .16);
+      overflow: hidden; transition: border-color .18s var(--ease);
+    }
+    .faq-item[open] { border-color: rgba(37, 99, 235, .26); }
+    .faq-item summary {
+      list-style: none; cursor: pointer; padding: 17px 20px;
+      display: flex; align-items: center; justify-content: space-between; gap: 16px;
+      font-size: 15px; font-weight: 620; color: var(--ink); letter-spacing: -.012em;
+    }
+    .faq-item summary::-webkit-details-marker { display: none; }
+    .faq-item summary .faq-plus {
+      width: 22px; height: 22px; border-radius: 999px; flex: none;
+      display: grid; place-items: center;
+      background: #f1f5f9; color: var(--ink-soft); font-size: 15px; font-weight: 500;
+      transition: transform .2s var(--ease), background .2s, color .2s;
+    }
+    .faq-item[open] summary .faq-plus {
+      transform: rotate(45deg); background: var(--blue-soft); color: var(--blue);
+    }
+    .faq-item p {
+      margin: 0; padding: 0 20px 18px; font-size: 14px; line-height: 1.62; color: var(--ink-soft);
+    }
+    .faq-item p a { color: var(--blue); font-weight: 560; border-bottom: 1px solid rgba(37, 99, 235, .24); }
+
     /* ── Open Source & Install ── */
     .oss-grid {
       margin-top: 38px; display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px;
@@ -658,16 +710,24 @@
         </a>
         <a class="btn-soft" href="#install">Install via Homebrew or Terminal</a>
       </div>
+      <div class="hero-bench-wrap rise d3">
+        <a class="hero-bench-pill" href="#benchmarks">
+          <span class="hb-dot"></span>
+          <strong>Apple M2 verified</strong> · 1.84 GB on 10 live tabs — 45% less RAM than Opera GX, 22% less than Chrome
+          <span class="hb-arrow">→</span>
+        </a>
+      </div>
       <div class="meta-strip rise d3">
         <span>macOS 12+ · Apple Silicon</span>
         <span>107 MB · Signed DMG</span>
         <a class="link-pill" href="https://github.com/coolcoder2211/fray" target="_blank" rel="noopener">View Source on GitHub →</a>
+        <a class="link-pill" href="https://github.com/coolcoder2211/fray/issues/new?labels=enhancement&amp;title=%5BFeature%20Request%5D%20" target="_blank" rel="noopener">Request a Feature →</a>
       </div>
 
-      <!-- FULL LIGHT-MODE ARCTIC HERO VIDEO -->
+      <!-- 10-SECOND LOOPING LIGHT-MODE DEMO GIF -->
       <div class="bezel rise d4">
-        <div class="mac-stage" id="hero-stage" title="Click to inspect fullscreen">
-          <video src="./light-arctic.mp4?v=2" poster="./light-arctic.jpg?v=2" autoplay loop muted playsinline preload="auto"></video>
+        <div class="mac-stage" id="hero-stage" style="aspect-ratio:960/652" title="Click to inspect fullscreen">
+          <img src="./fray-demo.gif?v=1" alt="Fray 10-second looping tour: Arctic Silk, Nordic Aurora, Multi-AI Sidebar, Command Palette, and Fray Shield" />
         </div>
       </div>
 
@@ -1320,6 +1380,31 @@
         </div>
       </div>
 
+      <!-- 3-QUESTION FAQ ABOVE INSTALL -->
+      <div id="faq" class="faq-wrap">
+        <div class="faq-head">
+          <div>
+            <span class="kicker" style="margin-bottom:6px">QUICK ANSWERS</span>
+            <h3>Before you install.</h3>
+          </div>
+          <span>3 quick answers for Mac users</span>
+        </div>
+        <div class="faq-list">
+          <details class="faq-item" open>
+            <summary>Why does macOS show a warning or use --no-quarantine? <span class="faq-plus" aria-hidden="true">+</span></summary>
+            <p>Fray is an independent open-source release without a paid $99/yr Apple Developer notarization certificate yet. Every DMG is built transparently from public source via GitHub Actions with verifiable <a href="https://github.com/coolcoder2211/fray/releases" target="_blank" rel="noopener">SHA-256 checksums</a>, or you can inspect the code and build from source yourself.</p>
+          </details>
+          <details class="faq-item">
+            <summary>Can I import my bookmarks, logins, and Chrome extensions? <span class="faq-plus" aria-hidden="true">+</span></summary>
+            <p>Yes. You can import your Chrome or Safari bookmarks in one click during first-run setup, install Chrome Web Store extensions directly, and save logins locally in your encrypted macOS Keychain.</p>
+          </details>
+          <details class="faq-item">
+            <summary>Does Fray track my browsing or require an account? <span class="faq-plus" aria-hidden="true">+</span></summary>
+            <p>Never. Fray sends 0 bytes of telemetry, requires no account or subscription, and lets you run AI completely locally via Ollama alongside six optional web AIs.</p>
+          </details>
+        </div>
+      </div>
+
       <div id="install" class="install-bar">
         <div>
           <span class="kicker" style="margin-bottom:6px">09 · Install</span>
@@ -1406,6 +1491,10 @@
         <div class="cta-row" style="margin-bottom:0">
           <a class="btn-ink" href="https://github.com/coolcoder2211/fray/releases/download/v1.0.0/Fray-1.0.0-arm64.dmg">Download for macOS</a>
           <a class="btn-soft" href="https://github.com/coolcoder2211/fray" target="_blank" rel="noopener">View on GitHub</a>
+          <a class="btn-soft" href="https://github.com/coolcoder2211/fray/issues/new?labels=enhancement&amp;title=%5BFeature%20Request%5D%20" target="_blank" rel="noopener">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+            Request a Feature
+          </a>
         </div>
       </div>
     </div>
@@ -1418,6 +1507,7 @@
         <a href="https://github.com/coolcoder2211/fray" target="_blank" rel="noopener">Source Code</a>
         <a href="https://github.com/coolcoder2211/homebrew-fray" target="_blank" rel="noopener">Homebrew Tap</a>
         <a href="https://github.com/coolcoder2211/fray/releases" target="_blank" rel="noopener">Releases</a>
+        <a href="https://github.com/coolcoder2211/fray/issues/new?labels=enhancement&amp;title=%5BFeature%20Request%5D%20" target="_blank" rel="noopener">Request a Feature</a>
       </div>
     </div>
   </footer>
@@ -1458,7 +1548,7 @@
       lb.classList.add('open');
     };
     const closeLb = () => { lb.classList.remove('open'); lbVid.pause(); };
-    document.getElementById('hero-stage').onclick = () => openLb('./light-arctic.mp4?v=2', true);
+    document.getElementById('hero-stage').onclick = () => openLb('./fray-demo.gif?v=1', false);
     document.querySelectorAll('.lb-media').forEach((el) => { el.onclick = () => openLb(el.getAttribute('src'), el.tagName === 'VIDEO'); });
     lb.onclick = closeLb;
     window.addEventListener('keydown', (e) => { if (e.key === 'Escape') closeLb(); });
