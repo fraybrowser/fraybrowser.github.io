@@ -554,6 +554,41 @@
     .trust-note a { color: var(--blue); font-weight: 560; border-bottom: 1px solid rgba(37, 99, 235, .25); }
     .trust-note a:hover { color: var(--blue-deep); border-bottom-color: var(--blue-deep); }
 
+    /* ── Section 04: Wali Example, Safety Boundary & Theme Architect Zoom ── */
+    .wali-example {
+      margin-top: 16px; padding: 14px 16px; border-radius: 13px;
+      background: #f8fafc; border: 1px solid var(--line);
+    }
+    .wali-ex-lbl {
+      display: inline-block; font-family: var(--mono); font-size: 10.5px; font-weight: 620;
+      letter-spacing: .09em; text-transform: uppercase; color: var(--blue); margin-bottom: 6px;
+    }
+    .wali-ex-prompt {
+      margin: 0 0 8px; font-size: 14.2px; font-weight: 600; color: var(--ink); line-height: 1.48;
+    }
+    .wali-ex-res {
+      margin: 0; font-size: 13.2px; line-height: 1.56; color: var(--ink-soft);
+    }
+    .wali-safety {
+      margin-top: 14px; padding: 11px 14px; border-radius: 12px;
+      background: rgba(5, 150, 105, .07); border: 1px solid rgba(5, 150, 105, .18);
+      display: flex; align-items: flex-start; gap: 10px;
+      font-size: 12.8px; line-height: 1.55; color: #065f46;
+    }
+    .wali-safety svg { flex: none; margin-top: 2px; color: var(--emerald); }
+    .wali-safety strong { font-weight: 650; color: #064e3b; }
+    .arch-zoom {
+      margin-top: 16px; border-radius: 14px; overflow: hidden;
+      border: 1px solid var(--line-strong);
+      background: #ffffff;
+      box-shadow: 0 14px 32px -20px rgba(15, 23, 42, .22);
+    }
+    .arch-zoom img {
+      width: 100%; height: auto; display: block; cursor: zoom-in;
+      transition: transform .35s var(--ease);
+    }
+    .arch-zoom:hover img { transform: scale(1.02); }
+
     /* ── Compact 3-Question FAQ ── */
     .faq-wrap { margin-top: 52px; }
     .faq-head {
@@ -1056,14 +1091,33 @@
         <img class="light-shot lb-media" style="border-radius:17px;box-shadow:none" src="./light-wali.jpg?v=3" alt="Wali AI Agent Light Mode Closed Beta" />
       </div>
 
-      <div class="two-cols">
-        <div class="col-card">
-          <h4>Wali (<code>fray://wali</code>)</h4>
-          <p>Runs as a native browser tab with parallel search, saved chat history, macOS voice dictation, and a quiet background browser that appears only when sign-in is needed.</p>
+      <div class="two-cols" style="align-items:stretch">
+        <div class="col-card" style="display:flex;flex-direction:column;justify-content:space-between">
+          <div>
+            <h4>Wali (<code>fray://wali</code>)</h4>
+            <p>Runs as a native browser tab with parallel search, saved chat history, macOS voice dictation, and a quiet background browser.</p>
+
+            <div class="wali-example">
+              <span class="wali-ex-lbl">Example prompt</span>
+              <p class="wali-ex-prompt">“Find the cheapest non-stop flight to Tokyo next month and pause at checkout.”</p>
+              <p class="wali-ex-res">Wali searches airlines in parallel, compares total fares, opens the lowest match in its background tab, and stops right before checkout so you can review everything.</p>
+            </div>
+          </div>
+
+          <div class="wali-safety">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg>
+            <span><strong>Clear safety boundary:</strong> Wali always pauses for sign-in and your explicit confirmation before any checkout, payment, or form submission — it never buys or submits anything on its own.</span>
+          </div>
         </div>
-        <div class="col-card">
-          <h4>AI Theme Architect</h4>
-          <p>Describe a mood — <em>“Apple Liquid Glass”</em>, <em>“Warm Japanese Paper”</em>, or <em>“Horizontal tabs with emerald aurora”</em> — and Fray updates over 65 layout, color, and backdrop settings at once.</p>
+
+        <div class="col-card" style="display:flex;flex-direction:column;justify-content:space-between">
+          <div>
+            <h4>AI Theme Architect</h4>
+            <p>Describe a mood — <em>“Apple Liquid Glass”</em>, <em>“Warm Japanese Paper”</em>, or <em>“Horizontal tabs with emerald aurora”</em> — and Fray updates over 65 layout, color, and backdrop settings at once.</p>
+          </div>
+          <div class="arch-zoom">
+            <img class="lb-media" src="./light-theme-architect.jpg?v=1" alt="Zoomed-in view of Fray Homescreen Studio AI Theme Architect" />
+          </div>
         </div>
       </div>
     </div>
