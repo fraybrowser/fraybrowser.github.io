@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Fray Browser Changelog — macOS Releases & Updates</title>
+  <meta name="description" content="Release history and changelog for Fray Browser on macOS Apple Silicon: Fray Shield hardened security defenses, Chrome-style Downloads widget, Apple M2 optimizations, Multi-AI Sidebar, and native onboarding." />
+  <meta name="robots" content="index, follow" />
+  <link rel="canonical" href="https://fraybrowser.github.io/changelog" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="Fray Browser" />
+  <meta property="og:url" content="https://fraybrowser.github.io/changelog" />
+  <meta property="og:title" content="Fray Browser Changelog — macOS Releases & Updates" />
+  <meta property="og:description" content="Track every security upgrade, performance improvement, and new feature shipping in open-source Fray Browser for macOS." />
+  <meta property="og:image" content="https://fraybrowser.github.io/light-arctic.jpg" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%230f1117'/%3E%3Cpath d='M22 46V24.5C22 19.5 25.5 17 30.5 17H43' fill='none' stroke='%23ffffff' stroke-width='5.2' stroke-linecap='round'/%3E%3Cpath d='M22 33.5c4.5-3.2 9-3.2 13.5 0s8.2 3.2 11.5 0' fill='none' stroke='%2364d2ff' stroke-width='4.4' stroke-linecap='round'/%3E%3C/svg%3E" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg:#fff; --bg-soft:#f6f8fb; --ink:#0c1220; --ink-soft:#475569; --ink-faint:#64748b;
+      --line:rgba(15,23,42,.085); --blue:#2563eb; --emerald:#059669;
+      --sans:'Inter',-apple-system,BlinkMacSystemFont,'SF Pro Display',sans-serif;
+      --serif:'Instrument Serif',Georgia,serif; --mono:'JetBrains Mono',ui-monospace,monospace;
+    }
+    *,*::before,*::after{box-sizing:border-box}
+    body{margin:0;font-family:var(--sans);color:var(--ink);background:var(--bg);-webkit-font-smoothing:antialiased}
+    a{color:inherit;text-decoration:none}
+    .wrap{max-width:820px;margin:0 auto;padding:0 24px}
+    nav{position:sticky;top:0;z-index:40;background:rgba(255,255,255,.86);backdrop-filter:blur(18px);border-bottom:1px solid var(--line)}
+    .nav-in{max-width:980px;margin:0 auto;padding:0 24px;height:62px;display:flex;align-items:center;justify-content:space-between;gap:14px}
+    .brand{display:inline-flex;align-items:center;gap:9px;font-weight:700;font-size:15.5px;letter-spacing:-.02em}
+    .brand svg{width:26px;height:26px;border-radius:7px}
+    .nav-r{display:flex;align-items:center;gap:14px;font-size:13.2px;font-weight:500;color:var(--ink-soft)}
+    .nav-r a:hover{color:var(--ink)}
+    .btn-sm{padding:8px 15px;border-radius:999px;background:linear-gradient(180deg,#2563eb,#1d4ed8);color:#fff!important;font-weight:600;font-size:13px}
+    .hero{padding:64px 0 36px}
+    .kicker{display:inline-block;font-family:var(--mono);font-size:11.5px;font-weight:600;letter-spacing:.11em;text-transform:uppercase;color:var(--blue);margin-bottom:10px}
+    h1{margin:0 0 12px;font-size:clamp(34px,5vw,50px);letter-spacing:-.036em}
+    .lead{margin:0;font-size:16.5px;line-height:1.6;color:var(--ink-soft)}
+    .entry{padding:32px 0;border-top:1px solid var(--line)}
+    .ver-row{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:12px}
+    .ver-pill{font-family:var(--mono);font-size:12px;font-weight:650;padding:4px 10px;border-radius:999px;background:rgba(37,99,235,.09);color:var(--blue)}
+    .ver-date{font-size:13px;color:var(--ink-faint)}
+    .entry h2{margin:0 0 12px;font-size:22px;letter-spacing:-.02em}
+    .entry ul{margin:0;padding-left:20px;display:flex;flex-direction:column;gap:8px;color:var(--ink-soft);font-size:14.5px;line-height:1.6}
+    .entry strong{color:var(--ink)}
+    footer{padding:28px 0 42px;border-top:1px solid var(--line);font-size:13px;color:var(--ink-faint)}
+    .foot{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:14px}
+    .foot-links{display:flex;gap:18px;flex-wrap:wrap}
+    .foot-links a:hover{color:var(--ink)}
+  </style>
+</head>
+<body>
+  <nav>
+    <div class="nav-in">
+      <a class="brand" href="/">
+        <svg viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="16" fill="#0f1117"/><path d="M22 46V24.5C22 19.5 25.5 17 30.5 17H43" fill="none" stroke="#fff" stroke-width="5.2" stroke-linecap="round"/><path d="M22 33.5c4.5-3.2 9-3.2 13.5 0s8.2 3.2 11.5 0" fill="none" stroke="#64d2ff" stroke-width="4.4" stroke-linecap="round"/></svg>
+        <span>Fray Browser</span>
+      </a>
+      <div class="nav-r">
+        <a href="/">Overview</a>
+        <a href="/arc-alternative">Arc Alternative</a>
+        <a href="/ai-browser-mac">AI Browser</a>
+        <a href="/lightweight-mac-browser">M2 Benchmarks</a>
+        <a class="btn-sm" href="https://github.com/coolcoder2211/fray/releases/download/v1.0.0/Fray-1.0.0-arm64.dmg">Download DMG</a>
+      </div>
+    </div>
+  </nav>
+
+  <main class="wrap">
+    <header class="hero">
+      <span class="kicker">Release Notes</span>
+      <h1>Changelog</h1>
+      <p class="lead">Every security improvement, performance tuning pass, and feature shipping in open-source Fray Browser for macOS.</p>
+    </header>
+
+    <article class="entry">
+      <div class="ver-row"><span class="ver-pill">v1.0.1-dev</span><span class="ver-date">December 2026 · In Source</span></div>
+      <h2>Chrome-style Downloads Widget, Hardened Security &amp; Smarter Audio</h2>
+      <ul>
+        <li><strong>Chrome-Style Downloads Widget:</strong> Added an always-accessible toolbar Downloads icon with a live circular SVG progress ring, auto-opening popover bubble, file-type badges, Pause/Resume/Cancel/Retry, Show in Finder, and persistent download history.</li>
+        <li><strong>Six Hardened Security Defenses:</strong> Added Local Network Port-Scan Blocker (blocks public sites from probing localhost/LAN), Phishing &amp; Cryptominer Shield, WebRTC IP Leak &amp; Fingerprint Guard, Always-HTTPS upgrades by default, cross-site referrer trimming, and live URL tracker stripping.</li>
+        <li><strong>Accurate Audio Detection:</strong> Verified real audible media output before showing tab audio badges so muted looping hero videos no longer trigger false music indicators.</li>
+        <li><strong>Locale Trimming &amp; Benchmark Script:</strong> Trimmed 43.7 MB of unused Chromium locales (~215 MB installed) and published the reproducible Apple M2 10-tab benchmark script (<code>scripts/benchmark-m2.js</code>).</li>
+        <li><strong>Wall-Clock Focus Timer &amp; Native Onboarding:</strong> Upgraded Focus Timer with cross-tab persistence and audio chime, plus a calm 4-step native macOS first-run sheet and automatic Google Light/Dark sync.</li>
+      </ul>
+    </article>
+
+    <article class="entry">
+      <div class="ver-row"><span class="ver-pill">v1.0.0</span><span class="ver-date">December 2026 · Initial Public Release</span></div>
+      <h2>Fray Browser 1.0 for Apple Silicon</h2>
+      <ul>
+        <li><strong>Open Source Release (MPL-2.0):</strong> Signed Apple Silicon DMG built transparently via GitHub Actions plus official Homebrew Tap (<code>coolcoder2211/homebrew-fray</code>).</li>
+        <li><strong>Homescreen Studio &amp; Layouts:</strong> Left, Right, and Horizontal Top Tab layouts, 14 live 60fps animated backdrops, custom MP4 backgrounds, AI Theme Architect, and 1-file <code>.fraymod</code> exports.</li>
+        <li><strong>Multi-AI Sidebar &amp; Wali Closed Beta:</strong> Six web AIs + local Ollama in <code>⌘E</code> with Broadcast prompts, plus the experimental <code>fray://wali</code> autonomous AI tab.</li>
+        <li><strong>Built-in Power Tools:</strong> Fray Shield ad blocker, Command Palette (<code>⌘K</code>), Split View (<code>⌘\</code>), Glance Previews, Container Tabs, Screenshot Annotator, Designer X-Ray, Ambient Audio with Auto-Duck, and RAM/CPU/Network limiters.</li>
+      </ul>
+    </article>
+  </main>
+
+  <footer>
+    <div class="wrap foot">
+      <span>Fray Browser · 100% Open Source (MPL-2.0)</span>
+      <div class="foot-links">
+        <a href="/">Home</a>
+        <a href="/arc-alternative">Arc Alternative</a>
+        <a href="/ai-browser-mac">AI Browser for Mac</a>
+        <a href="/lightweight-mac-browser">Apple Silicon Benchmarks</a>
+        <a href="https://github.com/coolcoder2211/fray" target="_blank" rel="noopener">GitHub</a>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

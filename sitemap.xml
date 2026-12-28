@@ -19,4 +19,28 @@
       <image:title>Fray Shield — Native Ad Blocker, Local Network Port-Scan Defense, and WebRTC Guard</image:title>
     </image:image>
   </url>
+  <url>
+    <loc>https://fraybrowser.github.io/arc-alternative</loc>
+    <lastmod>2026-12-28</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://fraybrowser.github.io/ai-browser-mac</loc>
+    <lastmod>2026-12-28</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://fraybrowser.github.io/lightweight-mac-browser</loc>
+    <lastmod>2026-12-28</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://fraybrowser.github.io/changelog</loc>
+    <lastmod>2026-12-28</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
 </urlset>

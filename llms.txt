@@ -23,3 +23,9 @@
 - **Idle GPU Helper %**: Fray < 1% (0.0% settled) vs. Google Chrome 3.1% vs. Opera GX 3.7%
 - **Active Processes**: Fray 16 vs. Google Chrome 20 vs. Opera GX 22
 - Reproducible Benchmark Script: https://github.com/coolcoder2211/fray/blob/main/scripts/benchmark-m2.js
+
+## Guides & Comparison Pages
+- Open-Source Arc Alternative for Mac: https://fraybrowser.github.io/arc-alternative
+- Best AI Browser for macOS with Ollama: https://fraybrowser.github.io/ai-browser-mac
+- Lightweight Apple Silicon Mac Browser Benchmarks: https://fraybrowser.github.io/lightweight-mac-browser
+- Changelog & Releases: https://fraybrowser.github.io/changelog

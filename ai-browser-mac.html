@@ -1,0 +1,160 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Best AI Browser for macOS with Local Ollama — Fray Browser</title>
+  <meta name="description" content="Fray is an open-source AI browser for macOS with a Multi-AI Sidebar (ChatGPT, Claude, Gemini, Perplexity, Grok, DeepSeek, and local Ollama), 1-click page summaries, Broadcast prompts, and Wali AI." />
+  <meta name="robots" content="index, follow, max-image-preview:large" />
+  <link rel="canonical" href="https://fraybrowser.github.io/ai-browser-mac" />
+  <meta property="og:type" content="article" />
+  <meta property="og:site_name" content="Fray Browser" />
+  <meta property="og:url" content="https://fraybrowser.github.io/ai-browser-mac" />
+  <meta property="og:title" content="Best AI Browser for macOS with Local Ollama — Fray Browser" />
+  <meta property="og:description" content="Press ⌘E to open ChatGPT, Claude, Gemini, Perplexity, Grok, DeepSeek, or private local Ollama beside any webpage — free and open source on Apple Silicon." />
+  <meta property="og:image" content="https://fraybrowser.github.io/light-ai-sidebar.jpg" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Best AI Browser for macOS with Local Ollama — Fray Browser" />
+  <meta name="twitter:description" content="Six web AIs + local Ollama right beside your tabs, Broadcast prompt comparison, and AI Theme Architect — 100% open source on macOS." />
+  <meta name="twitter:image" content="https://fraybrowser.github.io/light-ai-sidebar.jpg" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%230f1117'/%3E%3Cpath d='M22 46V24.5C22 19.5 25.5 17 30.5 17H43' fill='none' stroke='%23ffffff' stroke-width='5.2' stroke-linecap='round'/%3E%3Cpath d='M22 33.5c4.5-3.2 9-3.2 13.5 0s8.2 3.2 11.5 0' fill='none' stroke='%2364d2ff' stroke-width='4.4' stroke-linecap='round'/%3E%3C/svg%3E" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          { "@type": "ListItem", "position": 1, "name": "Fray Browser", "item": "https://fraybrowser.github.io/" },
+          { "@type": "ListItem", "position": 2, "name": "AI Browser for macOS with Ollama", "item": "https://fraybrowser.github.io/ai-browser-mac" }
+        ]
+      },
+      {
+        "@type": "SoftwareApplication",
+        "name": "Fray Browser",
+        "applicationCategory": "BrowserApplication",
+        "operatingSystem": "macOS 12+ (Apple Silicon)",
+        "license": "https://opensource.org/licenses/MPL-2.0",
+        "isAccessibleForFree": true,
+        "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+        "url": "https://fraybrowser.github.io/"
+      }
+    ]
+  }
+  </script>
+  <style>
+    :root {
+      --bg:#fff; --bg-soft:#f6f8fb; --ink:#0c1220; --ink-soft:#475569; --ink-faint:#64748b;
+      --line:rgba(15,23,42,.085); --line-strong:rgba(15,23,42,.15);
+      --blue:#2563eb; --blue-deep:#1d4ed8; --emerald:#059669;
+      --sans:'Inter',-apple-system,BlinkMacSystemFont,'SF Pro Display',sans-serif;
+      --serif:'Instrument Serif',Georgia,serif; --mono:'JetBrains Mono',ui-monospace,monospace;
+    }
+    *,*::before,*::after{box-sizing:border-box}
+    body{margin:0;font-family:var(--sans);color:var(--ink);background:var(--bg);-webkit-font-smoothing:antialiased}
+    a{color:inherit;text-decoration:none}
+    code{font-family:var(--mono);font-size:.9em;padding:2px 6px;border-radius:6px;background:#f1f5f9}
+    .wrap{max-width:980px;margin:0 auto;padding:0 24px}
+    nav{position:sticky;top:0;z-index:40;background:rgba(255,255,255,.86);backdrop-filter:blur(18px);border-bottom:1px solid var(--line)}
+    .nav-in{max-width:980px;margin:0 auto;padding:0 24px;height:62px;display:flex;align-items:center;justify-content:space-between;gap:14px}
+    .brand{display:inline-flex;align-items:center;gap:9px;font-weight:700;font-size:15.5px;letter-spacing:-.02em}
+    .brand svg{width:26px;height:26px;border-radius:7px}
+    .nav-r{display:flex;align-items:center;gap:14px;font-size:13.2px;font-weight:500;color:var(--ink-soft)}
+    .nav-r a:hover{color:var(--ink)}
+    .btn-sm{padding:8px 15px;border-radius:999px;background:linear-gradient(180deg,#2563eb,#1d4ed8);color:#fff!important;font-weight:600;font-size:13px}
+    .hero{padding:68px 0 44px;text-align:center}
+    .kicker{display:inline-block;font-family:var(--mono);font-size:11.5px;font-weight:600;letter-spacing:.11em;text-transform:uppercase;color:var(--blue);margin-bottom:12px}
+    h1{margin:0 auto 16px;max-width:800px;font-size:clamp(36px,5.6vw,60px);line-height:1.05;letter-spacing:-.038em;font-weight:700}
+    h1 .serif{font-family:var(--serif);font-style:italic;font-weight:400;color:var(--blue)}
+    .lead{margin:0 auto 28px;max-width:670px;font-size:17.5px;line-height:1.6;color:var(--ink-soft)}
+    .ctas{display:flex;justify-content:center;gap:12px;flex-wrap:wrap;margin-bottom:36px}
+    .btn-ink{display:inline-flex;align-items:center;gap:8px;height:48px;padding:0 24px;border-radius:999px;background:#0f172a;color:#fff;font-weight:600;font-size:14.5px}
+    .btn-soft{display:inline-flex;align-items:center;gap:8px;height:48px;padding:0 20px;border-radius:999px;background:#fff;border:1px solid var(--line-strong);color:var(--ink);font-weight:560;font-size:14.5px}
+    .shot{border-radius:20px;overflow:hidden;border:1px solid var(--line);box-shadow:0 28px 70px -34px rgba(15,23,42,.22)}
+    .shot img{display:block;width:100%;height:auto}
+    section{padding:56px 0;border-top:1px solid var(--line)}
+    h2{margin:0 0 12px;font-size:clamp(26px,3.6vw,36px);letter-spacing:-.03em}
+    .sub{margin:0 0 28px;font-size:15.5px;line-height:1.6;color:var(--ink-soft);max-width:680px}
+    .grid{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}
+    .card{padding:22px 24px;border-radius:16px;background:var(--bg-soft);border:1px solid var(--line)}
+    .card h3{margin:0 0 8px;font-size:16px;font-weight:660}
+    .card p{margin:0;font-size:14px;line-height:1.6;color:var(--ink-soft)}
+    footer{padding:28px 0 42px;border-top:1px solid var(--line);font-size:13px;color:var(--ink-faint)}
+    .foot{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:14px}
+    .foot-links{display:flex;gap:18px;flex-wrap:wrap}
+    .foot-links a:hover{color:var(--ink)}
+    @media(max-width:760px){.grid{grid-template-columns:1fr}}
+  </style>
+</head>
+<body>
+  <nav>
+    <div class="nav-in">
+      <a class="brand" href="/">
+        <svg viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="16" fill="#0f1117"/><path d="M22 46V24.5C22 19.5 25.5 17 30.5 17H43" fill="none" stroke="#fff" stroke-width="5.2" stroke-linecap="round"/><path d="M22 33.5c4.5-3.2 9-3.2 13.5 0s8.2 3.2 11.5 0" fill="none" stroke="#64d2ff" stroke-width="4.4" stroke-linecap="round"/></svg>
+        <span>Fray Browser</span>
+      </a>
+      <div class="nav-r">
+        <a href="/">Overview</a>
+        <a href="/arc-alternative">Arc Alternative</a>
+        <a href="/lightweight-mac-browser">M2 Benchmarks</a>
+        <a href="/changelog">Changelog</a>
+        <a class="btn-sm" href="https://github.com/coolcoder2211/fray/releases/download/v1.0.0/Fray-1.0.0-arm64.dmg">Download DMG</a>
+      </div>
+    </div>
+  </nav>
+
+  <main class="wrap">
+    <header class="hero">
+      <span class="kicker">AI Browser for macOS · Local Ollama + Web AIs</span>
+      <h1>Every AI beside your tabs, <span class="serif">zero lock-in.</span></h1>
+      <p class="lead">Most AI browsers lock you into one paid model. Fray gives you ChatGPT, Claude, Gemini, Perplexity, Grok, DeepSeek, and 100% private local Ollama in one <code>⌘E</code> sidebar — completely free and open source.</p>
+      <div class="ctas">
+        <a class="btn-ink" href="https://github.com/coolcoder2211/fray/releases/download/v1.0.0/Fray-1.0.0-arm64.dmg">Download for macOS</a>
+        <a class="btn-soft" href="/#multi-ai">Explore Multi-AI Sidebar</a>
+      </div>
+      <div class="shot">
+        <img src="./light-ai-sidebar.jpg" alt="Fray Multi-AI Sidebar running beside a webpage on macOS" />
+      </div>
+    </header>
+
+    <section>
+      <h2>Private local Ollama meets six web AIs</h2>
+      <p class="sub">Use cloud models when you want them, or keep private documents, code, and emails completely on your Apple Silicon Mac with Ollama.</p>
+      <div class="grid">
+        <div class="card">
+          <h3>Multi-AI Sidebar (<code>⌘E</code>) + Broadcast</h3>
+          <p>Switch cleanly between ChatGPT, Claude, Gemini, Perplexity, Grok, DeepSeek, or any custom AI URL. Attach the current webpage with <strong>+ Text</strong> or broadcast one prompt across multiple AIs simultaneously.</p>
+        </div>
+        <div class="card">
+          <h3>Local &amp; Cloud Ollama Support</h3>
+          <p>Connect directly to local Ollama running on your Mac (<code>127.0.0.1:11434</code>) for 100% offline privacy, or point Fray to your own Cloud Ollama GPU server — zero middleman servers or subscriptions.</p>
+        </div>
+        <div class="card">
+          <h3>Wali AI Tab (Closed Beta)</h3>
+          <p>Run parallel multi-source web searches, voice dictation, and background browser tasks in <code>fray://wali</code> — with a strict safety boundary that always pauses for sign-in and confirmation before sensitive actions.</p>
+        </div>
+        <div class="card">
+          <h3>AI Theme Architect</h3>
+          <p>Describe any aesthetic in plain English — like <em>“Apple Liquid Glass”</em> or <em>“Horizontal tabs with Nordic aurora”</em> — and Fray reconfigures over 65 layout, backdrop, glass, and typography settings instantly.</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap foot">
+      <span>Fray Browser · 100% Open Source (MPL-2.0)</span>
+      <div class="foot-links">
+        <a href="/">Home</a>
+        <a href="/arc-alternative">Arc Alternative</a>
+        <a href="/lightweight-mac-browser">Apple Silicon Benchmarks</a>
+        <a href="/changelog">Changelog</a>
+        <a href="https://github.com/coolcoder2211/fray" target="_blank" rel="noopener">GitHub</a>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

@@ -1,0 +1,181 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Open-Source Arc Alternative for Mac — Fray Browser</title>
+  <meta name="description" content="Looking for an open-source Arc alternative for macOS? Fray Browser is 100% MPL-2.0 open source with no account required, Left/Right/Top tab layouts, Workspaces, Split View, native ad blocking, and 60fps customization on Apple Silicon." />
+  <meta name="robots" content="index, follow, max-image-preview:large" />
+  <link rel="canonical" href="https://fraybrowser.github.io/arc-alternative" />
+  <meta property="og:type" content="article" />
+  <meta property="og:site_name" content="Fray Browser" />
+  <meta property="og:url" content="https://fraybrowser.github.io/arc-alternative" />
+  <meta property="og:title" content="Open-Source Arc Alternative for Mac — Fray Browser" />
+  <meta property="og:description" content="Fray brings vertical tabs, Workspaces, Split View, and Glance Previews to macOS — 100% open source (MPL-2.0), zero required account, and native ad & port-scan defense." />
+  <meta property="og:image" content="https://fraybrowser.github.io/light-arctic.jpg" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Open-Source Arc Alternative for Mac — Fray Browser" />
+  <meta name="twitter:description" content="MPL-2.0 open-source macOS browser with Left/Right/Top tabs, Workspaces, Split View, Glance Previews, and zero forced sign-in." />
+  <meta name="twitter:image" content="https://fraybrowser.github.io/light-arctic.jpg" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%230f1117'/%3E%3Cpath d='M22 46V24.5C22 19.5 25.5 17 30.5 17H43' fill='none' stroke='%23ffffff' stroke-width='5.2' stroke-linecap='round'/%3E%3Cpath d='M22 33.5c4.5-3.2 9-3.2 13.5 0s8.2 3.2 11.5 0' fill='none' stroke='%2364d2ff' stroke-width='4.4' stroke-linecap='round'/%3E%3C/svg%3E" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          { "@type": "ListItem", "position": 1, "name": "Fray Browser", "item": "https://fraybrowser.github.io/" },
+          { "@type": "ListItem", "position": 2, "name": "Open-Source Arc Alternative for Mac", "item": "https://fraybrowser.github.io/arc-alternative" }
+        ]
+      },
+      {
+        "@type": "SoftwareApplication",
+        "name": "Fray Browser",
+        "applicationCategory": "BrowserApplication",
+        "operatingSystem": "macOS 12+ (Apple Silicon)",
+        "license": "https://opensource.org/licenses/MPL-2.0",
+        "isAccessibleForFree": true,
+        "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+        "url": "https://fraybrowser.github.io/",
+        "downloadUrl": "https://github.com/coolcoder2211/fray/releases/download/v1.0.0/Fray-1.0.0-arm64.dmg"
+      }
+    ]
+  }
+  </script>
+  <style>
+    :root {
+      --bg:#fff; --bg-soft:#f6f8fb; --ink:#0c1220; --ink-soft:#475569; --ink-faint:#64748b;
+      --line:rgba(15,23,42,.085); --line-strong:rgba(15,23,42,.15);
+      --blue:#2563eb; --blue-deep:#1d4ed8; --blue-soft:rgba(37,99,235,.08); --emerald:#059669;
+      --sans:'Inter',-apple-system,BlinkMacSystemFont,'SF Pro Display',sans-serif;
+      --serif:'Instrument Serif',Georgia,serif; --mono:'JetBrains Mono',ui-monospace,monospace;
+    }
+    *,*::before,*::after{box-sizing:border-box}
+    body{margin:0;font-family:var(--sans);color:var(--ink);background:var(--bg);-webkit-font-smoothing:antialiased}
+    a{color:inherit;text-decoration:none}
+    .wrap{max-width:980px;margin:0 auto;padding:0 24px}
+    nav{position:sticky;top:0;z-index:40;background:rgba(255,255,255,.86);backdrop-filter:blur(18px);border-bottom:1px solid var(--line)}
+    .nav-in{max-width:980px;margin:0 auto;padding:0 24px;height:62px;display:flex;align-items:center;justify-content:space-between;gap:14px}
+    .brand{display:inline-flex;align-items:center;gap:9px;font-weight:700;font-size:15.5px;letter-spacing:-.02em}
+    .brand svg{width:26px;height:26px;border-radius:7px}
+    .nav-r{display:flex;align-items:center;gap:14px;font-size:13.2px;font-weight:500;color:var(--ink-soft)}
+    .nav-r a:hover{color:var(--ink)}
+    .btn-sm{padding:8px 15px;border-radius:999px;background:linear-gradient(180deg,#2563eb,#1d4ed8);color:#fff!important;font-weight:600;font-size:13px}
+    .hero{padding:68px 0 44px;text-align:center}
+    .kicker{display:inline-block;font-family:var(--mono);font-size:11.5px;font-weight:600;letter-spacing:.11em;text-transform:uppercase;color:var(--blue);margin-bottom:12px}
+    h1{margin:0 auto 16px;max-width:780px;font-size:clamp(36px,5.6vw,60px);line-height:1.05;letter-spacing:-.038em;font-weight:700}
+    h1 .serif{font-family:var(--serif);font-style:italic;font-weight:400;color:var(--blue)}
+    .lead{margin:0 auto 28px;max-width:650px;font-size:17.5px;line-height:1.6;color:var(--ink-soft)}
+    .ctas{display:flex;justify-content:center;gap:12px;flex-wrap:wrap;margin-bottom:36px}
+    .btn-ink{display:inline-flex;align-items:center;gap:8px;height:48px;padding:0 24px;border-radius:999px;background:#0f172a;color:#fff;font-weight:600;font-size:14.5px}
+    .btn-soft{display:inline-flex;align-items:center;gap:8px;height:48px;padding:0 20px;border-radius:999px;background:#fff;border:1px solid var(--line-strong);color:var(--ink);font-weight:560;font-size:14.5px}
+    .shot{border-radius:20px;overflow:hidden;border:1px solid var(--line);box-shadow:0 28px 70px -34px rgba(15,23,42,.22)}
+    .shot img{display:block;width:100%;height:auto}
+    section{padding:56px 0;border-top:1px solid var(--line)}
+    h2{margin:0 0 12px;font-size:clamp(26px,3.6vw,36px);letter-spacing:-.03em}
+    .sub{margin:0 0 28px;font-size:15.5px;line-height:1.6;color:var(--ink-soft);max-width:680px}
+    .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+    .card{padding:20px 22px;border-radius:16px;background:var(--bg-soft);border:1px solid var(--line)}
+    .card h3{margin:0 0 8px;font-size:15.8px;font-weight:660}
+    .card p{margin:0;font-size:13.8px;line-height:1.58;color:var(--ink-soft)}
+    table{width:100%;border-collapse:collapse;background:#fff;border:1px solid var(--line);border-radius:16px;overflow:hidden;font-size:13.8px}
+    th,td{padding:14px 16px;border-bottom:1px solid var(--line);text-align:left}
+    th{background:var(--bg-soft);font-size:12px;text-transform:uppercase;letter-spacing:.08em;color:var(--ink-faint)}
+    tr:last-child td{border-bottom:0}
+    .win{color:var(--blue-deep);font-weight:650}
+    footer{padding:28px 0 42px;border-top:1px solid var(--line);font-size:13px;color:var(--ink-faint)}
+    .foot{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:14px}
+    .foot-links{display:flex;gap:18px;flex-wrap:wrap}
+    .foot-links a:hover{color:var(--ink)}
+    @media(max-width:760px){.grid{grid-template-columns:1fr}}
+  </style>
+</head>
+<body>
+  <nav>
+    <div class="nav-in">
+      <a class="brand" href="/">
+        <svg viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="16" fill="#0f1117"/><path d="M22 46V24.5C22 19.5 25.5 17 30.5 17H43" fill="none" stroke="#fff" stroke-width="5.2" stroke-linecap="round"/><path d="M22 33.5c4.5-3.2 9-3.2 13.5 0s8.2 3.2 11.5 0" fill="none" stroke="#64d2ff" stroke-width="4.4" stroke-linecap="round"/></svg>
+        <span>Fray Browser</span>
+      </a>
+      <div class="nav-r">
+        <a href="/">Overview</a>
+        <a href="/ai-browser-mac">AI Browser</a>
+        <a href="/lightweight-mac-browser">M2 Benchmarks</a>
+        <a href="/changelog">Changelog</a>
+        <a class="btn-sm" href="https://github.com/coolcoder2211/fray/releases/download/v1.0.0/Fray-1.0.0-arm64.dmg">Download DMG</a>
+      </div>
+    </div>
+  </nav>
+
+  <main class="wrap">
+    <header class="hero">
+      <span class="kicker">Open-Source Arc Alternative · macOS</span>
+      <h1>Everything you loved about Arc, <span class="serif">open source.</span></h1>
+      <p class="lead">Fray gives Mac users vertical tabs, Workspaces, Split View, Command Palette, and Glance Previews — licensed under MPL-2.0 with zero required account, zero telemetry, and active development.</p>
+      <div class="ctas">
+        <a class="btn-ink" href="https://github.com/coolcoder2211/fray/releases/download/v1.0.0/Fray-1.0.0-arm64.dmg">Download for macOS (107 MB)</a>
+        <a class="btn-soft" href="https://github.com/coolcoder2211/fray" target="_blank" rel="noopener">Inspect Source on GitHub</a>
+      </div>
+      <div class="shot">
+        <img src="./light-arctic.jpg" alt="Fray Browser in Arctic Silk Light Mode — open-source Arc alternative for macOS" />
+      </div>
+    </header>
+
+    <section>
+      <h2>Why Mac users switch from Arc &amp; SigmaOS to Fray</h2>
+      <p class="sub">No forced login wall, no abandoned roadmap, and no subscription paywall — just a fast Chromium-compatible macOS browser you completely control.</p>
+      <div class="grid">
+        <div class="card">
+          <h3>Left, Right, or Top Tabs</h3>
+          <p>Arc locks you to a left sidebar. Fray lets you switch between a left sidebar, right rail, or classic horizontal top tabs in one click — plus 14 live 60fps backdrops and custom MP4 video themes.</p>
+        </div>
+        <div class="card">
+          <h3>No Account or Telemetry</h3>
+          <p>Open Fray and start browsing immediately. Every bookmark, workspace, container tab, and Keychain password stays locally on your Mac with 0 bytes of telemetry sent anywhere.</p>
+        </div>
+        <div class="card">
+          <h3>Built-in Security &amp; Extensions</h3>
+          <p>Keep all your Chrome Web Store extensions while gaining native Fray Shield ad blocking, Local Network Port-Scan Defense, WebRTC IP leak protection, and live URL tracker stripping.</p>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <h2>Fray vs. Arc vs. SigmaOS on macOS</h2>
+      <p class="sub">A side-by-side look at default built-in capabilities on Apple Silicon Macs.</p>
+      <table>
+        <thead>
+          <tr><th>Capability</th><th>Fray Browser</th><th>Arc</th><th>SigmaOS</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>Open Source License</td><td class="win">100% Open Source (MPL-2.0)</td><td>Closed source</td><td>Closed source</td></tr>
+          <tr><td>Account Required to Browse</td><td class="win">No account required</td><td>Account required</td><td>Account required</td></tr>
+          <tr><td>Pricing</td><td class="win">Free forever</td><td>Free</td><td>Pro subscription</td></tr>
+          <tr><td>Tab Layouts</td><td class="win">Left, Right &amp; Horizontal Top</td><td>Left sidebar only</td><td>Left sidebar only</td></tr>
+          <tr><td>Workspaces, Split View &amp; Glance</td><td class="win">Built-in (⌘\ &amp; ⌥+Click)</td><td>Built-in</td><td>Built-in</td></tr>
+          <tr><td>Native Ad &amp; Port-Scan Blocker</td><td class="win">Fray Shield built-in</td><td>Extension required</td><td>Basic</td></tr>
+          <tr><td>Multi-AI Sidebar (No Lock-in)</td><td class="win">6 Web AIs + Local Ollama</td><td>None</td><td>Airis only</td></tr>
+          <tr><td>Chrome Web Store Extensions</td><td class="win">Supported</td><td>Supported</td><td>Limited</td></tr>
+        </tbody>
+      </table>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap foot">
+      <span>Fray Browser · 100% Open Source (MPL-2.0)</span>
+      <div class="foot-links">
+        <a href="/">Home</a>
+        <a href="/ai-browser-mac">AI Browser for Mac</a>
+        <a href="/lightweight-mac-browser">Apple Silicon Benchmarks</a>
+        <a href="/changelog">Changelog</a>
+        <a href="https://github.com/coolcoder2211/fray" target="_blank" rel="noopener">GitHub</a>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>
