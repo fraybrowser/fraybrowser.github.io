@@ -583,7 +583,7 @@
       </a>
       <div class="nav-links">
         <a href="#studio">Customization</a>
-        <a href="#adblock">Fray Shield</a>
+        <a href="#adblock">Security</a>
         <a href="#multi-ai">Multi-AI</a>
         <a href="#ai">Wali AI</a>
         <a href="#features">Features</a>
@@ -643,8 +643,8 @@
           <span>Real-time 60fps backdrops, flexible layouts, and custom video.</span>
         </div>
         <div class="proof-item">
-          <strong>Zero telemetry</strong>
-          <span>No tracking, no ad IDs, and no account required to start.</span>
+          <strong>Hardened security</strong>
+          <span>Port-scan defense, WebRTC IP guard, HTTPS-Only, and zero telemetry.</span>
         </div>
       </div>
     </header>
@@ -705,24 +705,64 @@
     </div>
   </section>
 
-  <!-- CHAPTER 2: NATIVE AD BLOCKER & PRIVACY (FRAY SHIELD) -->
+  <!-- CHAPTER 2: HARDENED SECURITY & FRAY SHIELD -->
   <section id="adblock">
     <div class="wrap reveal">
       <div class="shield-banner">
         <div>
-          <div class="shield-pill"><i></i><span>Fray Shield · On by default</span></div>
-          <h2>A quieter web, automatically.</h2>
-          <p class="lead">Ads, trackers, and cookie prompts are blocked at the network level before they load — no extensions needed, with a one-click toggle per site.</p>
+          <div class="shield-pill"><i></i><span>Fray Shield · Hardened by default</span></div>
+          <h2>Serious security, built in from day one.</h2>
+          <p class="lead">Fray defends you at the network, browser, and runtime layers simultaneously — blocking port scans, cryptominers, WebRTC IP leaks, ads, and tracking parameters before they ever reach your Mac.</p>
           <ul class="check-list">
-            <li><strong>Ad &amp; tracker blocking</strong><span>Auto-updated community filter lists</span></li>
-            <li><strong>Cookie &amp; cosmetic filter</strong><span>Hides consent banners and empty ad slots</span></li>
-            <li><strong>Fingerprint protection</strong><span>Canvas defense, HTTPS upgrades, and GPC</span></li>
-            <li><strong>Clean link sharing</strong><span>Strips utm, fbclid, and tracking parameters</span></li>
-            <li><strong>Auto-clear &amp; panic key</strong><span>Clear on close, or press ⌘⇧X to hide all tabs</span></li>
+            <li><strong>Local Network Port-Scan Blocker</strong><span>Stops public sites from probing localhost &amp; LAN devices</span></li>
+            <li><strong>Phishing &amp; Cryptominer Shield</strong><span>Blocks browser miners &amp; spoofed credential URLs</span></li>
+            <li><strong>WebRTC IP &amp; Fingerprint Guard</strong><span>Masks private LAN IPs, blocks Battery API &amp; canvas tracking</span></li>
+            <li><strong>Always-HTTPS &amp; Referrer Trim</strong><span>Upgrades HTTP automatically &amp; hides cross-site paths</span></li>
+            <li><strong>Live URL Tracker Stripping</strong><span>Removes fbclid, gclid, utm_* &amp; msclkid before load</span></li>
+            <li><strong>Ad Blocking, Containers &amp; Panic</strong><span>Auto-synced blocklists, cookie auto-clear &amp; ⌘⇧X hide</span></li>
           </ul>
         </div>
         <div>
-          <img class="light-shot lb-media" src="./light-shield.jpg?v=3" alt="Fray Privacy & Fray Shield native ad and tracker blocker" />
+          <img class="light-shot lb-media" src="./light-shield.jpg?v=4" alt="Fray Privacy & Fray Shield Security and Network Defense" />
+        </div>
+      </div>
+
+      <div class="four-cards" style="margin-top:44px">
+        <div class="ai-card">
+          <div class="ai-card-ic" style="background:rgba(5,150,105,.09);color:var(--emerald);border-color:rgba(5,150,105,.18)">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+          </div>
+          <div>
+            <h4>Local Network &amp; Port-Scan Defense</h4>
+            <p>Many websites silently scan <code>127.0.0.1</code> and your local router to fingerprint or exploit services on your Mac. Fray intercepts and cancels cross-origin LAN probes automatically.</p>
+          </div>
+        </div>
+        <div class="ai-card">
+          <div class="ai-card-ic" style="background:rgba(5,150,105,.09);color:var(--emerald);border-color:rgba(5,150,105,.18)">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+          </div>
+          <div>
+            <h4>Strict Tab Sandboxing &amp; Containers</h4>
+            <p>Every webview runs isolated with full OS sandboxing, strict context isolation, and zero Node access — paired with isolated Work, Shopping, and Sandbox cookie containers.</p>
+          </div>
+        </div>
+        <div class="ai-card">
+          <div class="ai-card-ic" style="background:rgba(5,150,105,.09);color:var(--emerald);border-color:rgba(5,150,105,.18)">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 2l-2 2m-7.61 7.61a5.5 5.5 0 1 1-7.778 7.778 5.5 5.5 0 0 1 7.777-7.777zm0 0L15.5 7.5m0 0l3 3L22 7l-3-3m-3.5 3.5L19 4"/></svg>
+          </div>
+          <div>
+            <h4>Keychain Vault &amp; Password Audit</h4>
+            <p>Credentials stay encrypted locally in macOS Keychain with built-in weak and reused password auditing, a 20-character generator, and AES-256-GCM encrypted backups.</p>
+          </div>
+        </div>
+        <div class="ai-card">
+          <div class="ai-card-ic" style="background:rgba(5,150,105,.09);color:var(--emerald);border-color:rgba(5,150,105,.18)">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>
+          </div>
+          <div>
+            <h4>Verifiable, Auditable Security</h4>
+            <p>Privacy claims shouldn’t require trust. Every network rule, header filter, and sandbox boundary in Fray is 100% open source under MPL-2.0 for anyone to inspect.</p>
+          </div>
         </div>
       </div>
     </div>
@@ -1071,6 +1111,22 @@
                 <td><span class="c-no" aria-label="No"></span></td>
                 <td><span class="c-no" aria-label="No"></span></td>
                 <td><span class="c-no" aria-label="No"></span></td>
+              </tr>
+              <tr>
+                <td>Local Network Port-Scan Blocker<small>Blocks public websites from probing localhost &amp; LAN devices</small></td>
+                <td class="col-fray"><span class="c-yes"><i><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></i>Built-in</span></td>
+                <td><span class="c-no" aria-label="No"></span></td>
+                <td><span class="c-no" aria-label="No"></span></td>
+                <td><span class="c-no" aria-label="No"></span></td>
+                <td><span class="c-no" aria-label="No"></span></td>
+              </tr>
+              <tr>
+                <td>WebRTC IP Leak &amp; Live URL Tracker Strip<small>Masks private LAN IPs &amp; strips fbclid / gclid / utm_* before load</small></td>
+                <td class="col-fray"><span class="c-yes"><i><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></i>Automatic</span></td>
+                <td><span class="c-no" aria-label="No"></span></td>
+                <td><span class="c-no" aria-label="No"></span></td>
+                <td><span class="c-no" aria-label="No"></span></td>
+                <td><span class="c-part">Partial</span></td>
               </tr>
               <tr>
                 <td>Left, Right &amp; Top Tab Layouts<small>Switch sidebar side or horizontal bar in 1 click</small></td>
