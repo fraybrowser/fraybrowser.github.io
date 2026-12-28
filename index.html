@@ -461,6 +461,29 @@
       display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap;
     }
 
+    /* ── Real Apple Silicon Benchmarks Table ── */
+    .bench-meta {
+      display: flex; justify-content: center; flex-wrap: wrap; gap: 8px;
+      margin: -18px auto 30px;
+    }
+    .bench-chip {
+      display: inline-flex; align-items: center; gap: 6px;
+      padding: 5px 12px; border-radius: 999px; font-family: var(--mono); font-size: 11.5px; font-weight: 540;
+      color: var(--ink-soft); background: #ffffff; border: 1px solid var(--line);
+    }
+    .bench-val { display: block; font-weight: 650; font-size: 14px; color: var(--ink); font-variant-numeric: tabular-nums; }
+    .col-fray .bench-val { color: var(--blue-deep); }
+    .bench-sub { display: block; font-size: 11.5px; color: var(--ink-faint); margin-top: 2px; font-weight: 440; }
+    .bench-win {
+      display: inline-block; margin-top: 4px; padding: 2px 7px; border-radius: 999px;
+      font-size: 10.5px; font-weight: 620; color: #047857;
+      background: rgba(5, 150, 105, .1); border: 1px solid rgba(5, 150, 105, .2);
+    }
+    .bench-note {
+      margin: 18px auto 0; max-width: 920px; font-size: 12.4px; line-height: 1.62; color: var(--ink-faint);
+      text-align: center;
+    }
+
     /* ── Open Source & Install ── */
     .oss-grid {
       margin-top: 38px; display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px;
@@ -585,9 +608,9 @@
         <a href="#studio">Customization</a>
         <a href="#adblock">Security</a>
         <a href="#multi-ai">Multi-AI</a>
-        <a href="#ai">Wali AI</a>
         <a href="#features">Features</a>
         <a href="#compare">Compare</a>
+        <a href="#benchmarks">Benchmarks</a>
         <a href="#open-source">Open Source</a>
       </div>
       <div class="nav-acts">
@@ -1219,11 +1242,140 @@
     </div>
   </section>
 
-  <!-- CHAPTER 7: OPEN SOURCE & INSTALL -->
-  <section id="open-source" class="band-soft">
+  <!-- CHAPTER 7: REAL APPLE SILICON BENCHMARKS -->
+  <section id="benchmarks" class="band-soft">
+    <div class="wrap reveal">
+      <div class="center-head">
+        <span class="kicker">07 · Real Apple Silicon Benchmarks</span>
+        <h2>Honest numbers on Apple M2.</h2>
+        <p class="lead">No synthetic cherry-picking. Here is how Fray measures against Chrome and Zen on real macOS Apple Silicon hardware — including where other engines edge ahead.</p>
+      </div>
+
+      <div class="bench-meta">
+        <span class="bench-chip">Apple M2 · arm64</span>
+        <span class="bench-chip">10 identical live tabs</span>
+        <span class="bench-chip">Total RSS (all processes)</span>
+        <span class="bench-chip">Unused locales trimmed</span>
+      </div>
+
+      <div class="cmp-card">
+        <div class="cmp-scroll">
+          <table class="cmp-tbl" style="min-width:640px">
+            <thead>
+              <tr>
+                <th>Metric (Apple Silicon)</th>
+                <th class="col-fray">
+                  <span class="fray-th">
+                    <svg viewBox="0 0 64 64" aria-hidden="true">
+                      <rect width="64" height="64" rx="16" fill="#0f1117"/>
+                      <path d="M22 46V24.5C22 19.5 25.5 17 30.5 17H43" fill="none" stroke="#ffffff" stroke-width="5.2" stroke-linecap="round"/>
+                      <path d="M22 33.5c4.5-3.2 9-3.2 13.5 0s8.2 3.2 11.5 0" fill="none" stroke="#64d2ff" stroke-width="4.4" stroke-linecap="round"/>
+                    </svg>
+                    Fray
+                  </span>
+                </th>
+                <th>Chrome</th>
+                <th>Zen Browser</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>Idle RAM (10 tabs open)<small>Sum of physical RSS across main, renderer &amp; GPU processes</small></td>
+                <td class="col-fray">
+                  <span class="bench-val">1.84 GB</span>
+                  <span class="bench-sub">1,838 MB · 16 processes</span>
+                  <span class="bench-win">517 MB less than Chrome</span>
+                </td>
+                <td>
+                  <span class="bench-val">2.36 GB</span>
+                  <span class="bench-sub">2,355 MB · 20 processes</span>
+                </td>
+                <td>
+                  <span class="bench-val">~1.1 – 1.6 GB</span>
+                  <span class="bench-sub">Gecko baseline ref.</span>
+                </td>
+              </tr>
+              <tr>
+                <td>Cold Launch Time<small>Process spawn to first visible interactive window</small></td>
+                <td class="col-fray">
+                  <span class="bench-val">1.3s – 1.8s</span>
+                  <span class="bench-sub">1.80s cold · 1.29s warm</span>
+                </td>
+                <td>
+                  <span class="bench-val">~1.2s</span>
+                  <span class="bench-sub">1.16s measured (native)</span>
+                </td>
+                <td>
+                  <span class="bench-val">~1.4s – 2.0s</span>
+                  <span class="bench-sub">Gecko universal ref.</span>
+                </td>
+              </tr>
+              <tr>
+                <td>Idle CPU / GPU % (Shaders Paused)<small>Static backdrop or active web tab, settled idle</small></td>
+                <td class="col-fray">
+                  <span class="bench-val">0.6% CPU · 0.6% GPU</span>
+                  <span class="bench-sub">10 live tabs: 3.6% CPU · &lt;1% GPU</span>
+                  <span class="bench-win">Lower idle load than Chrome</span>
+                </td>
+                <td>
+                  <span class="bench-val">5.9% CPU · 3.1% GPU</span>
+                  <span class="bench-sub">10 live tabs settled idle</span>
+                </td>
+                <td>
+                  <span class="bench-val">~1 – 3% CPU · ~1 – 2% GPU</span>
+                  <span class="bench-sub">No animated canvas</span>
+                </td>
+              </tr>
+              <tr>
+                <td>Idle CPU / GPU % (60fps Shaders On)<small>Live Aurora / Silk canvas running on active homescreen</small></td>
+                <td class="col-fray">
+                  <span class="bench-val">~1 – 4% CPU · ~1 – 3% GPU</span>
+                  <span class="bench-sub">Auto-pauses when viewing any web tab</span>
+                </td>
+                <td>
+                  <span class="c-no" aria-label="Not applicable"></span>
+                  <span class="bench-sub">Not built in</span>
+                </td>
+                <td>
+                  <span class="c-no" aria-label="Not applicable"></span>
+                  <span class="bench-sub">Not built in</span>
+                </td>
+              </tr>
+              <tr>
+                <td>Disk Size (Installed .app)<small>After trimming 43.7 MB of unused Chromium locales</small></td>
+                <td class="col-fray">
+                  <span class="bench-val">~215 MB</span>
+                  <span class="bench-sub">~96 – 107 MB DMG installer</span>
+                  <span class="bench-win">7× smaller than Chrome</span>
+                </td>
+                <td>
+                  <span class="bench-val">1.50 GB</span>
+                  <span class="bench-sub">1,503 MB in /Applications</span>
+                </td>
+                <td>
+                  <span class="bench-val">~550 – 650 MB</span>
+                  <span class="bench-sub">~233 MB universal DMG</span>
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="cmp-foot">
+          <span>Fray &amp; Chrome measured directly on Apple M2 (macOS 26.5) with identical 10-tab set (Wikipedia, GitHub, HN, MDN, Apple, Example, npm, Node.js, Electron, Fray).</span>
+          <span>Zen figures: Apple Silicon Gecko ref.</span>
+        </div>
+      </div>
+      <p class="bench-note">
+        We believe in honest trade-offs: native Chrome starts ~0.1–0.6s faster cold than Electron, and Gecko-based Zen can hold slightly lower baseline RAM on 10 tabs. Fray wins cleanly on installed disk footprint (7× smaller than Chrome), beats Chrome by 517 MB on 10-tab RAM with Fray Shield blocking ad scripts, and automatically sleeps idle tabs and pauses 60fps shaders whenever you’re on a webpage.
+      </p>
+    </div>
+  </section>
+
+  <!-- CHAPTER 8: OPEN SOURCE & INSTALL -->
+  <section id="open-source">
     <div class="wrap reveal">
       <div class="center-head" style="margin-bottom:12px">
-        <span class="kicker green">07 · Open Source</span>
+        <span class="kicker green">08 · Open Source</span>
         <h2>Open source. Built to last.</h2>
         <p class="lead">Every line of Fray is public under <strong>MPL-2.0</strong>. Inspect the source on GitHub, verify every release hash, or build it yourself.</p>
       </div>
@@ -1249,7 +1401,7 @@
 
       <div id="install" class="install-bar">
         <div>
-          <span class="kicker" style="margin-bottom:6px">08 · Install</span>
+          <span class="kicker" style="margin-bottom:6px">09 · Install</span>
           <h2 style="margin:0;font-size:clamp(26px,3.6vw,38px)">Ready in seconds.</h2>
         </div>
         <div class="seg">
