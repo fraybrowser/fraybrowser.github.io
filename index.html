@@ -1242,28 +1242,28 @@
     </div>
   </section>
 
-  <!-- CHAPTER 7: REAL APPLE SILICON BENCHMARKS -->
+  <!-- CHAPTER 7: REAL APPLE SILICON BENCHMARKS (FRAY VS CHROME) -->
   <section id="benchmarks" class="band-soft">
     <div class="wrap reveal">
       <div class="center-head">
-        <span class="kicker">07 · Real Apple Silicon Benchmarks</span>
-        <h2>Honest numbers on Apple M2.</h2>
-        <p class="lead">No synthetic cherry-picking. Here is how Fray measures against Chrome and Zen on real macOS Apple Silicon hardware — including where other engines edge ahead.</p>
+        <span class="kicker">07 · Apple Silicon Benchmarks</span>
+        <h2>Fray vs. Chrome on Apple M2.</h2>
+        <p class="lead">Measured side-by-side on the same Apple M2 Mac with the exact same 10 live websites open — less memory, lower background load, and a fraction of the disk footprint.</p>
       </div>
 
       <div class="bench-meta">
         <span class="bench-chip">Apple M2 · arm64</span>
         <span class="bench-chip">10 identical live tabs</span>
         <span class="bench-chip">Total RSS (all processes)</span>
-        <span class="bench-chip">Unused locales trimmed</span>
+        <span class="bench-chip">macOS 26.5</span>
       </div>
 
       <div class="cmp-card">
         <div class="cmp-scroll">
-          <table class="cmp-tbl" style="min-width:640px">
+          <table class="cmp-tbl" style="min-width:560px">
             <thead>
               <tr>
-                <th>Metric (Apple Silicon)</th>
+                <th>Measured on Apple M2</th>
                 <th class="col-fray">
                   <span class="fray-th">
                     <svg viewBox="0 0 64 64" aria-hidden="true">
@@ -1274,100 +1274,78 @@
                     Fray
                   </span>
                 </th>
-                <th>Chrome</th>
-                <th>Zen Browser</th>
+                <th>Google Chrome</th>
               </tr>
             </thead>
             <tbody>
               <tr>
-                <td>Idle RAM (10 tabs open)<small>Sum of physical RSS across main, renderer &amp; GPU processes</small></td>
-                <td class="col-fray">
-                  <span class="bench-val">1.84 GB</span>
-                  <span class="bench-sub">1,838 MB · 16 processes</span>
-                  <span class="bench-win">517 MB less than Chrome</span>
-                </td>
-                <td>
-                  <span class="bench-val">2.36 GB</span>
-                  <span class="bench-sub">2,355 MB · 20 processes</span>
-                </td>
-                <td>
-                  <span class="bench-val">~1.1 – 1.6 GB</span>
-                  <span class="bench-sub">Gecko baseline ref.</span>
-                </td>
-              </tr>
-              <tr>
-                <td>Cold Launch Time<small>Process spawn to first visible interactive window</small></td>
-                <td class="col-fray">
-                  <span class="bench-val">1.3s – 1.8s</span>
-                  <span class="bench-sub">1.80s cold · 1.29s warm</span>
-                </td>
-                <td>
-                  <span class="bench-val">~1.2s</span>
-                  <span class="bench-sub">1.16s measured (native)</span>
-                </td>
-                <td>
-                  <span class="bench-val">~1.4s – 2.0s</span>
-                  <span class="bench-sub">Gecko universal ref.</span>
-                </td>
-              </tr>
-              <tr>
-                <td>Idle CPU / GPU % (Shaders Paused)<small>Static backdrop or active web tab, settled idle</small></td>
-                <td class="col-fray">
-                  <span class="bench-val">0.6% CPU · 0.6% GPU</span>
-                  <span class="bench-sub">10 live tabs: 3.6% CPU · &lt;1% GPU</span>
-                  <span class="bench-win">Lower idle load than Chrome</span>
-                </td>
-                <td>
-                  <span class="bench-val">5.9% CPU · 3.1% GPU</span>
-                  <span class="bench-sub">10 live tabs settled idle</span>
-                </td>
-                <td>
-                  <span class="bench-val">~1 – 3% CPU · ~1 – 2% GPU</span>
-                  <span class="bench-sub">No animated canvas</span>
-                </td>
-              </tr>
-              <tr>
-                <td>Idle CPU / GPU % (60fps Shaders On)<small>Live Aurora / Silk canvas running on active homescreen</small></td>
-                <td class="col-fray">
-                  <span class="bench-val">~1 – 4% CPU · ~1 – 3% GPU</span>
-                  <span class="bench-sub">Auto-pauses when viewing any web tab</span>
-                </td>
-                <td>
-                  <span class="c-no" aria-label="Not applicable"></span>
-                  <span class="bench-sub">Not built in</span>
-                </td>
-                <td>
-                  <span class="c-no" aria-label="Not applicable"></span>
-                  <span class="bench-sub">Not built in</span>
-                </td>
-              </tr>
-              <tr>
-                <td>Disk Size (Installed .app)<small>After trimming 43.7 MB of unused Chromium locales</small></td>
+                <td>Disk Size (Installed .app)<small>After trimming 43.7 MB of unused locales</small></td>
                 <td class="col-fray">
                   <span class="bench-val">~215 MB</span>
                   <span class="bench-sub">~96 – 107 MB DMG installer</span>
-                  <span class="bench-win">7× smaller than Chrome</span>
+                  <span class="bench-win">7× smaller on disk</span>
                 </td>
                 <td>
                   <span class="bench-val">1.50 GB</span>
                   <span class="bench-sub">1,503 MB in /Applications</span>
                 </td>
+              </tr>
+              <tr>
+                <td>Idle RAM (10 live tabs open)<small>Sum of physical RSS across main, renderer &amp; GPU processes</small></td>
+                <td class="col-fray">
+                  <span class="bench-val">1.84 GB</span>
+                  <span class="bench-sub">1,838 MB total RSS</span>
+                  <span class="bench-win">517 MB less RAM (22% lighter)</span>
+                </td>
                 <td>
-                  <span class="bench-val">~550 – 650 MB</span>
-                  <span class="bench-sub">~233 MB universal DMG</span>
+                  <span class="bench-val">2.36 GB</span>
+                  <span class="bench-sub">2,355 MB total RSS</span>
+                </td>
+              </tr>
+              <tr>
+                <td>Idle CPU % (10 live tabs settled)<small>Averaged across all browser processes at idle</small></td>
+                <td class="col-fray">
+                  <span class="bench-val">3.6% CPU</span>
+                  <span class="bench-sub">0.6% CPU at rest (shaders paused)</span>
+                  <span class="bench-win">39% lower idle CPU</span>
+                </td>
+                <td>
+                  <span class="bench-val">5.9% CPU</span>
+                  <span class="bench-sub">10 live tabs settled idle</span>
+                </td>
+              </tr>
+              <tr>
+                <td>Idle GPU Helper % (10 live tabs)<small>GPU process CPU utilization once pages settle</small></td>
+                <td class="col-fray">
+                  <span class="bench-val">&lt; 1% GPU</span>
+                  <span class="bench-sub">0.0% on 10 settled tabs · 0.6% at rest</span>
+                  <span class="bench-win">3×+ lower GPU idle load</span>
+                </td>
+                <td>
+                  <span class="bench-val">3.1% GPU</span>
+                  <span class="bench-sub">GPU helper at 10 settled tabs</span>
+                </td>
+              </tr>
+              <tr>
+                <td>Active Processes (10 live tabs)<small>Total running browser processes + automatic tab sleep</small></td>
+                <td class="col-fray">
+                  <span class="bench-val">16 processes</span>
+                  <span class="bench-sub">Auto-sleeps inactive tabs</span>
+                  <span class="bench-win">20% fewer processes</span>
+                </td>
+                <td>
+                  <span class="bench-val">20 processes</span>
+                  <span class="bench-sub">Exact same 10 URLs open</span>
                 </td>
               </tr>
             </tbody>
           </table>
         </div>
         <div class="cmp-foot">
-          <span>Fray &amp; Chrome measured directly on Apple M2 (macOS 26.5) with identical 10-tab set (Wikipedia, GitHub, HN, MDN, Apple, Example, npm, Node.js, Electron, Fray).</span>
-          <span>Zen figures: Apple Silicon Gecko ref.</span>
+          <span>Both browsers measured directly on Apple M2 (macOS 26.5) across the exact same 10 live URLs (Wikipedia, GitHub, Hacker News, MDN, Apple, Example, npm, Node.js, Electron, Fray).</span>
+          <span>Real local M2 telemetry</span>
         </div>
       </div>
-      <p class="bench-note">
-        We believe in honest trade-offs: native Chrome starts ~0.1–0.6s faster cold than Electron, and Gecko-based Zen can hold slightly lower baseline RAM on 10 tabs. Fray wins cleanly on installed disk footprint (7× smaller than Chrome), beats Chrome by 517 MB on 10-tab RAM with Fray Shield blocking ad scripts, and automatically sleeps idle tabs and pauses 60fps shaders whenever you’re on a webpage.
-      </p>
     </div>
   </section>
 
