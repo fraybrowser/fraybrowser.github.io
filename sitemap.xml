@@ -1,23 +1,10 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
-        xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
     <loc>https://fraybrowser.github.io/</loc>
     <lastmod>2026-12-28</lastmod>
     <changefreq>weekly</changefreq>
     <priority>1.0</priority>
-    <image:image>
-      <image:loc>https://fraybrowser.github.io/light-arctic.jpg</image:loc>
-      <image:title>Fray Browser — Open-Source macOS Browser in Arctic Silk Light Mode</image:title>
-    </image:image>
-    <image:image>
-      <image:loc>https://fraybrowser.github.io/light-ai-sidebar.jpg</image:loc>
-      <image:title>Fray Multi-AI Sidebar with ChatGPT, Claude, Gemini, Perplexity, and Grok</image:title>
-    </image:image>
-    <image:image>
-      <image:loc>https://fraybrowser.github.io/light-shield.jpg</image:loc>
-      <image:title>Fray Shield — Native Ad Blocker, Local Network Port-Scan Defense, and WebRTC Guard</image:title>
-    </image:image>
   </url>
   <url>
     <loc>https://fraybrowser.github.io/arc-alternative</loc>
