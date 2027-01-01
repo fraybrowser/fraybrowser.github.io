@@ -965,6 +965,117 @@
       .proof-bar, .oss-grid, .feat-bento { grid-template-columns: 1fr; }
       .closing-card { padding: 48px 22px; }
     }
+
+    /* ── 2026 Flagship Website Revamp: Floating Pill Nav, Chapter Jump Bar & Cinema Video Bezels ── */
+    nav {
+      background: rgba(255, 255, 255, 0.78);
+      backdrop-filter: blur(24px) saturate(1.7);
+      border-bottom: 1px solid rgba(15, 23, 42, 0.065);
+    }
+    .nav-links {
+      background: rgba(15, 23, 42, 0.04);
+      padding: 4px;
+      border-radius: 999px;
+      border: 1px solid rgba(15, 23, 42, 0.055);
+      gap: 2px;
+    }
+    .nav-links a {
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: 12.6px;
+      font-weight: 560;
+      transition: background .18s var(--ease), color .18s var(--ease), box-shadow .18s var(--ease);
+    }
+    .nav-links a:hover { background: rgba(255, 255, 255, 0.72); color: var(--ink); }
+    .nav-links a.active {
+      background: #ffffff;
+      color: var(--ink);
+      box-shadow: 0 1px 4px rgba(15, 23, 42, 0.08), 0 0 0 0.5px rgba(15, 23, 42, 0.06);
+    }
+
+    .hero-chapters {
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 8px;
+      margin: 22px 0 26px;
+    }
+    .hero-ch-pill {
+      display: inline-flex; align-items: center; gap: 6px;
+      height: 31px; padding: 0 13px; border-radius: 999px;
+      background: rgba(255, 255, 255, 0.84);
+      border: 1px solid rgba(15, 23, 42, 0.08);
+      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.035);
+      font-size: 12.2px; font-weight: 590; color: #334155; text-decoration: none;
+      transition: transform .2s var(--ease), border-color .18s, color .18s, box-shadow .18s;
+    }
+    .hero-ch-pill i { width: 6px; height: 6px; border-radius: 50%; flex: none; }
+    .hero-ch-pill:hover {
+      transform: translateY(-1.5px);
+      border-color: rgba(37, 99, 235, 0.34);
+      color: var(--ink);
+      box-shadow: 0 6px 18px rgba(37, 99, 235, 0.1);
+    }
+
+    .vid-stage {
+      position: relative;
+      border-radius: 14px;
+      overflow: hidden;
+      background: #f1f5f9;
+      cursor: zoom-in;
+      transition: transform .35s var(--ease), box-shadow .35s var(--ease);
+    }
+    .vid-stage:hover {
+      transform: translateY(-2px);
+    }
+    .vid-stage video {
+      width: 100%; display: block; border-radius: 14px;
+    }
+    .vid-tag {
+      position: absolute; top: 12px; left: 12px; z-index: 3; pointer-events: none;
+      display: inline-flex; align-items: center; gap: 6px;
+      height: 25px; padding: 0 10px; border-radius: 999px;
+      background: rgba(255, 255, 255, 0.86);
+      border: 1px solid rgba(15, 23, 42, 0.09);
+      backdrop-filter: blur(14px);
+      font-size: 11px; font-weight: 630; color: #0f172a;
+      box-shadow: 0 4px 14px rgba(15, 23, 42, 0.08);
+    }
+    .vid-tag i {
+      width: 6.5px; height: 6.5px; border-radius: 50%; background: #10b981;
+      box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.2);
+    }
+    .vid-zoom-hint {
+      position: absolute; bottom: 12px; right: 12px; z-index: 3; pointer-events: none;
+      height: 24px; padding: 0 9px; border-radius: 999px;
+      display: inline-flex; align-items: center; gap: 5px;
+      background: rgba(15, 23, 42, 0.72); color: #ffffff;
+      font-size: 10.8px; font-weight: 560; backdrop-filter: blur(10px);
+      opacity: 0; transform: translateY(4px);
+      transition: opacity .2s var(--ease), transform .2s var(--ease);
+    }
+    .vid-stage:hover .vid-zoom-hint { opacity: 1; transform: none; }
+
+    .lens-spotlight {
+      margin-top: 52px;
+      display: grid; grid-template-columns: 1.05fr 1.25fr; gap: 36px; align-items: center;
+      padding: 28px; border-radius: 24px;
+      background: linear-gradient(155deg, rgba(255,255,255,0.92), rgba(241,245,253,0.92));
+      border: 1px solid rgba(37, 99, 235, 0.14);
+      box-shadow: 0 18px 50px rgba(15, 23, 42, 0.06), inset 0 1px 0 #ffffff;
+    }
+    .lens-spotlight h3 {
+      margin: 8px 0 12px; font-size: clamp(24px, 2.8vw, 32px); letter-spacing: -.028em; line-height: 1.15;
+    }
+    .lens-spotlight p {
+      margin: 0 0 18px; color: var(--muted); font-size: 15px; line-height: 1.62;
+    }
+    .lens-pills { display: flex; flex-wrap: wrap; gap: 7px; }
+    .lens-pills span {
+      font-size: 11.8px; font-weight: 600; padding: 5px 11px; border-radius: 999px;
+      background: #ffffff; border: 1px solid rgba(15, 23, 42, 0.08); color: #1e293b;
+    }
+    @media (max-width: 920px) {
+      .lens-spotlight { grid-template-columns: 1fr; padding: 20px; }
+    }
+
   </style>
 </head>
 <body>
@@ -982,13 +1093,12 @@
         <span>Fray</span>
       </a>
       <div class="nav-links">
-        <a href="#studio">Customization</a>
         <a href="#organization">Organization</a>
+        <a href="#multi-ai">AI &amp; Lens</a>
+        <a href="#studio">Customization</a>
         <a href="#adblock">Security</a>
-        <a href="#multi-ai">Multi-AI</a>
-        <a href="#features">Features</a>
-        <a href="#compare">Compare</a>
         <a href="#benchmarks">Benchmarks</a>
+        <a href="#compare">Compare</a>
         <a href="#open-source">Open Source</a>
       </div>
       <div class="nav-acts">
@@ -1026,6 +1136,16 @@
         <a class="link-pill" href="https://github.com/coolcoder2211/fray/issues/new?labels=enhancement&amp;title=%5BFeature%20Request%5D%20" target="_blank" rel="noopener">Request a Feature →</a>
       </div>
 
+      <!-- QUICK CHAPTER JUMP BAR -->
+      <div class="hero-chapters rise d3">
+        <a class="hero-ch-pill" href="#organization"><i style="background:#10b981"></i>Tab Groups &amp; Workspaces</a>
+        <a class="hero-ch-pill" href="#multi-ai"><i style="background:#2563eb"></i>Multi-AI Sidebar</a>
+        <a class="hero-ch-pill" href="#fray-lens"><i style="background:#8b5cf6"></i>Fray Lens OCR</a>
+        <a class="hero-ch-pill" href="#studio"><i style="background:#0ea5e9"></i>60fps Customization</a>
+        <a class="hero-ch-pill" href="#adblock"><i style="background:#059669"></i>Fray Shield</a>
+        <a class="hero-ch-pill" href="#benchmarks"><i style="background:#f59e0b"></i>M2 Benchmarks</a>
+      </div>
+
       <!-- FULL LIGHT-MODE ARCTIC HERO VIDEO -->
       <div class="bezel rise d4" id="hero-bezel">
         <div class="mac-stage" id="hero-stage" title="Click to inspect fullscreen">
@@ -1055,11 +1175,165 @@
     </header>
   </div>
 
-  <!-- CHAPTER 1: CUSTOMIZATION -->
+  <!-- CHAPTER 1: ORGANIZATION & WORKSPACES -->
+<!-- CHAPTER 2: TAB ORGANIZATION & WORKSPACES -->
+  <section id="organization" class="band-soft">
+    <div class="wrap reveal">
+      <div class="center-head">
+        <span class="kicker">01 · Organization</span>
+        <h2>Tame 40 open tabs without losing your mind.</h2>
+        <p class="lead">Drag-anywhere color-coded tab groups, collapsible folders with stacked favicons, side-by-side Split View, quick bookmarks, and instant Workspaces — keeping even your busiest workday calm and effortless.</p>
+      </div>
+
+      <div class="bezel tight">
+        <div class="vid-stage">
+          <span class="vid-tag"><i></i>Real Capture · Tab Groups, Split View &amp; Workspaces</span>
+          <video class="lb-media" src="./light-organization.mp4?v=1" poster="./light-organization.jpg?v=1" autoplay loop muted playsinline preload="auto"></video>
+          <span class="vid-zoom-hint">Click to expand</span>
+        </div>
+      </div>
+      <p class="gallery-note">One busy Product workspace holding 19 tabs across 5 color-coded Tab Groups (expanded &amp; collapsed), side-by-side Split View, Pinned Tabs, and translucent Quick Bookmarks.</p>
+
+      <div class="four-cards" style="margin-top:40px">
+        <div class="ai-card">
+          <div class="ai-card-ic" style="background:rgba(16,185,129,.1);color:#059669;border-color:rgba(16,185,129,.22)">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"/></svg>
+          </div>
+          <div>
+            <h4>Drag-Anywhere Tab Groups (16+ Colors)</h4>
+            <p>Organize tabs into color-coded groups with custom icons and any hex color. Drag tabs in or out, drag entire tab groups to reorder them, or collapse groups into compact favicon stacks.</p>
+          </div>
+        </div>
+        <div class="ai-card">
+          <div class="ai-card-ic" style="background:rgba(37,99,235,.09);color:var(--accent);border-color:rgba(37,99,235,.2)">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 17 12 22 22 17"/><polyline points="2 12 12 17 22 12"/></svg>
+          </div>
+          <div>
+            <h4>Instant Workspaces &amp; Drag Auto-Open</h4>
+            <p>Keep Product, Research, Design, and Personal contexts completely separate with a sleek workspace dropdown, quick-switch arrows, and drag-to-workspace auto-open for tabs and full groups.</p>
+          </div>
+        </div>
+        <div class="ai-card">
+          <div class="ai-card-ic" style="background:rgba(234,179,8,.11);color:#ca8a04;border-color:rgba(234,179,8,.24)">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><line x1="12" y1="3" x2="12" y2="21"/></svg>
+          </div>
+          <div>
+            <h4>Side-by-Side Split View &amp; Tear-Off</h4>
+            <p>Pair any two pages side-by-side with <code>⌘\</code> and drag the divider freely — or drag any tab right outside the browser edge to spin it off into its own standalone window.</p>
+          </div>
+        </div>
+        <div class="ai-card">
+          <div class="ai-card-ic" style="background:rgba(236,72,153,.09);color:#db2777;border-color:rgba(236,72,153,.22)">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/></svg>
+          </div>
+          <div>
+            <h4>Quick Bookmarks &amp; Smart Tab Sleep</h4>
+            <p>Pin your top 3 everyday sites in a whisper-clean translucent dock right below the URL bar, keep essential workspace tabs pinned, and let idle tabs sleep automatically to save RAM.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CHAPTER 2: MULTI-AI SIDEBAR & FRAY LENS -->
+<!-- CHAPTER 3: DEDICATED MULTI-AI SIDEBAR & SMART TAB TOOLS -->
+  <section id="multi-ai">
+    <div class="wrap reveal">
+      <div class="center-head">
+        <span class="kicker">02 · Multi-AI &amp; Fray Lens <span class="kbd-pill">⌘E</span></span>
+        <h2>Every AI. Right beside your page.</h2>
+        <p class="lead">Press <code>⌘E</code> to open ChatGPT, Claude, Gemini, Perplexity, Grok, DeepSeek, or local Ollama alongside any tab — without switching windows or committing to one provider.</p>
+      </div>
+
+      <div class="ai-provider-row">
+        <span class="ai-chip"><i style="background:#10a37f"></i>ChatGPT</span>
+        <span class="ai-chip"><i style="background:#d97706"></i>Claude</span>
+        <span class="ai-chip"><i style="background:#2563eb"></i>Gemini</span>
+        <span class="ai-chip"><i style="background:#0891b2"></i>Perplexity</span>
+        <span class="ai-chip"><i style="background:#0f172a"></i>Grok</span>
+        <span class="ai-chip"><i style="background:#4f46e5"></i>DeepSeek</span>
+        <span class="ai-chip"><i style="background:#059669"></i>Local Ollama</span>
+        <span class="ai-chip accent">+ Custom AI URL</span>
+      </div>
+
+      <div class="bezel tight">
+        <div class="vid-stage">
+          <span class="vid-tag"><i></i>Real Capture · Unified Multi-AI Sidebar</span>
+          <video class="lb-media" src="./light-ai-sidebar.mp4?v=1" poster="./light-ai-sidebar.jpg?v=1" autoplay loop muted playsinline preload="metadata"></video>
+          <span class="vid-zoom-hint">Click to expand</span>
+        </div>
+      </div>
+      <p class="gallery-note">Fray’s redesigned single-card Multi-AI Sidebar — switch ChatGPT, Claude, Gemini, Perplexity, Grok, or DeepSeek in one click and send page text or live screenshots.</p>
+
+      <div class="four-cards">
+        <div class="ai-card">
+          <div class="ai-card-ic">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
+          </div>
+          <div>
+            <h4>Switch or broadcast</h4>
+            <p>Move between six web AIs and local models in one drawer, or use <strong>Broadcast</strong> to send a single prompt across models and compare answers.</p>
+          </div>
+        </div>
+        <div class="ai-card">
+          <div class="ai-card-ic">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
+          </div>
+          <div>
+            <h4>Instant page context</h4>
+            <p>Attach the active article, PDF, or documentation with <strong>+ Text</strong> or run <em>Summarize Current Page</em> from <code>⌘K</code> for clean bullet takeaways.</p>
+          </div>
+        </div>
+        <div class="ai-card">
+          <div class="ai-card-ic">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 17 12 22 22 17"/><polyline points="2 12 12 17 22 12"/></svg>
+          </div>
+          <div>
+            <h4>Smart tab grouping</h4>
+            <p>Organize scattered tabs into tidy workspaces automatically with <strong>AI Smart Grouping</strong>, or group open tabs by domain in a single step.</p>
+          </div>
+        </div>
+        <div class="ai-card">
+          <div class="ai-card-ic">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+          </div>
+          <div>
+            <h4>Local &amp; custom endpoints</h4>
+            <p>Connect local Ollama or add any custom AI URL to the strip so private documents and drafts stay entirely on your Mac.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- FRAY LENS SPOTLIGHT VIDEO -->
+      <div class="lens-spotlight reveal" id="fray-lens">
+        <div>
+          <span class="kicker violet" style="margin-bottom:8px">Built-In Visual Intelligence <span class="kbd-pill">⌥⌘L</span></span>
+          <h3>Fray Lens. Copy text, translate, or identify anything without leaving your tab.</h3>
+          <p>Right-click any image or drag over any webpage area to extract text instantly offline with Apple Vision OCR, translate across 12+ languages, identify objects with Vision AI, or run Google Lens, Bing, and Yandex visual search right inside the side panel.</p>
+          <div class="lens-pills">
+            <span>On-Device Apple Vision OCR</span>
+            <span>12+ Language Translate</span>
+            <span>Vision AI Identify</span>
+            <span>In-Panel Visual Search</span>
+          </div>
+        </div>
+        <div class="bezel tight" style="margin:0">
+          <div class="vid-stage">
+            <span class="vid-tag"><i></i>Real Capture · ⌘K &amp; Fray Lens OCR</span>
+            <video class="lb-media" src="./light-lens-palette.mp4?v=1" poster="./light-lens-palette.jpg?v=1" autoplay loop muted playsinline preload="metadata"></video>
+            <span class="vid-zoom-hint">Click to expand</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CHAPTER 3: CUSTOMIZATION & STUDIO -->
+<!-- CHAPTER 1: CUSTOMIZATION -->
   <section id="studio" class="band-soft">
     <div class="wrap reveal">
       <div class="center-head">
-        <span class="kicker">01 · Customization</span>
+        <span class="kicker">03 · Customization &amp; Studio</span>
         <h2>Make it unmistakably yours.</h2>
         <p class="lead">Move tabs to the left, right, or top. Choose from 14 live 60fps backdrops, custom typography, and floating docks — with Google and web pages automatically matching your theme.</p>
       </div>
@@ -1110,67 +1384,61 @@
     </div>
   </section>
 
-  <!-- CHAPTER 2: TAB ORGANIZATION & WORKSPACES -->
-  <section id="organization">
+  <!-- CHAPTER 4: WALI AI & THEME ARCHITECT -->
+<!-- CHAPTER 4: WALI AI & AI THEME ARCHITECT -->
+  <section id="ai">
     <div class="wrap reveal">
       <div class="center-head">
-        <span class="kicker">02 · Organization</span>
-        <h2>Tame 40 open tabs without losing your mind.</h2>
-        <p class="lead">Drag-anywhere color-coded tab groups, collapsible folders with stacked favicons, side-by-side Split View, quick bookmarks, and instant Workspaces — keeping even your busiest workday calm and effortless.</p>
+        <span class="kicker amber">04 · Wali AI &amp; Theme Architect</span>
+        <h2>Meet Wali and Theme Architect.</h2>
+        <p class="lead">Preview Wali — a calm autonomous AI tab powered by local or cloud Ollama — and redesign Fray simply by describing the look you have in mind.</p>
       </div>
 
       <div class="bezel tight">
-        <img class="light-shot lb-media" src="./light-organization.jpg?v=1" alt="Fray Browser Organization — busy Product workspace with 5 color-coded tab groups, Split View, Pinned Tabs, Quick Bookmarks, and Workspaces switcher" style="width:100%;display:block;border-radius:12px" />
+        <div class="mac-stage" id="wali-stage" title="Click to inspect fullscreen">
+          <video id="wali-demo-vid" src="./light-wali-demo.mp4?v=1" poster="./light-wali-poster.jpg?v=1" autoplay loop muted playsinline preload="metadata"></video>
+        </div>
       </div>
-      <p class="gallery-note">One busy Product workspace holding 19 tabs across 5 color-coded Tab Groups (expanded &amp; collapsed), side-by-side Split View, Pinned Tabs, and translucent Quick Bookmarks.</p>
 
-      <div class="four-cards" style="margin-top:40px">
-        <div class="ai-card">
-          <div class="ai-card-ic" style="background:rgba(16,185,129,.1);color:#059669;border-color:rgba(16,185,129,.22)">
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"/></svg>
-          </div>
+      <div class="two-cols" style="align-items:stretch">
+        <div class="col-card" style="display:flex;flex-direction:column;justify-content:space-between">
           <div>
-            <h4>Drag-Anywhere Tab Groups (16+ Colors)</h4>
-            <p>Organize tabs into color-coded groups with custom icons and any hex color. Drag tabs in or out, drag entire tab groups to reorder them, or collapse groups into compact favicon stacks.</p>
+            <h4>Wali (<code>fray://wali</code>)</h4>
+            <p>Runs as a native browser tab with parallel search, saved chat history, macOS voice dictation, and a quiet background browser.</p>
+
+            <div class="wali-example">
+              <span class="wali-ex-lbl">Example prompt</span>
+              <p class="wali-ex-prompt">“Find the cheapest non-stop flight to Tokyo next month and pause at checkout.”</p>
+              <p class="wali-ex-res">Wali searches airlines in parallel, compares total fares, opens the lowest match in its background tab, and stops right before checkout so you can review everything.</p>
+            </div>
+          </div>
+
+          <div class="wali-safety">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg>
+            <span><strong>Clear safety boundary:</strong> Wali always pauses for sign-in and your explicit confirmation before any checkout, payment, or form submission — it never buys or submits anything on its own.</span>
           </div>
         </div>
-        <div class="ai-card">
-          <div class="ai-card-ic" style="background:rgba(37,99,235,.09);color:var(--accent);border-color:rgba(37,99,235,.2)">
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 17 12 22 22 17"/><polyline points="2 12 12 17 22 12"/></svg>
-          </div>
+
+        <div class="col-card" style="display:flex;flex-direction:column;justify-content:space-between">
           <div>
-            <h4>Instant Workspaces &amp; Drag Auto-Open</h4>
-            <p>Keep Product, Research, Design, and Personal contexts completely separate with a sleek workspace dropdown, quick-switch arrows, and drag-to-workspace auto-open for tabs and full groups.</p>
+            <h4>AI Theme Architect</h4>
+            <p>Describe a mood — <em>“Apple Liquid Glass”</em>, <em>“Warm Japanese Paper”</em>, or <em>“Horizontal tabs with emerald aurora”</em> — and Fray updates over 65 layout, color, and backdrop settings at once.</p>
           </div>
-        </div>
-        <div class="ai-card">
-          <div class="ai-card-ic" style="background:rgba(234,179,8,.11);color:#ca8a04;border-color:rgba(234,179,8,.24)">
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><line x1="12" y1="3" x2="12" y2="21"/></svg>
-          </div>
-          <div>
-            <h4>Side-by-Side Split View &amp; Tear-Off</h4>
-            <p>Pair any two pages side-by-side with <code>⌘\</code> and drag the divider freely — or drag any tab right outside the browser edge to spin it off into its own standalone window.</p>
-          </div>
-        </div>
-        <div class="ai-card">
-          <div class="ai-card-ic" style="background:rgba(236,72,153,.09);color:#db2777;border-color:rgba(236,72,153,.22)">
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/></svg>
-          </div>
-          <div>
-            <h4>Quick Bookmarks &amp; Smart Tab Sleep</h4>
-            <p>Pin your top 3 everyday sites in a whisper-clean translucent dock right below the URL bar, keep essential workspace tabs pinned, and let idle tabs sleep automatically to save RAM.</p>
+          <div class="arch-zoom">
+            <img class="lb-media" src="./light-theme-architect.jpg?v=1" alt="Zoomed-in view of Fray Homescreen Studio AI Theme Architect" />
           </div>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- CHAPTER 3: HARDENED SECURITY & FRAY SHIELD -->
-  <section id="adblock" class="band-soft">
+  <!-- CHAPTER 5: HARDENED SECURITY & FRAY SHIELD -->
+<!-- CHAPTER 3: HARDENED SECURITY & FRAY SHIELD -->
+  <section id="adblock" class="band-tint">
     <div class="wrap reveal">
       <div class="shield-banner">
         <div>
-          <div class="shield-pill"><i></i><span>Fray Shield · Hardened by default</span></div>
+          <div class="shield-pill"><i></i><span>05 · Fray Shield · Hardened by default</span></div>
           <h2>Serious security, built in from day one.</h2>
           <p class="lead">Fray defends you at the network, browser, and runtime layers simultaneously — blocking port scans, cryptominers, WebRTC IP leaks, ads, and tracking parameters before they ever reach your Mac.</p>
           <ul class="check-list">
@@ -1183,7 +1451,13 @@
           </ul>
         </div>
         <div>
-          <img class="light-shot lb-media" src="./light-shield.jpg?v=4" alt="Fray Privacy & Fray Shield Security and Network Defense" />
+          <div class="bezel tight" style="margin:0">
+            <div class="vid-stage">
+              <span class="vid-tag"><i></i>Real Capture · Fray Shield &amp; Privacy</span>
+              <video class="lb-media" src="./light-shield.mp4?v=1" poster="./light-shield.jpg?v=1" autoplay loop muted playsinline preload="metadata"></video>
+              <span class="vid-zoom-hint">Click to expand</span>
+            </div>
+          </div>
         </div>
       </div>
 
@@ -1228,145 +1502,150 @@
     </div>
   </section>
 
-  <!-- CHAPTER 3: DEDICATED MULTI-AI SIDEBAR & SMART TAB TOOLS -->
-  <section id="multi-ai" class="band-tint">
+  <!-- CHAPTER 6: REAL APPLE SILICON BENCHMARKS -->
+<!-- CHAPTER 7: REAL APPLE SILICON BENCHMARKS (FRAY VS CHROME & OPERA GX) -->
+  <section id="benchmarks">
     <div class="wrap reveal">
       <div class="center-head">
-        <span class="kicker">04 · Multi-AI Sidebar <span class="kbd-pill">⌘E</span></span>
-        <h2>Every AI. Right beside your page.</h2>
-        <p class="lead">Press <code>⌘E</code> to open ChatGPT, Claude, Gemini, Perplexity, Grok, DeepSeek, or local Ollama alongside any tab — without switching windows or committing to one provider.</p>
+        <span class="kicker">06 · Apple Silicon Benchmarks</span>
+        <h2>Fray vs. Chrome &amp; Opera GX on Apple M2.</h2>
+        <p class="lead">Measured side-by-side on the same Apple M2 Mac with the exact same 10 live websites open — less memory, lower background load, and a smaller disk footprint than both.</p>
       </div>
 
-      <div class="ai-provider-row">
-        <span class="ai-chip"><i style="background:#10a37f"></i>ChatGPT</span>
-        <span class="ai-chip"><i style="background:#d97706"></i>Claude</span>
-        <span class="ai-chip"><i style="background:#2563eb"></i>Gemini</span>
-        <span class="ai-chip"><i style="background:#0891b2"></i>Perplexity</span>
-        <span class="ai-chip"><i style="background:#0f172a"></i>Grok</span>
-        <span class="ai-chip"><i style="background:#4f46e5"></i>DeepSeek</span>
-        <span class="ai-chip"><i style="background:#059669"></i>Local Ollama</span>
-        <span class="ai-chip accent">+ Custom AI URL</span>
+      <div class="bench-meta">
+        <span class="bench-chip">Apple M2 · arm64</span>
+        <span class="bench-chip">10 identical live tabs</span>
+        <span class="bench-chip">Total RSS (all processes)</span>
+        <span class="bench-chip">macOS 26.5</span>
       </div>
 
-      <div class="bezel tight">
-        <img class="light-shot lb-media" style="border-radius:17px;box-shadow:none" src="./light-ai-sidebar.jpg?v=2" alt="Fray Multi-AI Sidebar with ChatGPT, Claude, Gemini, Perplexity, Grok, and Broadcast open beside Fray" />
+      <div class="cmp-card">
+        <div class="cmp-scroll">
+          <table class="cmp-tbl" style="min-width:680px">
+            <thead>
+              <tr>
+                <th>Measured on Apple M2</th>
+                <th class="col-fray">
+                  <span class="fray-th">
+                    <svg viewBox="0 0 64 64" aria-hidden="true">
+                      <rect width="64" height="64" rx="16" fill="#0f1117"/>
+                      <path d="M22 46V24.5C22 19.5 25.5 17 30.5 17H43" fill="none" stroke="#ffffff" stroke-width="5.2" stroke-linecap="round"/>
+                      <path d="M22 33.5c4.5-3.2 9-3.2 13.5 0s8.2 3.2 11.5 0" fill="none" stroke="#64d2ff" stroke-width="4.4" stroke-linecap="round"/>
+                    </svg>
+                    Fray
+                  </span>
+                </th>
+                <th>Google Chrome</th>
+                <th>Opera GX</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>Disk Size (Installed .app)<small>After trimming 43.7 MB of unused locales</small></td>
+                <td class="col-fray">
+                  <span class="bench-val">~215 MB</span>
+                  <span class="bench-sub">~96 – 107 MB DMG installer</span>
+                  <span class="bench-win">Up to 7× smaller on disk</span>
+                </td>
+                <td>
+                  <span class="bench-val">1.50 GB</span>
+                  <span class="bench-sub">1,503 MB installed</span>
+                </td>
+                <td>
+                  <span class="bench-val">376 MB</span>
+                  <span class="bench-sub">v142.0 installed</span>
+                </td>
+              </tr>
+              <tr>
+                <td>Idle RAM (10 live tabs open)<small>Sum of physical RSS across main, renderer &amp; GPU processes</small></td>
+                <td class="col-fray">
+                  <span class="bench-val">1.84 GB</span>
+                  <span class="bench-sub">1,838 MB total RSS</span>
+                  <span class="bench-win">Up to 45% less RAM (1.48 GB saved)</span>
+                </td>
+                <td>
+                  <span class="bench-val">2.36 GB</span>
+                  <span class="bench-sub">2,355 MB total RSS</span>
+                </td>
+                <td>
+                  <span class="bench-val">3.32 GB</span>
+                  <span class="bench-sub">3,322 MB total RSS</span>
+                </td>
+              </tr>
+              <tr>
+                <td>Idle CPU % (10 live tabs settled)<small>Averaged across all browser processes at idle</small></td>
+                <td class="col-fray">
+                  <span class="bench-val">3.6% CPU</span>
+                  <span class="bench-sub">0.6% CPU at rest (shaders paused)</span>
+                  <span class="bench-win">39% – 68% lower idle CPU</span>
+                </td>
+                <td>
+                  <span class="bench-val">5.9% CPU</span>
+                  <span class="bench-sub">10 live tabs settled idle</span>
+                </td>
+                <td>
+                  <span class="bench-val">11.4% CPU</span>
+                  <span class="bench-sub">10 live tabs settled idle</span>
+                </td>
+              </tr>
+              <tr>
+                <td>Idle GPU Helper % (10 live tabs)<small>GPU process CPU utilization once pages settle</small></td>
+                <td class="col-fray">
+                  <span class="bench-val">&lt; 1% GPU</span>
+                  <span class="bench-sub">0.0% on 10 settled tabs · 0.6% at rest</span>
+                  <span class="bench-win">3×+ lower GPU idle load</span>
+                </td>
+                <td>
+                  <span class="bench-val">3.1% GPU</span>
+                  <span class="bench-sub">GPU helper at 10 settled tabs</span>
+                </td>
+                <td>
+                  <span class="bench-val">3.7% GPU</span>
+                  <span class="bench-sub">GPU helper at 10 settled tabs</span>
+                </td>
+              </tr>
+              <tr>
+                <td>Active Processes (10 live tabs)<small>Total running browser processes + automatic tab sleep</small></td>
+                <td class="col-fray">
+                  <span class="bench-val">16 processes</span>
+                  <span class="bench-sub">Auto-sleeps inactive tabs</span>
+                  <span class="bench-win">20% – 27% fewer processes</span>
+                </td>
+                <td>
+                  <span class="bench-val">20 processes</span>
+                  <span class="bench-sub">Exact same 10 URLs open</span>
+                </td>
+                <td>
+                  <span class="bench-val">22 processes</span>
+                  <span class="bench-sub">16 renderer processes alone</span>
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="cmp-foot">
+          <span>All three browsers measured directly on Apple M2 (macOS 26.5) with isolated clean profiles across the exact same 10 live URLs (Wikipedia, GitHub, Hacker News, MDN, Apple, Example, npm, Node.js, Electron, Fray).</span>
+          <span>Real local M2 telemetry</span>
+        </div>
       </div>
-      <p class="gallery-note">Fray’s Multi-AI Sidebar alongside Arctic Silk — switch models, attach page text (+ Text), or broadcast prompts across AIs.</p>
-
-      <div class="four-cards">
-        <div class="ai-card">
-          <div class="ai-card-ic">
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
-          </div>
-          <div>
-            <h4>Switch or broadcast</h4>
-            <p>Move between six web AIs and local models in one drawer, or use <strong>Broadcast</strong> to send a single prompt across models and compare answers.</p>
-          </div>
-        </div>
-        <div class="ai-card">
-          <div class="ai-card-ic">
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
-          </div>
-          <div>
-            <h4>Instant page context</h4>
-            <p>Attach the active article, PDF, or documentation with <strong>+ Text</strong> or run <em>Summarize Current Page</em> from <code>⌘K</code> for clean bullet takeaways.</p>
-          </div>
-        </div>
-        <div class="ai-card">
-          <div class="ai-card-ic">
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 17 12 22 22 17"/><polyline points="2 12 12 17 22 12"/></svg>
-          </div>
-          <div>
-            <h4>Smart tab grouping</h4>
-            <p>Organize scattered tabs into tidy workspaces automatically with <strong>AI Smart Grouping</strong>, or group open tabs by domain in a single step.</p>
-          </div>
-        </div>
-        <div class="ai-card">
-          <div class="ai-card-ic">
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
-          </div>
-          <div>
-            <h4>Local &amp; custom endpoints</h4>
-            <p>Connect local Ollama or add any custom AI URL to the strip so private documents and drafts stay entirely on your Mac.</p>
-          </div>
-        </div>
-      </div>
+      <p class="bench-note">
+        Skeptical? Reproduce these exact 10-tab M2 measurements on your own Mac with our open-source benchmark script:
+        <a href="https://github.com/coolcoder2211/fray/blob/main/scripts/benchmark-m2.js" target="_blank" rel="noopener">scripts/benchmark-m2.js &rarr;</a>
+      </p>
     </div>
   </section>
 
-  <!-- CHAPTER 4: WALI AI & AI THEME ARCHITECT -->
-  <section id="ai">
-    <div class="wrap reveal">
-      <div class="center-head">
-        <span class="kicker amber">05 · Wali AI &amp; Theme Architect</span>
-        <h2>Meet Wali and Theme Architect.</h2>
-        <p class="lead">Preview Wali — a calm autonomous AI tab powered by local or cloud Ollama — and redesign Fray simply by describing the look you have in mind.</p>
-      </div>
-
-      <div class="bezel tight">
-        <div class="mac-stage" id="wali-stage" title="Click to inspect fullscreen">
-          <video id="wali-demo-vid" src="./light-wali-demo.mp4?v=1" poster="./light-wali-poster.jpg?v=1" autoplay loop muted playsinline preload="metadata"></video>
-        </div>
-      </div>
-
-      <div class="two-cols" style="align-items:stretch">
-        <div class="col-card" style="display:flex;flex-direction:column;justify-content:space-between">
-          <div>
-            <h4>Wali (<code>fray://wali</code>)</h4>
-            <p>Runs as a native browser tab with parallel search, saved chat history, macOS voice dictation, and a quiet background browser.</p>
-
-            <div class="wali-example">
-              <span class="wali-ex-lbl">Example prompt</span>
-              <p class="wali-ex-prompt">“Find the cheapest non-stop flight to Tokyo next month and pause at checkout.”</p>
-              <p class="wali-ex-res">Wali searches airlines in parallel, compares total fares, opens the lowest match in its background tab, and stops right before checkout so you can review everything.</p>
-            </div>
-          </div>
-
-          <div class="wali-safety">
-            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg>
-            <span><strong>Clear safety boundary:</strong> Wali always pauses for sign-in and your explicit confirmation before any checkout, payment, or form submission — it never buys or submits anything on its own.</span>
-          </div>
-        </div>
-
-        <div class="col-card" style="display:flex;flex-direction:column;justify-content:space-between">
-          <div>
-            <h4>AI Theme Architect</h4>
-            <p>Describe a mood — <em>“Apple Liquid Glass”</em>, <em>“Warm Japanese Paper”</em>, or <em>“Horizontal tabs with emerald aurora”</em> — and Fray updates over 65 layout, color, and backdrop settings at once.</p>
-          </div>
-          <div class="arch-zoom">
-            <img class="lb-media" src="./light-theme-architect.jpg?v=1" alt="Zoomed-in view of Fray Homescreen Studio AI Theme Architect" />
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- CHAPTER 5: CRAFT & TOOLS + 12-CARD BUILT-IN CAPABILITIES GRID -->
+  <!-- CHAPTER 7: CRAFT & EVERYDAY TOOLS -->
+<!-- CHAPTER 5: CRAFT & TOOLS + 12-CARD BUILT-IN CAPABILITIES GRID -->
   <section id="features" class="band-soft">
     <div class="wrap">
       <div class="center-head reveal">
-        <span class="kicker violet">06 · Craft &amp; Tools</span>
+        <span class="kicker violet">07 · Craft &amp; Everyday Tools</span>
         <h2>Thoughtful tools, built right in.</h2>
         <p class="lead">The utilities you rely on every day — engineered natively for macOS instead of pieced together from extensions.</p>
       </div>
 
       <div class="splits">
-        <div class="split-row reveal">
-          <div class="split-txt">
-            <h3>Command Palette, Split View, and Workspaces.</h3>
-            <p>Press <code>⌘K</code> to jump between tabs, run over 70 actions, or pair two sites side-by-side with <code>⌘\</code>. Keep work, study, and personal sessions cleanly separated across Workspaces, Tab Groups, and Profiles.</p>
-            <div class="mini-specs">
-              <span>Split View &amp; Presets (⌘\)</span>
-              <span>Workspaces &amp; Tab Groups</span>
-              <span>70+ Commands (⌘K)</span>
-              <span>Chrome Web Store</span>
-            </div>
-          </div>
-          <div class="split-img">
-            <img class="light-shot lb-media" src="./light-palette.jpg?v=2" alt="Fray Light Mode Command Palette" />
-          </div>
-        </div>
-
         <div class="split-row rev reveal">
           <div class="split-txt">
             <h3>Ambient audio, custom music, and resource caps.</h3>
@@ -1451,11 +1730,12 @@
     </div>
   </section>
 
-  <!-- CHAPTER 6: COMPARE -->
+  <!-- CHAPTER 8: COMPARE -->
+<!-- CHAPTER 6: COMPARE -->
   <section id="compare">
     <div class="wrap reveal">
       <div class="center-head">
-        <span class="kicker">07 · Compare</span>
+        <span class="kicker">08 · Compare</span>
         <h2>How Fray compares.</h2>
         <p class="lead">A clear look at what Fray includes out of the box on macOS — with no subscriptions, no required accounts, and full source access.</p>
       </div>
@@ -1598,140 +1878,9 @@
     </div>
   </section>
 
-  <!-- CHAPTER 7: REAL APPLE SILICON BENCHMARKS (FRAY VS CHROME & OPERA GX) -->
-  <section id="benchmarks" class="band-soft">
-    <div class="wrap reveal">
-      <div class="center-head">
-        <span class="kicker">08 · Apple Silicon Benchmarks</span>
-        <h2>Fray vs. Chrome &amp; Opera GX on Apple M2.</h2>
-        <p class="lead">Measured side-by-side on the same Apple M2 Mac with the exact same 10 live websites open — less memory, lower background load, and a smaller disk footprint than both.</p>
-      </div>
-
-      <div class="bench-meta">
-        <span class="bench-chip">Apple M2 · arm64</span>
-        <span class="bench-chip">10 identical live tabs</span>
-        <span class="bench-chip">Total RSS (all processes)</span>
-        <span class="bench-chip">macOS 26.5</span>
-      </div>
-
-      <div class="cmp-card">
-        <div class="cmp-scroll">
-          <table class="cmp-tbl" style="min-width:680px">
-            <thead>
-              <tr>
-                <th>Measured on Apple M2</th>
-                <th class="col-fray">
-                  <span class="fray-th">
-                    <svg viewBox="0 0 64 64" aria-hidden="true">
-                      <rect width="64" height="64" rx="16" fill="#0f1117"/>
-                      <path d="M22 46V24.5C22 19.5 25.5 17 30.5 17H43" fill="none" stroke="#ffffff" stroke-width="5.2" stroke-linecap="round"/>
-                      <path d="M22 33.5c4.5-3.2 9-3.2 13.5 0s8.2 3.2 11.5 0" fill="none" stroke="#64d2ff" stroke-width="4.4" stroke-linecap="round"/>
-                    </svg>
-                    Fray
-                  </span>
-                </th>
-                <th>Google Chrome</th>
-                <th>Opera GX</th>
-              </tr>
-            </thead>
-            <tbody>
-              <tr>
-                <td>Disk Size (Installed .app)<small>After trimming 43.7 MB of unused locales</small></td>
-                <td class="col-fray">
-                  <span class="bench-val">~215 MB</span>
-                  <span class="bench-sub">~96 – 107 MB DMG installer</span>
-                  <span class="bench-win">Up to 7× smaller on disk</span>
-                </td>
-                <td>
-                  <span class="bench-val">1.50 GB</span>
-                  <span class="bench-sub">1,503 MB installed</span>
-                </td>
-                <td>
-                  <span class="bench-val">376 MB</span>
-                  <span class="bench-sub">v142.0 installed</span>
-                </td>
-              </tr>
-              <tr>
-                <td>Idle RAM (10 live tabs open)<small>Sum of physical RSS across main, renderer &amp; GPU processes</small></td>
-                <td class="col-fray">
-                  <span class="bench-val">1.84 GB</span>
-                  <span class="bench-sub">1,838 MB total RSS</span>
-                  <span class="bench-win">Up to 45% less RAM (1.48 GB saved)</span>
-                </td>
-                <td>
-                  <span class="bench-val">2.36 GB</span>
-                  <span class="bench-sub">2,355 MB total RSS</span>
-                </td>
-                <td>
-                  <span class="bench-val">3.32 GB</span>
-                  <span class="bench-sub">3,322 MB total RSS</span>
-                </td>
-              </tr>
-              <tr>
-                <td>Idle CPU % (10 live tabs settled)<small>Averaged across all browser processes at idle</small></td>
-                <td class="col-fray">
-                  <span class="bench-val">3.6% CPU</span>
-                  <span class="bench-sub">0.6% CPU at rest (shaders paused)</span>
-                  <span class="bench-win">39% – 68% lower idle CPU</span>
-                </td>
-                <td>
-                  <span class="bench-val">5.9% CPU</span>
-                  <span class="bench-sub">10 live tabs settled idle</span>
-                </td>
-                <td>
-                  <span class="bench-val">11.4% CPU</span>
-                  <span class="bench-sub">10 live tabs settled idle</span>
-                </td>
-              </tr>
-              <tr>
-                <td>Idle GPU Helper % (10 live tabs)<small>GPU process CPU utilization once pages settle</small></td>
-                <td class="col-fray">
-                  <span class="bench-val">&lt; 1% GPU</span>
-                  <span class="bench-sub">0.0% on 10 settled tabs · 0.6% at rest</span>
-                  <span class="bench-win">3×+ lower GPU idle load</span>
-                </td>
-                <td>
-                  <span class="bench-val">3.1% GPU</span>
-                  <span class="bench-sub">GPU helper at 10 settled tabs</span>
-                </td>
-                <td>
-                  <span class="bench-val">3.7% GPU</span>
-                  <span class="bench-sub">GPU helper at 10 settled tabs</span>
-                </td>
-              </tr>
-              <tr>
-                <td>Active Processes (10 live tabs)<small>Total running browser processes + automatic tab sleep</small></td>
-                <td class="col-fray">
-                  <span class="bench-val">16 processes</span>
-                  <span class="bench-sub">Auto-sleeps inactive tabs</span>
-                  <span class="bench-win">20% – 27% fewer processes</span>
-                </td>
-                <td>
-                  <span class="bench-val">20 processes</span>
-                  <span class="bench-sub">Exact same 10 URLs open</span>
-                </td>
-                <td>
-                  <span class="bench-val">22 processes</span>
-                  <span class="bench-sub">16 renderer processes alone</span>
-                </td>
-              </tr>
-            </tbody>
-          </table>
-        </div>
-        <div class="cmp-foot">
-          <span>All three browsers measured directly on Apple M2 (macOS 26.5) with isolated clean profiles across the exact same 10 live URLs (Wikipedia, GitHub, Hacker News, MDN, Apple, Example, npm, Node.js, Electron, Fray).</span>
-          <span>Real local M2 telemetry</span>
-        </div>
-      </div>
-      <p class="bench-note">
-        Skeptical? Reproduce these exact 10-tab M2 measurements on your own Mac with our open-source benchmark script:
-        <a href="https://github.com/coolcoder2211/fray/blob/main/scripts/benchmark-m2.js" target="_blank" rel="noopener">scripts/benchmark-m2.js &rarr;</a>
-      </p>
-    </div>
-  </section>
-
-  <!-- CHAPTER 8: OPEN SOURCE & INSTALL -->
-  <section id="open-source">
+  <!-- CHAPTER 9: OPEN SOURCE & INSTALL -->
+<!-- CHAPTER 8: OPEN SOURCE & INSTALL -->
+  <section id="open-source" class="band-soft">
     <div class="wrap reveal">
       <div class="center-head" style="margin-bottom:12px">
         <span class="kicker green">09 · Open Source</span>
@@ -2160,6 +2309,21 @@
         row.insertBefore(winBtn, macBtn);
       }
       setInstallTab('win');
+    }
+
+    // Active nav pill scroll-spy
+    const navAnchors = [...document.querySelectorAll('.nav-links a[href^="#"]')];
+    const spySections = navAnchors.map((a) => document.querySelector(a.getAttribute('href'))).filter(Boolean);
+    if (spySections.length) {
+      const spyObs = new IntersectionObserver((entries) => {
+        entries.forEach((en) => {
+          if (en.isIntersecting) {
+            const id = '#' + en.target.id;
+            navAnchors.forEach((a) => a.classList.toggle('active', a.getAttribute('href') === id));
+          }
+        });
+      }, { rootMargin: '-32% 0px -56% 0px' });
+      spySections.forEach((s) => spyObs.observe(s));
     }
   </script>
 </body>
